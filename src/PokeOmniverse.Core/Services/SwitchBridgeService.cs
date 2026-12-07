@@ -227,8 +227,10 @@ public static class SwitchBridgeService
         };
         proc.Start();
         proc.BeginErrorReadLine();
-        string stdout = await proc.StandardOutput.ReadToEndAsync();
-        await proc.WaitForExitAsync();
+        // ConfigureAwait(false): no hace falta volver al hilo de la interfaz para terminar. Sin esto,
+        // quien espere al puente de forma síncrona desde la interfaz la deja colgada para siempre.
+        string stdout = await proc.StandardOutput.ReadToEndAsync().ConfigureAwait(false);
+        await proc.WaitForExitAsync().ConfigureAwait(false);
 
         string? last = stdout.Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).LastOrDefault();
         if (last != null && last.StartsWith('{'))

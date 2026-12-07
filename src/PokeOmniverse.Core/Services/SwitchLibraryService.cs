@@ -164,7 +164,9 @@ public static class SwitchLibraryService
         try
         {
             File.WriteAllLines(list, files);
-            var r = SwitchBridgeService.RunAsync(bridge, new[] { "identify", "--list", list, "--keys", keys }, null)
+            // Se espera de forma síncrona (la detección se llama desde la interfaz): en otro hilo,
+            // para que el puente nunca dependa del hilo que está esperando.
+            var r = Task.Run(() => SwitchBridgeService.RunAsync(bridge, new[] { "identify", "--list", list, "--keys", keys }, null))
                 .GetAwaiter().GetResult();
             if (!r.Success)
             {
