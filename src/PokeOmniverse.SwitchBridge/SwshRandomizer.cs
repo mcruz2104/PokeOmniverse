@@ -1555,11 +1555,8 @@ public sealed class SwshRandomizer
     /// <summary>"MT40 (Golpe Aéreo)".</summary>
     private string MachineName(int item)
     {
-        // El número sale del nombre ("MT10"): la bolsa de pkNX empieza en la MT01 y deja la MT00 al
-        // final, mientras que la lista de movimientos empieza en la MT00.
         string name = Item(item);
-        bool ok = int.TryParse(new string(name.Where(char.IsDigit).ToArray()), out int n) && n is >= 0 and < 100;
-        int move = !ok ? 0 : IsTm(item) ? Legal.TMHM_SWSH[n] : IsTr(item) ? Legal.TR_SWSH[n] : 0;
+        int move = MachineMove(item);
         return move > 0 && move < _moveNames.Length ? $"{name} ({_moveNames[move]})" : name;
     }
 
@@ -1613,12 +1610,65 @@ public sealed class SwshRandomizer
             RandomizeShops(shopMode, evo, x, spots, saves);
             if (field) CollectScriptGifts(spots);
             if (field || shopMode != "UNCHANGED") AssignMachines(spots, complete: field);
+            if (spots.Any(s => s.Group >= 0 && !s.Fixed)) RebalanceTmPrices(saves);
             foreach (var save in saves) save();
         }
         catch (Exception ex)
         {
             Warnings.Add($"Objetos: no se pudieron cambiar ({ex.Message}).");
         }
+    }
+
+    /// <summary>
+    /// En el juego original el precio va con el número de MT según dónde se vende (las de las
+    /// últimas tiendas cuestan 50 000-100 000). Al mezclar las tiendas eso deja Concha Filo a 100 000
+    /// en la segunda ciudad, así que cada MT pasa a costar según el movimiento que enseña.
+    /// </summary>
+    private void RebalanceTmPrices(List<Action> saves)
+    {
+        var file = _rom.GetFile(GameFile.ItemStats);
+        byte[] original = file[0];
+        var items = Item8.GetArray(original);
+        int changed = 0;
+        foreach (ushort tm in TmPouch)
+        {
+            if (tm >= items.Length) continue;
+            int move = MachineMove(tm);
+            if (move <= 0 || move >= _moves.Length) continue;
+            uint price = TmPrice(_moves[move]);
+            if (items[tm].Price == price) continue;
+            items[tm].Price = price;
+            changed++;
+        }
+        if (changed == 0) return;
+        saves.Add(() => file[0] = Item8.SetArray(items, original));
+        _log.AppendLine($"• Precios de las MT según su movimiento: de 2 000 (flojos) a 50 000 (los más fuertes); {changed} cambiados.");
+    }
+
+    /// <summary>
+    /// Movimiento que enseña una MT/DT (0 si no se sabe). El número sale del nombre ("MT10"): la bolsa
+    /// de pkNX empieza en la MT01 y deja la MT00 al final, mientras que la lista de movimientos empieza en la MT00.
+    /// </summary>
+    private int MachineMove(int item)
+    {
+        string name = Item(item);
+        bool ok = int.TryParse(new string(name.Where(char.IsDigit).ToArray()), out int n) && n is >= 0 and < 100;
+        return !ok ? 0 : IsTm(item) ? Legal.TMHM_SWSH[n] : IsTr(item) ? Legal.TR_SWSH[n] : 0;
+    }
+
+    /// <summary>Precio según la potencia (la ya randomizada, si se cambió). Los de estado, 10 000.</summary>
+    private static uint TmPrice(IMove m)
+    {
+        if (m.Category == 0 || m.Power < 10) return 10000;
+        return m.Power switch
+        {
+            <= 50 => 2000,
+            <= 70 => 5000,
+            <= 85 => 10000,
+            <= 100 => 20000,
+            <= 115 => 30000,
+            _ => 50000,
+        };
     }
 
     private int[] FieldPool(Dictionary<int, ulong> toHash)

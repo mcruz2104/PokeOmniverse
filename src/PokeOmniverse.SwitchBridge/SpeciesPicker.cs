@@ -51,7 +51,7 @@ public sealed class SpeciesPicker
             "SimilarBST" or "AreaScaled" when orig is { } o => WidenBst(pool, o.Bst),
             "SameType" when orig is { } o => pool.Where(s => SharesType(_stats[s], o)).ToList(),
             "TwoEvos" => pool.Where(s => _stats[s].IsBasicWithTwoEvos).ToList(),
-            "LegendaryForLegendary" => _all.Where(s => _stats[s].IsLegendary && (filter == null || filter(_stats[s]))).ToList(),
+            "LegendaryForLegendary" => StrongLegends(orig, filter),
             _ => pool.ToList(),
         };
         if (candidates.Count == 0) candidates = pool.ToList();
@@ -71,6 +71,18 @@ public sealed class SpeciesPicker
             }
         }
         return candidates[_rand.Next(candidates.Count)];
+    }
+
+    /// <summary>
+    /// Legendarios que no se quedan muy por debajo del original: sin esto, a Regigigas (670) le
+    /// podía tocar Kubfu o Cosmog (legendarios bebé de 385 y 200) a nivel 100.
+    /// </summary>
+    private List<int> StrongLegends(SpeciesStats? orig, Func<SpeciesStats, bool>? filter)
+    {
+        var legends = _all.Where(s => _stats[s].IsLegendary && (filter == null || filter(_stats[s]))).ToList();
+        if (orig is not { } o) return legends;
+        var strong = legends.Where(s => _stats[s].Bst >= o.Bst - 100).ToList();
+        return strong.Count > 0 ? strong : legends;
     }
 
     private static bool SharesType(SpeciesStats a, SpeciesStats b)
