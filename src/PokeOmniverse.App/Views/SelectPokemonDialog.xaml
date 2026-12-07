@@ -1,0 +1,101 @@
+<Window x:Class="PokeOmniverse.App.Views.SelectPokemonDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:PokeOmniverse.App.Controls"
+        Title="Seleccionar Especie Pokémon" Height="580" Width="460"
+        WindowStartupLocation="CenterOwner"
+        FontFamily="{DynamicResource AppFontFamily}"
+        FontSize="{DynamicResource FsBody}"
+        UseLayoutRounding="True"
+        TextOptions.TextFormattingMode="Display"
+        TextOptions.TextRenderingMode="{DynamicResource AppTextRendering}"
+        Background="{DynamicResource BrushBgDarkest}"
+        Foreground="{DynamicResource BrushTextPrimary}"
+        WindowStyle="None" AllowsTransparency="True"
+        ResizeMode="NoResize">
+    <Border Background="{DynamicResource BrushBgMain}" BorderBrush="{DynamicResource BrushBrandPrimary}" BorderThickness="1.5" CornerRadius="16" Padding="20">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <!-- Header -->
+            <Grid Grid.Row="0" Margin="0,0,0,14">
+                <StackPanel>
+                    <TextBlock Text="{DynamicResource Loc_Ui_SelectPokMonSpecies}" FontSize="{DynamicResource FsTitle}" FontFamily="{DynamicResource AppDisplayFont}" FontWeight="ExtraBold" Foreground="{DynamicResource BrushTextPrimary}" />
+                    <TextBlock Text="{DynamicResource Loc_Ui_ChooseWhichPokMonGoesInThisEncounterOrSt}" FontSize="{DynamicResource FsBody}" Foreground="{DynamicResource BrushTextSecondary}" Margin="0,2,0,0" />
+                </StackPanel>
+                <Button Content="✕" Click="Cancel_Click" Style="{StaticResource ModernButton}" HorizontalAlignment="Right" VerticalAlignment="Top" Padding="8,4" FontSize="{DynamicResource FsBody}" />
+            </Grid>
+
+            <!-- Search box -->
+            <TextBox x:Name="SearchTextBox" Grid.Row="1" Style="{StaticResource ModernTextBox}" Tag="Buscar especie (#ID o nombre)..." TextChanged="SearchTextBox_TextChanged" Margin="0,0,0,12" />
+
+            <!-- Species List -->
+            <Border Grid.Row="2" Background="{DynamicResource BrushCardBg}" BorderBrush="{DynamicResource BrushCardBorder}" BorderThickness="1" CornerRadius="12" Padding="6" Margin="0,0,0,14">
+                <ListBox x:Name="SpeciesListBox" Background="Transparent" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled" MouseDoubleClick="SpeciesListBox_MouseDoubleClick">
+                    <ListBox.ItemContainerStyle>
+                        <Style TargetType="ListBoxItem">
+                            <Setter Property="Background" Value="Transparent" />
+                            <Setter Property="Margin" Value="0,0,0,3" />
+                            <Setter Property="Padding" Value="0" />
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="ListBoxItem">
+                                        <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="8" Padding="10,6" BorderThickness="1" BorderBrush="Transparent">
+                                            <ContentPresenter />
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource BrushCardBgHover}" />
+                                                <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource BrushCardBorderHover}" />
+                                            </Trigger>
+                                            <Trigger Property="IsSelected" Value="True">
+                                                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource BrushIconBoxBg}" />
+                                                <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource BrushBrandPrimary}" />
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
+                    </ListBox.ItemContainerStyle>
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="48" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+
+                                <Border Grid.Column="0" Width="44" Height="34" Background="{DynamicResource BrushControlBg}" CornerRadius="6" BorderBrush="{DynamicResource BrushCardBorder}" BorderThickness="1" Margin="0,0,8,0" VerticalAlignment="Center">
+                                    <Image controls:PokeIcon.Species="{Binding Id}" controls:PokeIcon.Scale="1" />
+                                </Border>
+
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding DisplayName}" FontWeight="Bold" FontSize="{DynamicResource FsBody}" Foreground="{DynamicResource BrushTextPrimary}" />
+                                    <StackPanel Orientation="Horizontal" Margin="0,2,0,0">
+                                        <controls:TypeBadge Type="{Binding Type1Es}" Margin="0,0,4,0" />
+                                        <controls:TypeBadge Type="{Binding Type2Es}" Visibility="{Binding HasType2Visibility}" />
+                                    </StackPanel>
+                                </StackPanel>
+                            </Grid>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </Border>
+
+            <!-- Bottom Buttons -->
+            <Grid Grid.Row="3">
+                <TextBlock x:Name="ResultsCountText" Text="{DynamicResource Loc_Ui_0Species}" FontSize="{DynamicResource FsBody}" Foreground="{DynamicResource BrushTextMuted}" VerticalAlignment="Center" />
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button Content="{DynamicResource Loc_Ui_Cancel}" Click="Cancel_Click" Style="{StaticResource ModernButton}" Padding="14,6" Margin="0,0,8,0" />
+                    <Button Content="{DynamicResource Loc_Ui_Select}" Click="Select_Click" Style="{StaticResource EmeraldButton}" Padding="16,6" FontWeight="Bold" />
+                </StackPanel>
+            </Grid>
+        </Grid>
+    </Border>
+</Window>

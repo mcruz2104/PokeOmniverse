@@ -1,0 +1,141 @@
+<UserControl x:Class="PokeOmniverse.App.Views.InventoryEditorPanel"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Foreground="{DynamicResource BrushTextPrimary}"
+        TextElement.Foreground="{DynamicResource BrushTextPrimary}"
+        Background="Transparent">
+
+    <!-- Bolsa de la partida. Mismas reglas que el resto de PkHax: separaciones de 8/16 y
+         todos los controles a CtlHeight de alto. -->
+    <UserControl.Resources>
+        <Style x:Key="PouchTab" TargetType="RadioButton" BasedOn="{StaticResource SubtabRadioButton}">
+            <Setter Property="Margin" Value="0" />
+            <Setter Property="Padding" Value="8,0" />
+        </Style>
+        <Style x:Key="InvButton" TargetType="Button" BasedOn="{StaticResource ModernButton}">
+            <Setter Property="Height" Value="{DynamicResource CtlHeight}" />
+            <Setter Property="Padding" Value="16,0" />
+        </Style>
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- Bolsillos -->
+        <Border Grid.Row="0" Background="{DynamicResource BrushBgDarkest}" BorderBrush="{DynamicResource BrushCardBorder}" BorderThickness="1"
+                CornerRadius="{DynamicResource RadiusControl}" Padding="4" Margin="0,0,0,8">
+            <UniformGrid Columns="5" Rows="1">
+                <RadioButton x:Name="TabPouchItems" Style="{StaticResource PouchTab}" IsChecked="True" Checked="PouchTab_Checked" Content="{DynamicResource Loc_InvTabItems}" />
+                <RadioButton x:Name="TabPouchKey" Style="{StaticResource PouchTab}" Checked="PouchTab_Checked" Content="{DynamicResource Loc_InvTabKey}" />
+                <RadioButton x:Name="TabPouchTm" Style="{StaticResource PouchTab}" Checked="PouchTab_Checked" Content="{DynamicResource Loc_InvTabTm}" />
+                <RadioButton x:Name="TabPouchMedicine" Style="{StaticResource PouchTab}" Checked="PouchTab_Checked" Content="{DynamicResource Loc_InvTabMedicine}" />
+                <RadioButton x:Name="TabPouchBerries" Style="{StaticResource PouchTab}" Checked="PouchTab_Checked" Content="{DynamicResource Loc_InvTabBerries}" />
+            </UniformGrid>
+        </Border>
+
+        <!-- Añadir / quitar / filtrar -->
+        <Grid Grid.Row="1" Margin="0,0,0,8">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <Button Grid.Column="0" Content="{DynamicResource Loc_InvBtnAddItem}" Style="{StaticResource EmeraldButton}" Height="{DynamicResource CtlHeight}" Padding="16,0" Click="AddItem_Click" />
+            <Button Grid.Column="1" Content="{DynamicResource Loc_InvBtnRemoveItem}" Style="{StaticResource InvButton}" Margin="8,0,0,0" Click="RemoveItem_Click" ToolTip="{DynamicResource Loc_Ui_RemoveTheSelectedItemFromTheBag}" />
+            <TextBox x:Name="TxtFilterCurrent" Grid.Column="2" Style="{StaticResource ModernTextBox}" Height="{DynamicResource CtlHeight}" Padding="8,0"
+                     VerticalContentAlignment="Center" Tag="{DynamicResource Loc_InvFilterCurrent}" Margin="8,0,0,0" TextChanged="TxtFilterCurrent_TextChanged" />
+            <Border Grid.Column="3" Background="{DynamicResource BrushBgDarkest}" BorderBrush="{DynamicResource BrushCardBorder}" BorderThickness="1"
+                    CornerRadius="{DynamicResource RadiusSmall}" Padding="12,0" Margin="8,0,0,0" Height="{DynamicResource CtlHeight}">
+                <TextBlock x:Name="TxtSlotsCount" Text="0 / 0" FontWeight="Bold" Foreground="{DynamicResource BrushEmerald}" VerticalAlignment="Center" />
+            </Border>
+        </Grid>
+
+        <!-- Lista de objetos -->
+        <Border Grid.Row="2" Background="{DynamicResource BrushBgDarkest}" BorderBrush="{DynamicResource BrushCardBorder}" BorderThickness="1"
+                CornerRadius="{DynamicResource RadiusSmall}" Padding="1" Margin="0,0,0,16">
+            <DataGrid x:Name="ItemsDataGrid"
+                      AutoGenerateColumns="False"
+                      CanUserAddRows="False"
+                      CanUserDeleteRows="False"
+                      HeadersVisibility="Column"
+                      GridLinesVisibility="Horizontal"
+                      HorizontalGridLinesBrush="{DynamicResource BrushCardBorder}"
+                      Background="Transparent"
+                      RowBackground="Transparent"
+                      AlternatingRowBackground="{DynamicResource BrushCardBg}"
+                      Foreground="{DynamicResource BrushTextPrimary}"
+                      BorderThickness="0"
+                      SelectionMode="Single"
+                      SelectionChanged="ItemsDataGrid_SelectionChanged">
+                <DataGrid.Resources>
+                    <SolidColorBrush x:Key="{x:Static SystemColors.HighlightBrushKey}" Color="Transparent" />
+                    <SolidColorBrush x:Key="{x:Static SystemColors.InactiveSelectionHighlightBrushKey}" Color="Transparent" />
+                </DataGrid.Resources>
+                <DataGrid.Columns>
+                    <DataGridTemplateColumn Header="{DynamicResource Loc_InvColItem}" SortMemberPath="Name" Width="*" MinWidth="200" IsReadOnly="True">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <StackPanel Orientation="Horizontal" Margin="8,3" VerticalAlignment="Center">
+                                    <!-- Sprite pixel del objeto (30×30, a píxel entero) -->
+                                    <Image Source="{Binding SpriteUrl}" Width="30" Height="30" Stretch="Uniform" VerticalAlignment="Center" RenderOptions.BitmapScalingMode="NearestNeighbor" />
+                                    <TextBlock Text="{Binding Name}" Margin="8,0,0,0" VerticalAlignment="Center" Foreground="{DynamicResource BrushTextPrimary}" />
+                                </StackPanel>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTextColumn Header="{DynamicResource Loc_InvColCount}" Binding="{Binding Count}" Width="160">
+                        <DataGridTextColumn.ElementStyle>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Margin" Value="12,8" />
+                                <Setter Property="TextAlignment" Value="Right" />
+                                <Setter Property="FontWeight" Value="Bold" />
+                                <Setter Property="Foreground" Value="{DynamicResource BrushEmerald}" />
+                                <Setter Property="VerticalAlignment" Value="Center" />
+                            </Style>
+                        </DataGridTextColumn.ElementStyle>
+                    </DataGridTextColumn>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+
+        <!-- Acciones: [Ordenar][Todos máx.]   Cantidad [-][n][+]   [Descartar][Aplicar] -->
+        <Grid Grid.Row="3">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="8" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="8" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <!-- Fila 1: cantidad del objeto seleccionado + utilidades -->
+            <StackPanel Grid.Row="0" Grid.Column="0" Orientation="Horizontal">
+                <TextBlock Text="{DynamicResource Loc_InvLabelCount}" FontWeight="Bold" Foreground="{DynamicResource BrushTextSecondary}" VerticalAlignment="Center" Margin="0,0,8,0" />
+                <Button Content="−" Style="{StaticResource InvButton}" Width="{DynamicResource CtlHeight}" Padding="0" Click="CountDown_Click" />
+                <TextBox x:Name="TxtItemCount" Style="{StaticResource ModernTextBox}" Width="72" Height="{DynamicResource CtlHeight}" Padding="4,0" Margin="8,0"
+                         TextAlignment="Center" VerticalContentAlignment="Center" Text="1" TextChanged="TxtItemCount_TextChanged" />
+                <Button Content="+" Style="{StaticResource InvButton}" Width="{DynamicResource CtlHeight}" Padding="0" Click="CountUp_Click" />
+            </StackPanel>
+            <StackPanel Grid.Row="0" Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="{DynamicResource Loc_InvBtnSort}" Style="{StaticResource InvButton}" Click="Sort_Click" />
+                <Button Content="{DynamicResource Loc_InvBtnMaxAll}" Style="{StaticResource InvButton}" Margin="8,0,0,0" Click="MaxAll_Click" />
+            </StackPanel>
+
+            <!-- Fila 2: descartar / aplicar, mitad y mitad -->
+            <Button Grid.Row="2" Grid.Column="0" Content="{DynamicResource Loc_InvBtnDiscard}" Style="{StaticResource InvButton}" Click="Discard_Click" />
+            <Button Grid.Row="2" Grid.Column="2" Content="{DynamicResource Loc_InvBtnSave}" Style="{StaticResource EmeraldButton}" Height="{DynamicResource CtlHeight}" Padding="16,0" Click="Save_Click" />
+        </Grid>
+    </Grid>
+</UserControl>

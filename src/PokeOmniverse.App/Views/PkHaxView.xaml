@@ -1,0 +1,757 @@
+<UserControl x:Class="PokeOmniverse.App.Views.PkHaxView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:sys="clr-namespace:System;assembly=System.Runtime"
+             xmlns:controls="clr-namespace:PokeOmniverse.App.Controls"
+             xmlns:local="clr-namespace:PokeOmniverse.App.Views"
+             mc:Ignorable="d"
+             Foreground="{DynamicResource BrushTextPrimary}"
+             TextElement.Foreground="{DynamicResource BrushTextPrimary}"
+             UseLayoutRounding="True" SnapsToDevicePixels="True"
+             AllowDrop="True" Drop="PkHaxView_Drop" DragOver="PkHaxView_DragOver"
+             d:DesignHeight="950" d:DesignWidth="1250">
+
+    <!--
+        Editor PKHeX. Reglas de maquetación (que todo cuadre):
+          · Separaciones siempre de 8 (dentro de un bloque) o 16 (entre bloques).
+          · Todos los controles de una fila miden CtlHeight de alto (sale del tamaño de letra).
+          · Las etiquetas de cada pestaña comparten ancho (SharedSizeGroup), así nunca se cortan
+            y los campos empiezan todos en la misma columna.
+          · Los bordes de selección no cambian de grosor (no mueven el contenido).
+    -->
+    <UserControl.Resources>
+
+        <!-- Caja: césped como en los juegos -->
+        <LinearGradientBrush x:Key="BrushBoxGrassBg" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#3A8A3A" Offset="0" />
+            <GradientStop Color="#449744" Offset="0.5" />
+            <GradientStop Color="#388438" Offset="1" />
+        </LinearGradientBrush>
+        <SolidColorBrush x:Key="BrushBoxSlotBorder" Color="#2E6D2E" />
+        <SolidColorBrush x:Key="BrushBoxSlotHover" Color="#58AF58" />
+        <SolidColorBrush x:Key="BrushBoxSlotSelected" Color="#FFFFFF" />
+
+        <!-- Etiqueta de campo -->
+        <Style x:Key="PkLabel" TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Foreground" Value="{DynamicResource BrushTextSecondary}" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Margin" Value="0,0,12,0" />
+        </Style>
+
+        <!-- Título de sección dentro de una pestaña -->
+        <Style x:Key="PkSection" TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Foreground" Value="{DynamicResource BrushTextPrimary}" />
+            <Setter Property="Margin" Value="0,0,0,8" />
+        </Style>
+
+        <Style x:Key="PkTextBox" TargetType="TextBox" BasedOn="{StaticResource ModernTextBox}">
+            <Setter Property="Height" Value="{DynamicResource CtlHeight}" />
+            <Setter Property="Padding" Value="8,0" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+        </Style>
+
+        <Style x:Key="PkCombo" TargetType="ComboBox" BasedOn="{StaticResource ModernComboBox}">
+            <Setter Property="Height" Value="{DynamicResource CtlHeight}" />
+        </Style>
+
+        <Style x:Key="PkButton" TargetType="Button" BasedOn="{StaticResource ModernButton}">
+            <Setter Property="Height" Value="{DynamicResource CtlHeight}" />
+            <Setter Property="Padding" Value="12,0" />
+        </Style>
+
+        <!-- Botón cuadrado de solo icono -->
+        <Style x:Key="PkIconButton" TargetType="Button" BasedOn="{StaticResource ModernButton}">
+            <Setter Property="Width" Value="{DynamicResource CtlHeight}" />
+            <Setter Property="Height" Value="{DynamicResource CtlHeight}" />
+            <Setter Property="Padding" Value="0" />
+        </Style>
+
+        <!-- Pestañas verticales del editor: la barra de color siempre ocupa su sitio -->
+        <Style x:Key="PkRailTab" TargetType="RadioButton">
+            <Setter Property="Foreground" Value="{DynamicResource BrushTextSecondary}" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Height" Value="{DynamicResource CtlHeight}" />
+            <Setter Property="Margin" Value="0,0,0,4" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <Border x:Name="TabBorder" Background="Transparent" BorderBrush="Transparent" BorderThickness="3,0,0,0"
+                                CornerRadius="{DynamicResource RadiusSmall}" Padding="10,0">
+                            <ContentPresenter HorizontalAlignment="Left" VerticalAlignment="Center">
+                                <ContentPresenter.Resources>
+                                    <Style TargetType="TextBlock" BasedOn="{StaticResource TextFollowsControl}" />
+                                </ContentPresenter.Resources>
+                            </ContentPresenter>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="TabBorder" Property="Background" Value="{DynamicResource BrushCardBgHover}" />
+                                <Setter Property="Foreground" Value="{DynamicResource BrushTextPrimary}" />
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="TabBorder" Property="Background" Value="{DynamicResource BrushCardBgHover}" />
+                                <Setter TargetName="TabBorder" Property="BorderBrush" Value="{DynamicResource BrushBrandPrimary}" />
+                                <Setter Property="Foreground" Value="{DynamicResource BrushTextPrimary}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Pestañas horizontales (Caja / Equipo / Inventario), todas del mismo ancho -->
+        <Style x:Key="PkTopTab" TargetType="RadioButton" BasedOn="{StaticResource SubtabRadioButton}">
+            <Setter Property="Height" Value="{DynamicResource CtlHeight}" />
+            <Setter Property="Margin" Value="0" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+        </Style>
+    </UserControl.Resources>
+
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- ═════════════════════ CABECERA: partida abierta + acciones ═════════════════════ -->
+        <StackPanel Grid.Row="0" Margin="0,0,0,16">
+            <Border x:Name="TopSaveToolbarCard" Style="{StaticResource ModernCard}" Padding="16,12"
+                    AllowDrop="True" Drop="TopSaveToolbar_Drop" DragOver="TopSaveToolbar_DragOver" DragLeave="TopSaveToolbar_DragLeave">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,16,0">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="{DynamicResource Loc_PkTitle}" FontSize="{DynamicResource FsTitle}" FontFamily="{DynamicResource AppDisplayFont}" FontWeight="Bold" VerticalAlignment="Center" />
+                            <Border Background="{DynamicResource BrushIconBoxBg}" BorderBrush="{DynamicResource BrushBrandPrimary}" BorderThickness="1"
+                                    CornerRadius="{DynamicResource RadiusSmall}" Padding="8,2" Margin="12,0,0,0" VerticalAlignment="Center">
+                                <TextBlock Text="{DynamicResource Loc_PkCoreVer}" FontWeight="Bold" Foreground="{DynamicResource BrushAccentText}" />
+                            </Border>
+                            <Border x:Name="SaveGameBadge" Background="{DynamicResource BrushBadgeSuccessBg}" BorderBrush="{DynamicResource BrushEmerald}" BorderThickness="1"
+                                    CornerRadius="{DynamicResource RadiusSmall}" Padding="8,2" Margin="8,0,0,0" VerticalAlignment="Center" Visibility="Collapsed">
+                                <TextBlock x:Name="SaveGameText" Text="SAV" FontWeight="Bold" Foreground="{DynamicResource BrushEmerald}" />
+                            </Border>
+                        </StackPanel>
+                        <TextBlock x:Name="SavePathText" Text="{DynamicResource Loc_DropSaveSub}" Foreground="{DynamicResource BrushTextSecondary}"
+                                   Margin="0,8,0,0" TextTrimming="CharacterEllipsis" />
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Button Style="{StaticResource PkButton}" Click="OpenSaveDialog_Click" Margin="0,0,8,0">
+                            <StackPanel Orientation="Horizontal">
+                                <controls:PixelIcon Kind="folder" Margin="0,0,8,0" VerticalAlignment="Center" />
+                                <TextBlock Text="{DynamicResource Loc_PkBtnOpenSave}" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Button>
+                        <Button x:Name="BtnExportTeam" Style="{StaticResource PkButton}" Click="ExportTeamShowdown_Click" IsEnabled="False" Margin="0,0,8,0"
+                                ToolTip="{DynamicResource Loc_PkBtnExportTeamTip}">
+                            <StackPanel Orientation="Horizontal">
+                                <controls:PixelIcon Kind="clipboard" Margin="0,0,8,0" VerticalAlignment="Center" />
+                                <TextBlock Text="{DynamicResource Loc_PkBtnExportTeam}" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Button>
+                        <Button x:Name="BtnSaveDisk" Style="{StaticResource EmeraldButton}" Height="{DynamicResource CtlHeight}" Padding="12,0" Click="SaveDisk_Click" IsEnabled="False">
+                            <StackPanel Orientation="Horizontal">
+                                <controls:PixelIcon Kind="save" Margin="0,0,8,0" VerticalAlignment="Center" />
+                                <TextBlock Text="{DynamicResource Loc_PkBtnSaveDisk}" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Zona para soltar la partida (se oculta al abrir una) -->
+            <Border x:Name="SaveDropZoneBorder" Style="{StaticResource ModernCard}" BorderBrush="{DynamicResource BrushBrandPrimary}" BorderThickness="2"
+                    Height="88" Margin="0,16,0,0" Cursor="Hand"
+                    AllowDrop="True" Drop="SaveDropZone_Drop" DragOver="SaveDropZone_DragOver" DragLeave="SaveDropZone_DragLeave" MouseDown="SaveDropZone_MouseDown">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <Border Width="48" Height="48" CornerRadius="{DynamicResource RadiusControl}" Background="{DynamicResource BrushIconBoxBg}"
+                            BorderBrush="{DynamicResource BrushBrandPrimary}" BorderThickness="1" Margin="0,0,16,0">
+                        <controls:PixelIcon Kind="bolt" FontSize="{DynamicResource FsHeader}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="{DynamicResource Loc_DropSaveTitle}" FontSize="{DynamicResource FsTitle}" FontFamily="{DynamicResource AppDisplayFont}" FontWeight="Bold" />
+                        <TextBlock Text="{DynamicResource Loc_DropSaveSub}" Foreground="{DynamicResource BrushTextSecondary}" Margin="0,8,0,0" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+
+        <!-- ═════════════════════ ZONA DE TRABAJO: editor | partida (mitad y mitad) ═════════════════════ -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" MinWidth="500" />
+                <ColumnDefinition Width="16" />
+                <ColumnDefinition Width="*" MinWidth="460" />
+            </Grid.ColumnDefinitions>
+
+            <!-- ───────────── EDITOR DEL POKÉMON ───────────── -->
+            <Border Grid.Column="0" Style="{StaticResource ModernCard}" Padding="16">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" MinWidth="160" />
+                        <ColumnDefinition Width="16" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <!-- Columna izquierda: icono grande + pestañas -->
+                    <StackPanel Grid.Column="0" Grid.Row="0">
+                        <Border Width="160" Height="160" Background="{DynamicResource BrushBgDarkest}" BorderBrush="{DynamicResource BrushCardBorder}" BorderThickness="1"
+                                CornerRadius="{DynamicResource RadiusControl}" Margin="0,0,0,16">
+                            <Grid>
+                                <Image x:Name="ImgEditorPokemonSprite" RenderOptions.BitmapScalingMode="NearestNeighbor"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                <TextBlock x:Name="TxtEditorEmptyPlaceholder" Text="?" FontSize="{DynamicResource FsHero}" FontFamily="{DynamicResource AppDisplayFont}" FontWeight="Bold" Foreground="{DynamicResource BrushTextMuted}"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                <controls:PixelIcon Kind="sparkle" x:Name="TxtEditorShinyStar" Foreground="{DynamicResource BrushAmber}"
+                                           HorizontalAlignment="Right" VerticalAlignment="Top" Margin="8" Visibility="Collapsed" />
+                                <controls:PixelIcon Kind="check" x:Name="TxtEditorLegalityIcon" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="8"
+                                           ToolTip="{DynamicResource Loc_Ui_Legality}" Visibility="Collapsed" />
+                            </Grid>
+                        </Border>
+
+                        <RadioButton x:Name="TabEditorInicio" Content="{DynamicResource Loc_PkTabMain}" Style="{StaticResource PkRailTab}" IsChecked="True" Checked="EditorTab_Checked" />
+                        <RadioButton x:Name="TabEditorEncuentro" Content="{DynamicResource Loc_PkTabMet}" Style="{StaticResource PkRailTab}" Checked="EditorTab_Checked" />
+                        <RadioButton x:Name="TabEditorEstadisticas" Content="{DynamicResource Loc_PkTabStats}" Style="{StaticResource PkRailTab}" Checked="EditorTab_Checked" />
+                        <RadioButton x:Name="TabEditorMovimiento" Content="{DynamicResource Loc_PkTabMoves}" Style="{StaticResource PkRailTab}" Checked="EditorTab_Checked" />
+                        <RadioButton x:Name="TabEditorCosmetica" Visibility="Collapsed" Content="{DynamicResource Loc_PkTabCosmetics}" Style="{StaticResource PkRailTab}" Checked="EditorTab_Checked" />
+                        <RadioButton x:Name="TabEditorEoVarios" Visibility="Collapsed" Content="{DynamicResource Loc_PkTabOtMisc}" Style="{StaticResource PkRailTab}" Checked="EditorTab_Checked" />
+                    </StackPanel>
+
+                    <!-- Columna derecha: contenido de la pestaña -->
+                    <ScrollViewer Grid.Column="2" Grid.Row="0" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="0,0,8,0">
+                        <StackPanel Grid.IsSharedSizeScope="True">
+
+                            <!-- ── INICIO ── -->
+                            <StackPanel x:Name="PanelEditorInicio" Visibility="Visible">
+                                <Grid Margin="0,0,0,8">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" SharedSizeGroup="L" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="PID" Style="{StaticResource PkLabel}" />
+                                    <TextBox x:Name="TxtPid" Grid.Column="1" Style="{StaticResource PkTextBox}" Text="00000000" />
+                                    <Button Grid.Column="2" Content="⇄" Style="{StaticResource PkIconButton}" Margin="8,0,0,0" ToolTip="{DynamicResource Loc_Ui_FlipPid}" Click="InvertPid_Click" />
+                                    <Button Grid.Column="3" Content="{DynamicResource Loc_PkBtnGenerate}" Style="{StaticResource PkButton}" Margin="8,0,0,0" Click="GeneratePid_Click" />
+                                </Grid>
+
+                                <Grid Margin="0,0,0,8">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" SharedSizeGroup="L" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="{DynamicResource Loc_PkLabelSpecies}" Style="{StaticResource PkLabel}" />
+                                    <controls:SearchPickerButton x:Name="PickerSpecies" Grid.Column="1" Height="{DynamicResource CtlHeight}" Placeholder="(Vacío / None)" SelectionChanged="PickerSpecies_SelectionChanged" />
+                                </Grid>
+
+                                <Grid Margin="0,0,0,8">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" SharedSizeGroup="L" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <CheckBox x:Name="ChkIsNicknamed" Content="{DynamicResource Loc_PkLabelNickname}" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,12,0" />
+                                    <TextBox x:Name="TxtNickname" Grid.Column="1" Style="{StaticResource PkTextBox}" />
+                                </Grid>
+
+                                <Grid Margin="0,0,0,8">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" SharedSizeGroup="L" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="72" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="{DynamicResource Loc_PkLabelExp}" Style="{StaticResource PkLabel}" />
+                                    <TextBox x:Name="TxtExp" Grid.Column="1" Style="{StaticResource PkTextBox}" Text="0" />
+                                    <TextBlock Grid.Column="2" Text="{DynamicResource Loc_PkLabelLevel}" Style="{StaticResource PkLabel}" Margin="16,0,8,0" />
+                                    <TextBox x:Name="TxtLevel" Grid.Column="3" Style="{StaticResource PkTextBox}" Text="1" TextAlignment="Center" TextChanged="TxtLevel_TextChanged" />
+                                </Grid>
+
+                                <Grid Margin="0,0,0,8">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" SharedSizeGroup="L" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="{DynamicResource Loc_PkLabelNature}" Style="{StaticResource PkLabel}" />
+                                    <controls:SearchPickerButton x:Name="PickerNature" Grid.Column="1" Height="{DynamicResource CtlHeight}" Placeholder="Fuerte / Hardy" SelectionChanged="PickerNature_SelectionChanged" />
+                                    <Button Grid.Column="2" Style="{StaticResource PkButton}" Margin="8,0,0,0" Click="RandomNature_Click" ToolTip="{DynamicResource Loc_PkBtnRandomNatureTip}">
+                                        <controls:PixelIcon Kind="dice" VerticalAlignment="Center" />
+                                    </Button>
+                                </Grid>
+
+                                <Grid Margin="0,0,0,8">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" SharedSizeGroup="L" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="{DynamicResource Loc_PkLabelForm}" Style="{StaticResource PkLabel}" />
+                                    <ComboBox x:Name="CmbForm" Grid.Column="1" Style="{StaticResource PkCombo}" SelectionChanged="CmbForm_SelectionChanged" />
+                                </Grid>
+
+                                <Grid Margin="0,0,0,8">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" SharedSizeGroup="L" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="{DynamicResource Loc_PkLabelHeldItem}" Style="{StaticResource PkLabel}" />
+                                    <controls:SearchPickerButton x:Name="PickerHeldItem" Grid.Column="1" Height="{DynamicResource CtlHeight}" Placeholder="(Ningún objeto)" SelectionChanged="PickerHeldItem_SelectionChanged" />
+                                </Grid>
+
+                                <Grid Margin="0,0,0,8">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" SharedSizeGroup="L" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="{DynamicResource Loc_PkLabelAbility}" Style="{StaticResource PkLabel}" />
+                                    <controls:SearchPickerButton x:Name="PickerAbility" Grid.Column="1" Height="{DynamicResource CtlHeight}" Placeholder="(Ninguna / None)" SelectionChanged="PickerAbility_SelectionChanged" />
+                                    <TextBox x:Name="TxtAbilityNum" Grid.Column="2" Style="{StaticResource PkTextBox}" Margin="8,0,0,0" MinWidth="56" Padding="0" Text="0" TextAlignment="Center" IsReadOnly="True" />
+                                </Grid>
+
+                                <Grid Margin="0,0,0,16">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" SharedSizeGroup="L" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="{DynamicResource Loc_PkLabelLanguage}" Style="{StaticResource PkLabel}" />
+                                    <ComboBox x:Name="CmbLanguage" Grid.Column="1" Style="{StaticResource PkCombo}">
+                                        <!-- Tag = LanguageID de PKHeX -->
+                                        <ComboBoxItem Content="ES-ES (Español)" Tag="7" IsSelected="True" />
+                                        <ComboBoxItem Content="EN (English)" Tag="2" />
+                                        <ComboBoxItem Content="JA (Japanese)" Tag="1" />
+                                        <ComboBoxItem Content="FR (French)" Tag="3" />
+                                        <ComboBoxItem Content="IT (Italian)" Tag="4" />
+                                        <ComboBoxItem Content="DE (German)" Tag="5" />
+                                        <ComboBoxItem Content="KO (Korean)" Tag="8" />
+                                        <ComboBoxItem Content="ZH (Chinese)" Tag="9" />
+                                    </ComboBox>
+                                </Grid>
+
+                                <Border Background="{DynamicResource BrushBgDarkest}" BorderBrush="{DynamicResource BrushCardBorder}" BorderThickness="1"
+                                        CornerRadius="{DynamicResource RadiusSmall}" Padding="12,8">
+                                    <UniformGrid Rows="1" Columns="3">
+                                        <CheckBox x:Name="ChkIsEgg" Content="{DynamicResource Loc_PkCheckEgg}" VerticalAlignment="Center" />
+                                        <CheckBox x:Name="ChkPokerusInfected" Content="{DynamicResource Loc_PkCheckInfected}" VerticalAlignment="Center" />
+                                        <CheckBox x:Name="ChkPokerusCured" Content="{DynamicResource Loc_PkCheckCured}" VerticalAlignment="Center" />
+                                    </UniformGrid>
+                                </Border>
+                            </StackPanel>
+
+                            <!-- ── ENCUENTRO ── -->
+                            <StackPanel x:Name="PanelEditorEncuentro" Visibility="Collapsed">
+                                <Grid Margin="0,0,0,8">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" SharedSizeGroup="L" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="{DynamicResource Loc_PkOriginGame}" Style="{StaticResource PkLabel}" />
+                                    <controls:SearchPickerButton x:Name="PickerOriginGame" Grid.Column="1" Height="{DynamicResource CtlHeight}" Placeholder="Pokemon Game" SelectionChanged="PickerOriginGame_SelectionChanged" />
+                                </Grid>
+                                <Grid Margin="0,0,0,8">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" SharedSizeGroup="L" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="{DynamicResource Loc_PkMetLocation}" Style="{StaticResource PkLabel}" />
+                                    <TextBox x:Name="TxtMetLocation" Grid.Column="1" Style="{StaticResource PkTextBox}" Text="0" />
+                                </Grid>
+                                <Grid Margin="0,0,0,8">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" SharedSizeGroup="L" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="{DynamicResource Loc_PkMetLevel}" Style="{StaticResource PkLabel}" />
+                                    <TextBox x:Name="TxtMetLevel" Grid.Column="1" Style="{StaticResource PkTextBox}" Text="1" />
+                                </Grid>
+                                <Grid Margin="0,0,0,8">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" SharedSizeGroup="L" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="{DynamicResource Loc_PkMetDate}" Style="{StaticResource PkLabel}" />
+                                    <TextBox x:Name="TxtMetDate" Grid.Column="1" Style="{StaticResource PkTextBox}" Text="2026-09-10" />
+                                </Grid>
+                                <Grid Margin="0,0,0,16">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" SharedSizeGroup="L" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="Poké Ball" Style="{StaticResource PkLabel}" />
+                                    <controls:SearchPickerButton x:Name="PickerBall" Grid.Column="1" Height="{DynamicResource CtlHeight}" Placeholder="Poké Ball" SelectionChanged="PickerBall_SelectionChanged" />
+                                </Grid>
+                                <CheckBox x:Name="ChkFateful" Content="{DynamicResource Loc_Ui_FatefulEncounter}" />
+                            </StackPanel>
+
+                            <!-- ── ESTADÍSTICAS ── -->
+                            <StackPanel x:Name="PanelEditorEstadisticas" Visibility="Collapsed">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" MinWidth="56" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+                                    <Grid.Resources>
+                                        <Style x:Key="StatIn" TargetType="TextBox" BasedOn="{StaticResource PkTextBox}">
+                                            <Setter Property="Margin" Value="4,0,4,8" />
+                                            <Setter Property="Padding" Value="2,0" />
+                                            <Setter Property="TextAlignment" Value="Center" />
+                                            <Setter Property="FontWeight" Value="Bold" />
+                                        </Style>
+                                        <Style x:Key="StatHead" TargetType="TextBlock" BasedOn="{StaticResource PkLabel}">
+                                            <Setter Property="HorizontalAlignment" Value="Center" />
+                                            <Setter Property="Margin" Value="0,0,0,8" />
+                                        </Style>
+                                        <Style x:Key="StatName" TargetType="TextBlock" BasedOn="{StaticResource PkLabel}">
+                                            <Setter Property="Foreground" Value="{DynamicResource BrushTextPrimary}" />
+                                            <Setter Property="Margin" Value="0,0,12,8" />
+                                        </Style>
+                                        <Style x:Key="StatVal" TargetType="TextBlock" BasedOn="{StaticResource PkLabel}">
+                                            <Setter Property="HorizontalAlignment" Value="Center" />
+                                            <Setter Property="Margin" Value="0,0,0,8" />
+                                        </Style>
+                                    </Grid.Resources>
+
+                                    <TextBlock Grid.Row="0" Grid.Column="0" Text="{DynamicResource Loc_PkStatHeaderStat}" Style="{StaticResource StatHead}" HorizontalAlignment="Left" />
+                                    <TextBlock Grid.Row="0" Grid.Column="1" Text="{DynamicResource Loc_PkStatHeaderBase}" Style="{StaticResource StatHead}" />
+                                    <TextBlock Grid.Row="0" Grid.Column="2" Text="{DynamicResource Loc_PkStatHeaderIV}" Style="{StaticResource StatHead}" />
+                                    <TextBlock Grid.Row="0" Grid.Column="3" Text="{DynamicResource Loc_PkStatHeaderEV}" Style="{StaticResource StatHead}" />
+                                    <TextBlock Grid.Row="0" Grid.Column="4" Text="{DynamicResource Loc_PkStatHeaderTotal}" Style="{StaticResource StatHead}" />
+
+                                    <TextBlock Grid.Row="1" Text="{DynamicResource Loc_PkStatHp}" Style="{StaticResource StatName}" />
+                                    <TextBlock x:Name="TxtBaseHp" Grid.Row="1" Grid.Column="1" Text="0" Style="{StaticResource StatVal}" />
+                                    <TextBox x:Name="TxtIvHp" Grid.Row="1" Grid.Column="2" Style="{StaticResource StatIn}" Text="31" TextChanged="StatInput_TextChanged" />
+                                    <TextBox x:Name="TxtEvHp" Grid.Row="1" Grid.Column="3" Style="{StaticResource StatIn}" Text="0" TextChanged="StatInput_TextChanged" />
+                                    <TextBlock x:Name="TxtTotalHp" Grid.Row="1" Grid.Column="4" Text="0" Style="{StaticResource StatVal}" Foreground="{DynamicResource BrushEmerald}" />
+
+                                    <TextBlock Grid.Row="2" Text="{DynamicResource Loc_PkStatAtk}" Style="{StaticResource StatName}" />
+                                    <TextBlock x:Name="TxtBaseAtk" Grid.Row="2" Grid.Column="1" Text="0" Style="{StaticResource StatVal}" />
+                                    <TextBox x:Name="TxtIvAtk" Grid.Row="2" Grid.Column="2" Style="{StaticResource StatIn}" Text="31" TextChanged="StatInput_TextChanged" />
+                                    <TextBox x:Name="TxtEvAtk" Grid.Row="2" Grid.Column="3" Style="{StaticResource StatIn}" Text="0" TextChanged="StatInput_TextChanged" />
+                                    <TextBlock x:Name="TxtTotalAtk" Grid.Row="2" Grid.Column="4" Text="0" Style="{StaticResource StatVal}" Foreground="{DynamicResource BrushEmerald}" />
+
+                                    <TextBlock Grid.Row="3" Text="{DynamicResource Loc_PkStatDef}" Style="{StaticResource StatName}" />
+                                    <TextBlock x:Name="TxtBaseDef" Grid.Row="3" Grid.Column="1" Text="0" Style="{StaticResource StatVal}" />
+                                    <TextBox x:Name="TxtIvDef" Grid.Row="3" Grid.Column="2" Style="{StaticResource StatIn}" Text="31" TextChanged="StatInput_TextChanged" />
+                                    <TextBox x:Name="TxtEvDef" Grid.Row="3" Grid.Column="3" Style="{StaticResource StatIn}" Text="0" TextChanged="StatInput_TextChanged" />
+                                    <TextBlock x:Name="TxtTotalDef" Grid.Row="3" Grid.Column="4" Text="0" Style="{StaticResource StatVal}" Foreground="{DynamicResource BrushEmerald}" />
+
+                                    <TextBlock Grid.Row="4" Text="{DynamicResource Loc_PkStatSpA}" Style="{StaticResource StatName}" />
+                                    <TextBlock x:Name="TxtBaseSpA" Grid.Row="4" Grid.Column="1" Text="0" Style="{StaticResource StatVal}" />
+                                    <TextBox x:Name="TxtIvSpA" Grid.Row="4" Grid.Column="2" Style="{StaticResource StatIn}" Text="31" TextChanged="StatInput_TextChanged" />
+                                    <TextBox x:Name="TxtEvSpA" Grid.Row="4" Grid.Column="3" Style="{StaticResource StatIn}" Text="0" TextChanged="StatInput_TextChanged" />
+                                    <TextBlock x:Name="TxtTotalSpA" Grid.Row="4" Grid.Column="4" Text="0" Style="{StaticResource StatVal}" Foreground="{DynamicResource BrushEmerald}" />
+
+                                    <TextBlock Grid.Row="5" Text="{DynamicResource Loc_PkStatSpD}" Style="{StaticResource StatName}" />
+                                    <TextBlock x:Name="TxtBaseSpD" Grid.Row="5" Grid.Column="1" Text="0" Style="{StaticResource StatVal}" />
+                                    <TextBox x:Name="TxtIvSpD" Grid.Row="5" Grid.Column="2" Style="{StaticResource StatIn}" Text="31" TextChanged="StatInput_TextChanged" />
+                                    <TextBox x:Name="TxtEvSpD" Grid.Row="5" Grid.Column="3" Style="{StaticResource StatIn}" Text="0" TextChanged="StatInput_TextChanged" />
+                                    <TextBlock x:Name="TxtTotalSpD" Grid.Row="5" Grid.Column="4" Text="0" Style="{StaticResource StatVal}" Foreground="{DynamicResource BrushEmerald}" />
+
+                                    <TextBlock Grid.Row="6" Text="{DynamicResource Loc_PkStatSpe}" Style="{StaticResource StatName}" />
+                                    <TextBlock x:Name="TxtBaseSpe" Grid.Row="6" Grid.Column="1" Text="0" Style="{StaticResource StatVal}" />
+                                    <TextBox x:Name="TxtIvSpe" Grid.Row="6" Grid.Column="2" Style="{StaticResource StatIn}" Text="31" TextChanged="StatInput_TextChanged" />
+                                    <TextBox x:Name="TxtEvSpe" Grid.Row="6" Grid.Column="3" Style="{StaticResource StatIn}" Text="0" TextChanged="StatInput_TextChanged" />
+                                    <TextBlock x:Name="TxtTotalSpe" Grid.Row="6" Grid.Column="4" Text="0" Style="{StaticResource StatVal}" Foreground="{DynamicResource BrushEmerald}" />
+                                </Grid>
+
+                                <Border Background="{DynamicResource BrushBgDarkest}" BorderBrush="{DynamicResource BrushCardBorder}" BorderThickness="1"
+                                        CornerRadius="{DynamicResource RadiusSmall}" Padding="12,8" Margin="0,8,0,0">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                            <TextBlock Text="{DynamicResource Loc_PkTotalEvsPrefix}" Foreground="{DynamicResource BrushTextSecondary}" Margin="0,0,8,0" />
+                                            <TextBlock x:Name="TxtTotalEvsDisplay" Text="0 / 510" FontWeight="Bold" Foreground="{DynamicResource BrushEmerald}" />
+                                        </StackPanel>
+                                        <Button Grid.Column="1" Content="{DynamicResource Loc_PkBtnMaxIvs}" Style="{StaticResource PkButton}" Margin="8,0,0,0" Click="MaxIVs_Click" />
+                                        <Button Grid.Column="2" Content="{DynamicResource Loc_PkBtnClearEvs}" Style="{StaticResource PkButton}" Margin="8,0,0,0" Click="ClearEVs_Click" />
+                                    </Grid>
+                                </Border>
+                            </StackPanel>
+
+                            <!-- ── MOVIMIENTOS ── -->
+                            <StackPanel x:Name="PanelEditorMovimiento" Visibility="Collapsed">
+                                <Grid Margin="0,0,0,8">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="{DynamicResource Loc_Ui_Moves2}" Style="{StaticResource PkSection}" VerticalAlignment="Center" Margin="0" />
+                                    <Button Grid.Column="1" Style="{StaticResource PkButton}" Click="ClearMoves_Click" ToolTip="{DynamicResource Loc_PkBtnClearMovesTip}">
+                                        <StackPanel Orientation="Horizontal">
+                                            <controls:PixelIcon Kind="broom" Margin="0,0,8,0" VerticalAlignment="Center" />
+                                            <TextBlock Text="{DynamicResource Loc_PkBtnClearMoves}" VerticalAlignment="Center" />
+                                        </StackPanel>
+                                    </Button>
+                                </Grid>
+
+                                <Grid Margin="0,0,0,8">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="56" />
+                                        <ColumnDefinition Width="88" />
+                                    </Grid.ColumnDefinitions>
+                                    <controls:SearchPickerButton x:Name="PickerMove1" Height="{DynamicResource CtlHeight}" Placeholder="(Ninguno / None)" SelectionChanged="PickerMove_SelectionChanged" />
+                                    <TextBox x:Name="TxtPp1" Grid.Column="1" Style="{StaticResource PkTextBox}" Margin="8,0,0,0" Text="0" TextAlignment="Center" ToolTip="PP" />
+                                    <ComboBox x:Name="CmbPpUp1" Grid.Column="2" Style="{StaticResource PkCombo}" Margin="8,0,0,0">
+                                        <ComboBoxItem Content="+0 PP" IsSelected="True" /><ComboBoxItem Content="+1 PP" /><ComboBoxItem Content="+2 PP" /><ComboBoxItem Content="+3 PP" />
+                                    </ComboBox>
+                                </Grid>
+                                <Grid Margin="0,0,0,8">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="56" />
+                                        <ColumnDefinition Width="88" />
+                                    </Grid.ColumnDefinitions>
+                                    <controls:SearchPickerButton x:Name="PickerMove2" Height="{DynamicResource CtlHeight}" Placeholder="(Ninguno / None)" SelectionChanged="PickerMove_SelectionChanged" />
+                                    <TextBox x:Name="TxtPp2" Grid.Column="1" Style="{StaticResource PkTextBox}" Margin="8,0,0,0" Text="0" TextAlignment="Center" ToolTip="PP" />
+                                    <ComboBox x:Name="CmbPpUp2" Grid.Column="2" Style="{StaticResource PkCombo}" Margin="8,0,0,0">
+                                        <ComboBoxItem Content="+0 PP" IsSelected="True" /><ComboBoxItem Content="+1 PP" /><ComboBoxItem Content="+2 PP" /><ComboBoxItem Content="+3 PP" />
+                                    </ComboBox>
+                                </Grid>
+                                <Grid Margin="0,0,0,8">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="56" />
+                                        <ColumnDefinition Width="88" />
+                                    </Grid.ColumnDefinitions>
+                                    <controls:SearchPickerButton x:Name="PickerMove3" Height="{DynamicResource CtlHeight}" Placeholder="(Ninguno / None)" SelectionChanged="PickerMove_SelectionChanged" />
+                                    <TextBox x:Name="TxtPp3" Grid.Column="1" Style="{StaticResource PkTextBox}" Margin="8,0,0,0" Text="0" TextAlignment="Center" ToolTip="PP" />
+                                    <ComboBox x:Name="CmbPpUp3" Grid.Column="2" Style="{StaticResource PkCombo}" Margin="8,0,0,0">
+                                        <ComboBoxItem Content="+0 PP" IsSelected="True" /><ComboBoxItem Content="+1 PP" /><ComboBoxItem Content="+2 PP" /><ComboBoxItem Content="+3 PP" />
+                                    </ComboBox>
+                                </Grid>
+                                <Grid Margin="0,0,0,16">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="56" />
+                                        <ColumnDefinition Width="88" />
+                                    </Grid.ColumnDefinitions>
+                                    <controls:SearchPickerButton x:Name="PickerMove4" Height="{DynamicResource CtlHeight}" Placeholder="(Ninguno / None)" SelectionChanged="PickerMove_SelectionChanged" />
+                                    <TextBox x:Name="TxtPp4" Grid.Column="1" Style="{StaticResource PkTextBox}" Margin="8,0,0,0" Text="0" TextAlignment="Center" ToolTip="PP" />
+                                    <ComboBox x:Name="CmbPpUp4" Grid.Column="2" Style="{StaticResource PkCombo}" Margin="8,0,0,0">
+                                        <ComboBoxItem Content="+0 PP" IsSelected="True" /><ComboBoxItem Content="+1 PP" /><ComboBoxItem Content="+2 PP" /><ComboBoxItem Content="+3 PP" />
+                                    </ComboBox>
+                                </Grid>
+
+                                <TextBlock Text="{DynamicResource Loc_Ui_RelearnMoves}" Style="{StaticResource PkSection}" />
+                                <controls:SearchPickerButton x:Name="PickerRelearn1" Height="{DynamicResource CtlHeight}" Margin="0,0,0,8" Placeholder="(Ninguno / None)" SelectionChanged="PickerRelearn_SelectionChanged" />
+                                <controls:SearchPickerButton x:Name="PickerRelearn2" Height="{DynamicResource CtlHeight}" Margin="0,0,0,8" Placeholder="(Ninguno / None)" SelectionChanged="PickerRelearn_SelectionChanged" />
+                                <controls:SearchPickerButton x:Name="PickerRelearn3" Height="{DynamicResource CtlHeight}" Margin="0,0,0,8" Placeholder="(Ninguno / None)" SelectionChanged="PickerRelearn_SelectionChanged" />
+                                <controls:SearchPickerButton x:Name="PickerRelearn4" Height="{DynamicResource CtlHeight}" Placeholder="(Ninguno / None)" SelectionChanged="PickerRelearn_SelectionChanged" />
+                            </StackPanel>
+
+                            <!-- ── COSMÉTICA ── -->
+                            <StackPanel x:Name="PanelEditorCosmetica" Visibility="Visible" Margin="0,24,0,0">
+                                <TextBlock Text="{DynamicResource Loc_PkTabCosmetics}" Style="{StaticResource PkSection}" />
+                                <CheckBox x:Name="ChkIsShiny" Content="{DynamicResource Loc_Ui_Shiny}" FontWeight="Bold" Margin="0,0,0,16"
+                                          Checked="ChkIsShiny_CheckedChanged" Unchecked="ChkIsShiny_CheckedChanged" />
+                                <Grid Margin="0,0,0,8">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" SharedSizeGroup="L" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="{DynamicResource Loc_PkGender}" Style="{StaticResource PkLabel}" />
+                                    <ComboBox x:Name="CmbGender" Grid.Column="1" Style="{StaticResource PkCombo}">
+                                        <ComboBoxItem Content="{DynamicResource Loc_Ui_Male}" IsSelected="True" />
+                                        <ComboBoxItem Content="{DynamicResource Loc_Ui_Female}" />
+                                        <ComboBoxItem Content="{DynamicResource Loc_Ui_Genderless}" />
+                                    </ComboBox>
+                                </Grid>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" SharedSizeGroup="L" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="{DynamicResource Loc_Ui_Friendship}" Style="{StaticResource PkLabel}" />
+                                    <TextBox x:Name="TxtFriendship" Grid.Column="1" Style="{StaticResource PkTextBox}" Text="255" />
+                                </Grid>
+                            </StackPanel>
+
+                            <!-- ── EO / VARIOS ── -->
+                            <StackPanel x:Name="PanelEditorEoVarios" Visibility="Collapsed" Margin="0,24,0,0">
+                                <TextBlock Text="{DynamicResource Loc_PkTabOtMisc}" Style="{StaticResource PkSection}" />
+                                <Grid Margin="0,0,0,8">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" SharedSizeGroup="L" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="{DynamicResource Loc_Ui_TrainerOt}" Style="{StaticResource PkLabel}" />
+                                    <TextBox x:Name="TxtOtName" Grid.Column="1" Style="{StaticResource PkTextBox}" Text="Trainer" />
+                                </Grid>
+                                <Grid Margin="0,0,0,8">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" SharedSizeGroup="L" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="{DynamicResource Loc_Ui_OtGender}" Style="{StaticResource PkLabel}" />
+                                    <ComboBox x:Name="CmbOtGender" Grid.Column="1" Style="{StaticResource PkCombo}">
+                                        <ComboBoxItem Content="{DynamicResource Loc_Ui_Boy}" IsSelected="True" />
+                                        <ComboBoxItem Content="{DynamicResource Loc_Ui_Girl}" />
+                                    </ComboBox>
+                                </Grid>
+                                <Grid Margin="0,0,0,8">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" SharedSizeGroup="L" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="TID" Style="{StaticResource PkLabel}" />
+                                    <TextBox x:Name="TxtOtTid" Grid.Column="1" Style="{StaticResource PkTextBox}" Text="00000" />
+                                    <TextBlock Grid.Column="2" Text="SID" Style="{StaticResource PkLabel}" Margin="16,0,8,0" />
+                                    <TextBox x:Name="TxtOtSid" Grid.Column="3" Style="{StaticResource PkTextBox}" Text="00000" />
+                                </Grid>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" SharedSizeGroup="L" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="{DynamicResource Loc_Ui_EncryptionHex}" Style="{StaticResource PkLabel}" />
+                                    <TextBox x:Name="TxtEncryptionConstant" Grid.Column="1" Style="{StaticResource PkTextBox}" Text="00000000" />
+                                </Grid>
+                            </StackPanel>
+                        </StackPanel>
+                    </ScrollViewer>
+
+                    <!-- Acciones del editor: siempre a la vista, cuatro botones iguales -->
+                    <UniformGrid Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="3" Rows="1" Columns="4" Margin="0,16,0,0">
+                        <Button x:Name="BtnSetPokemon" Style="{StaticResource EmeraldButton}" Height="{DynamicResource CtlHeight}" Padding="8,0" Margin="0,0,4,0"
+                                Content="{DynamicResource Loc_PkBtnSet}" Click="SetPokemon_Click" IsEnabled="False" />
+                        <Button x:Name="BtnCopyPokemon" Style="{StaticResource PkButton}" Margin="4,0,4,0"
+                                Content="{DynamicResource Loc_PkBtnCopy}" ToolTip="{DynamicResource Loc_PkBtnCopyTip}" Click="CopyPokemon_Click" IsEnabled="False" />
+                        <Button x:Name="BtnPastePokemon" Style="{StaticResource PkButton}" Margin="4,0,4,0"
+                                Content="{DynamicResource Loc_PkBtnPaste}" ToolTip="{DynamicResource Loc_PkBtnPasteTip}" Click="PastePokemon_Click" IsEnabled="False" />
+                        <Button x:Name="BtnDeletePokemon" Style="{StaticResource PkButton}" Margin="4,0,0,0"
+                                Content="{DynamicResource Loc_PkBtnDelete}" Click="DeletePokemon_Click" IsEnabled="False" />
+                    </UniformGrid>
+                </Grid>
+            </Border>
+
+            <!-- ───────────── PARTIDA: Caja / Equipo / Inventario ───────────── -->
+            <Border Grid.Column="2" Style="{StaticResource ModernCard}" Padding="16">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <Border Grid.Row="0" Background="{DynamicResource BrushBgDarkest}" BorderBrush="{DynamicResource BrushCardBorder}" BorderThickness="1"
+                            CornerRadius="{DynamicResource RadiusControl}" Padding="4" Margin="0,0,0,16">
+                        <UniformGrid Rows="1" Columns="3">
+                            <RadioButton x:Name="TabSaveCaja" Content="{DynamicResource Loc_PkSubtabBox}" Style="{StaticResource PkTopTab}" IsChecked="True" Checked="SaveTab_Checked" />
+                            <RadioButton x:Name="TabSaveEquipo" Content="{DynamicResource Loc_PkSubtabParty}" Style="{StaticResource PkTopTab}" Checked="SaveTab_Checked" />
+                            <RadioButton x:Name="TabSaveInventario" Content="{DynamicResource Loc_PkSubtabInventory}" Style="{StaticResource PkTopTab}" Checked="SaveTab_Checked" />
+                        </UniformGrid>
+                    </Border>
+
+                    <Grid Grid.Row="1">
+                        <!-- ── CAJA ── -->
+                        <Grid x:Name="PanelSaveCaja" Visibility="Visible">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+
+                            <Grid Grid.Row="0" Margin="0,0,0,8">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <Button Grid.Column="0" Style="{StaticResource PkIconButton}" Margin="0,0,8,0" ToolTip="{DynamicResource Loc_Ui_ReloadBox}" Click="ReloadBox_Click">
+                                    <TextBlock Text="⟳" FontFamily="Segoe UI Symbol" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                </Button>
+                                <Button Grid.Column="1" Style="{StaticResource PkIconButton}" Margin="0,0,8,0" Click="PrevBox_Click"
+                                        ToolTip="{DynamicResource Loc_Ui_PreviousBoxWhileDraggingAPokMonHoverHere}"
+                                        AllowDrop="True" DragEnter="PrevBox_DragEnter" DragOver="BoxNavButton_DragOver">
+                                    <controls:PixelIcon Kind="left" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                </Button>
+                                <ComboBox x:Name="BoxSelectorCombo" Grid.Column="2" Style="{StaticResource PkCombo}" SelectionChanged="BoxSelectorCombo_SelectionChanged" />
+                                <Button Grid.Column="3" Style="{StaticResource PkIconButton}" Margin="8,0,0,0" Click="NextBox_Click"
+                                        ToolTip="{DynamicResource Loc_Ui_NextBoxWhileDraggingAPokMonHoverHereToSw}"
+                                        AllowDrop="True" DragEnter="NextBox_DragEnter" DragOver="BoxNavButton_DragOver">
+                                    <controls:PixelIcon Kind="right" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                </Button>
+                                <Button Grid.Column="4" Style="{StaticResource PkIconButton}" Margin="8,0,0,0" ToolTip="{DynamicResource Loc_Ui_SearchPokMon}" Click="SearchPokemon_Click">
+                                    <controls:PixelIcon Kind="search" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                </Button>
+                                <Button Grid.Column="5" Style="{StaticResource PkButton}" Margin="8,0,0,0" ToolTip="{DynamicResource Loc_EggLockeTooltip}" Click="OpenEggLocke_Click">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock controls:PixelText.Text="{DynamicResource Loc_EggLockeBtn}" VerticalAlignment="Center" />
+                                    </StackPanel>
+                                </Button>
+                            </Grid>
+
+                            <!-- 30 huecos (6×5) sobre césped; cada casilla mide los mismos píxeles -->
+                            <Border Grid.Row="1" Background="{StaticResource BrushBoxGrassBg}" BorderBrush="{StaticResource BrushBoxSlotBorder}" BorderThickness="2"
+                                    CornerRadius="{DynamicResource RadiusControl}" Padding="4">
+                                <controls:PixelUniformGrid x:Name="BoxSlotsGrid" Rows="5" Columns="6" />
+                            </Border>
+
+                            <Border Grid.Row="2" Background="{DynamicResource BrushBgDarkest}" BorderBrush="{DynamicResource BrushCardBorder}" BorderThickness="1"
+                                    CornerRadius="{DynamicResource RadiusSmall}" Padding="12,8" Margin="0,8,0,0">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <TextBlock Text="{DynamicResource Loc_PkSlotPrefix}" Foreground="{DynamicResource BrushTextSecondary}" />
+                                        <TextBlock x:Name="TxtSelectedBoxSlotNumber" Text="1" FontWeight="Bold" Foreground="{DynamicResource BrushAccentText}" Margin="0,0,8,0" />
+                                        <TextBlock x:Name="TxtSelectedBoxSlotName" Text="{DynamicResource Loc_Ui_Empty}" TextTrimming="CharacterEllipsis" />
+                                    </StackPanel>
+                                    <TextBlock Grid.Column="1" Text="{DynamicResource Loc_PkDragHint}" Foreground="{DynamicResource BrushTextMuted}" VerticalAlignment="Center" Margin="16,0,0,0" />
+                                </Grid>
+                            </Border>
+                        </Grid>
+
+                        <!-- ── EQUIPO ── -->
+                        <Grid x:Name="PanelSaveEquipo" Visibility="Collapsed">
+                            <controls:PixelUniformGrid x:Name="PartyGrid" Rows="3" Columns="2" />
+                        </Grid>
+
+                        <!-- ── INVENTARIO ── -->
+                        <Grid x:Name="PanelSaveInventario" Visibility="Collapsed">
+                            <local:InventoryEditorPanel x:Name="InventoryPanel" Visibility="Collapsed" />
+                            <TextBlock x:Name="TxtInventoryNoSave" Text="{DynamicResource Loc_PkInventoryNoSave}" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                       Foreground="{DynamicResource BrushTextSecondary}" TextWrapping="Wrap" TextAlignment="Center" />
+                        </Grid>
+                    </Grid>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

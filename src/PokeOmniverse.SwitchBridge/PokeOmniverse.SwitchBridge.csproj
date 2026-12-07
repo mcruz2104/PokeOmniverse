@@ -1,0 +1,52 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Puente de Switch: proceso aparte que usa las DLLs de pkNX.
+    pkNX está compilado contra PKHeX.Core 25.9.25 y la app usa otra versión,
+    así que no se pueden cargar las dos en el mismo proceso.
+
+    Busca pkNX en ROM_Tools/pkNX/net10.0-windows junto a la carpeta del repositorio.
+    Para usar otra carpeta: dotnet build -p:PkNxDir="C:\ruta\a\pkNX\"
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>PokeOmniSwitchBridge</AssemblyName>
+    <RootNamespace>PokeOmniverse.SwitchBridge</RootNamespace>
+    <!-- pkNX trae advertencias de nulos que no son nuestras -->
+    <NoWarn>$(NoWarn);NU1701</NoWarn>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(PkNxDir)' == ''">
+    <PkNxDir Condition="Exists('$(MSBuildThisFileDirectory)..\..\..\ROM_Tools\pkNX\net10.0-windows\pkNX.Game.dll')">$(MSBuildThisFileDirectory)..\..\..\ROM_Tools\pkNX\net10.0-windows\</PkNxDir>
+    <!-- Desde un worktree de .claude/worktrees/<nombre> -->
+    <PkNxDir Condition="'$(PkNxDir)' == '' And Exists('$(MSBuildThisFileDirectory)..\..\..\..\..\..\ROM_Tools\pkNX\net10.0-windows\pkNX.Game.dll')">$(MSBuildThisFileDirectory)..\..\..\..\..\..\ROM_Tools\pkNX\net10.0-windows\</PkNxDir>
+  </PropertyGroup>
+
+  <Target Name="CheckPkNx" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="'$(PkNxDir)' == '' Or !Exists('$(PkNxDir)pkNX.Game.dll')"
+           Text="No se encontró pkNX. Compílalo en ROM_Tools/pkNX/net10.0-windows o pasa -p:PkNxDir=..." />
+  </Target>
+
+  <ItemGroup>
+    <PackageReference Include="LibHac" Version="0.19.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="PKHeX.Core"><HintPath>$(PkNxDir)PKHeX.Core.dll</HintPath></Reference>
+    <Reference Include="FlatSharp.Runtime"><HintPath>$(PkNxDir)FlatSharp.Runtime.dll</HintPath></Reference>
+    <Reference Include="K4os.Compression.LZ4"><HintPath>$(PkNxDir)K4os.Compression.LZ4.dll</HintPath></Reference>
+    <Reference Include="K4os.Compression.LZ4.Streams"><HintPath>$(PkNxDir)K4os.Compression.LZ4.Streams.dll</HintPath></Reference>
+    <Reference Include="K4os.Hash.xxHash"><HintPath>$(PkNxDir)K4os.Hash.xxHash.dll</HintPath></Reference>
+    <Reference Include="pkNX.Containers"><HintPath>$(PkNxDir)pkNX.Containers.dll</HintPath></Reference>
+    <Reference Include="pkNX.Game"><HintPath>$(PkNxDir)pkNX.Game.dll</HintPath></Reference>
+    <Reference Include="pkNX.Randomization"><HintPath>$(PkNxDir)pkNX.Randomization.dll</HintPath></Reference>
+    <Reference Include="pkNX.Structures"><HintPath>$(PkNxDir)pkNX.Structures.dll</HintPath></Reference>
+    <Reference Include="pkNX.Structures.FlatBuffers"><HintPath>$(PkNxDir)pkNX.Structures.FlatBuffers.dll</HintPath></Reference>
+    <Reference Include="pkNX.Structures.FlatBuffers.SWSH"><HintPath>$(PkNxDir)pkNX.Structures.FlatBuffers.SWSH.dll</HintPath></Reference>
+    <Reference Include="pkNX.Structures.FlatBuffers.Reflection"><HintPath>$(PkNxDir)pkNX.Structures.FlatBuffers.Reflection.dll</HintPath></Reference>
+  </ItemGroup>
+
+</Project>

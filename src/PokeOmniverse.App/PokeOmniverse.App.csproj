@@ -1,0 +1,49 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\PokeOmniverse.Core\PokeOmniverse.Core.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>PokeOmniverse</AssemblyName>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\logo.png" />
+    <Resource Include="Assets\app.ico" />
+    <Resource Include="Assets\Fonts\*.ttf" />
+  </ItemGroup>
+
+  <!--
+    Puente de Switch (pkNX). Es un proceso aparte y se deja en switchbridge/ junto a la app.
+    Si pkNX no está disponible, la app compila igual y el modo Switch avisa al randomizar.
+  -->
+  <Target Name="BuildSwitchBridge" AfterTargets="Build">
+    <MSBuild Projects="..\PokeOmniverse.SwitchBridge\PokeOmniverse.SwitchBridge.csproj"
+             Targets="Restore;Build"
+             Properties="Configuration=$(Configuration);OutDir=$(TargetDir)switchbridge\"
+             ContinueOnError="WarnAndContinue" />
+  </Target>
+
+  <!-- Al publicar, el puente va en switchbridge\ junto al PokeOmniverse.exe publicado. -->
+  <Target Name="PublishSwitchBridge" AfterTargets="Publish">
+    <ItemGroup>
+      <SwitchBridgeFiles Include="$(TargetDir)switchbridge\**\*" Exclude="$(TargetDir)switchbridge\**\*.pdb" />
+    </ItemGroup>
+    <Copy SourceFiles="@(SwitchBridgeFiles)" DestinationFiles="@(SwitchBridgeFiles->'$(PublishDir)switchbridge\%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
+  </Target>
+
+</Project>

@@ -1,0 +1,197 @@
+<Window x:Class="PokeOmniverse.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:PokeOmniverse.App.Controls"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:views="clr-namespace:PokeOmniverse.App.Views"
+        mc:Ignorable="d"
+        Title="PokeOmniverse Studio - Universal Pokémon Suite (Gen 1-9)"
+        Icon="/Assets/logo.png"
+        Height="900" Width="1440"
+        MinHeight="720" MinWidth="1080"
+        WindowStartupLocation="CenterScreen"
+        WindowState="Normal"
+        ShowInTaskbar="True"
+        AllowDrop="True"
+        Drop="Window_Drop"
+        DragOver="Window_DragOver"
+        UseLayoutRounding="True"
+        SnapsToDevicePixels="True"
+        TextOptions.TextFormattingMode="Display"
+        TextOptions.TextRenderingMode="{DynamicResource AppTextRendering}"
+        RenderOptions.ClearTypeHint="Enabled"
+        Foreground="{DynamicResource BrushTextPrimary}"
+        TextElement.Foreground="{DynamicResource BrushTextPrimary}"
+        FontFamily="{DynamicResource AppFontFamily}"
+        FontSize="{DynamicResource FsBody}"
+        Background="{DynamicResource BrushBgMain}">
+    <Grid x:Name="RootGrid" LayoutTransform="{DynamicResource AppUiScale}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="64" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- Top Header Bar -->
+        <Border x:Name="HeaderBar" Grid.Row="0" Background="{DynamicResource BrushHeaderGradient}" BorderBrush="{DynamicResource BrushCardBorder}" BorderThickness="0,0,0,1" Padding="24,0">
+            <Grid VerticalAlignment="Center">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <!-- Brand Logo & Title -->
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Border x:Name="AppLogoContainer" Width="38" Height="38" CornerRadius="19" Background="Transparent" BorderBrush="{DynamicResource BrushCardBorder}" BorderThickness="1" Margin="0,0,14,0" VerticalAlignment="Center" MouseLeftButtonDown="AppLogoContainer_MouseLeftButtonDown">
+                        <Image Source="/Assets/logo.png" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality" />
+                    </Border>
+                    <StackPanel VerticalAlignment="Center">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="POKEOMNIVERSE" FontSize="{DynamicResource FsTitle}" FontFamily="{DynamicResource AppDisplayFont}" FontWeight="ExtraBold" Foreground="{DynamicResource BrushTextPrimary}" />
+                            <TextBlock Text=" STUDIO" FontSize="{DynamicResource FsTitle}" FontFamily="{DynamicResource AppDisplayFont}" FontWeight="Bold" Foreground="{DynamicResource BrushBrandSecondary}" />
+                        </StackPanel>
+                        <TextBlock x:Name="HeaderSubtitle" Text="{DynamicResource Loc_HeaderSubtitle}" FontSize="{DynamicResource FsBody}" Foreground="{DynamicResource BrushTextMuted}" />
+                    </StackPanel>
+                </StackPanel>
+
+                <!-- Header Right Controls -->
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                    <!-- Language Toggle Button -->
+                    <Button x:Name="BtnToggleLanguage" Click="BtnToggleLanguage_Click" Style="{StaticResource ModernButton}" Margin="0,0,10,0" Padding="12,6">
+                        <StackPanel Orientation="Horizontal">
+                            <controls:PixelIcon Kind="globe" x:Name="TxtLanguageIcon" FontSize="{DynamicResource FsBody}" Margin="0,0,6,0" VerticalAlignment="Center" />
+                            <TextBlock x:Name="TxtLanguageLabel" Text="Español (ES)" FontSize="{DynamicResource FsBody}" FontWeight="SemiBold" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Button>
+
+                    <!-- Personalización (tema, colores, fuente, escala...) -->
+                    <Button x:Name="BtnPersonalize" Click="BtnPersonalize_Click" Style="{StaticResource ModernButton}" Margin="0,0,12,0" Padding="12,6">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock x:Name="TxtThemeLabel" controls:PixelText.Text="{DynamicResource Loc_Ui_Customize}" FontSize="{DynamicResource FsBody}" FontWeight="SemiBold" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Button>
+
+                    <Border x:Name="HeaderTechBadge" Background="{DynamicResource BrushCardBgHover}" BorderBrush="{DynamicResource BrushEmerald}" BorderThickness="1" CornerRadius="8" Padding="12,5">
+                        <StackPanel Orientation="Horizontal">
+                            <Border Width="8" Height="8" CornerRadius="4" Background="{DynamicResource BrushEmerald}" Margin="0,0,8,0" VerticalAlignment="Center" />
+                            <TextBlock Text="C# .NET 10 • PKHeX.Core 26.8" FontSize="{DynamicResource FsBody}" FontWeight="Bold" Foreground="{DynamicResource BrushEmerald}" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Main Workspace Area -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" MinWidth="232" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <!-- Left Navigation Sidebar -->
+            <Border x:Name="SidebarBorder" Grid.Column="0" Background="{DynamicResource BrushBgDarkest}" BorderBrush="{DynamicResource BrushCardBorder}" BorderThickness="0,0,1,0" Padding="14,18">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0" Text="POKEOMNIVERSE" FontSize="{DynamicResource FsSmall}" FontWeight="Bold" Foreground="{DynamicResource BrushTextMuted}" Margin="12,0,0,10" />
+
+                    <!-- Tab RadioButtons -->
+                    <StackPanel Grid.Row="1">
+                        <RadioButton x:Name="NavDashboard" Style="{StaticResource NavRadioButton}" IsChecked="True" Checked="NavDashboard_Checked">
+                            <StackPanel Orientation="Horizontal">
+                                <controls:PixelIcon Kind="home" FontSize="{DynamicResource FsBody}" Foreground="{DynamicResource BrushBrandPrimary}" Margin="0,0,8,0" VerticalAlignment="Center" />
+                                <TextBlock Text="{DynamicResource Loc_NavDashboard}" />
+                            </StackPanel>
+                        </RadioButton>
+
+                        <RadioButton x:Name="NavExplorer" Style="{StaticResource NavRadioButton}" Checked="NavExplorer_Checked">
+                            <StackPanel Orientation="Horizontal">
+                                <controls:PixelIcon Kind="route" FontSize="{DynamicResource FsBody}" Foreground="{DynamicResource BrushBrandPrimary}" Margin="0,0,8,0" VerticalAlignment="Center" />
+                                <TextBlock Text="{DynamicResource Loc_NavExplorer}" />
+                            </StackPanel>
+                        </RadioButton>
+
+                        <RadioButton x:Name="NavPokedex" Style="{StaticResource NavRadioButton}" Checked="NavPokedex_Checked">
+                            <StackPanel Orientation="Horizontal">
+                                <controls:PixelIcon Kind="book" FontSize="{DynamicResource FsBody}" Foreground="{DynamicResource BrushBrandPrimary}" Margin="0,0,8,0" VerticalAlignment="Center" />
+                                <TextBlock Text="{DynamicResource Loc_NavPokedex}" />
+                            </StackPanel>
+                        </RadioButton>
+
+                        <RadioButton x:Name="NavShopExplorer" Style="{StaticResource NavRadioButton}" Checked="NavShopExplorer_Checked">
+                            <StackPanel Orientation="Horizontal">
+                                <controls:PixelIcon Kind="shop" FontSize="{DynamicResource FsBody}" Foreground="{DynamicResource BrushBrandPrimary}" Margin="0,0,8,0" VerticalAlignment="Center" />
+                                <TextBlock Text="{DynamicResource Loc_NavShopExplorer}" />
+                            </StackPanel>
+                        </RadioButton>
+
+                        <RadioButton x:Name="NavWikidex" Style="{StaticResource NavRadioButton}" Checked="NavWikidex_Checked">
+                            <StackPanel Orientation="Horizontal">
+                                <controls:PixelIcon Kind="books" FontSize="{DynamicResource FsBody}" Foreground="{DynamicResource BrushBrandPrimary}" Margin="0,0,8,0" VerticalAlignment="Center" />
+                                <TextBlock Text="{DynamicResource Loc_NavWikidex}" />
+                            </StackPanel>
+                        </RadioButton>
+
+                        <RadioButton x:Name="NavRandomizer" Style="{StaticResource NavRadioButton}" Checked="NavRandomizer_Checked">
+                            <StackPanel Orientation="Horizontal">
+                                <controls:PixelIcon Kind="dice" FontSize="{DynamicResource FsBody}" Foreground="{DynamicResource BrushBrandPrimary}" Margin="0,0,8,0" VerticalAlignment="Center" />
+                                <TextBlock Text="{DynamicResource Loc_NavRandomizer}" />
+                            </StackPanel>
+                        </RadioButton>
+
+                        <RadioButton x:Name="NavPkHax" Style="{StaticResource NavRadioButton}" Checked="NavPkHax_Checked">
+                            <StackPanel Orientation="Horizontal">
+                                <controls:PixelIcon Kind="save" FontSize="{DynamicResource FsBody}" Foreground="{DynamicResource BrushBrandPrimary}" Margin="0,0,8,0" VerticalAlignment="Center" />
+                                <TextBlock Text="{DynamicResource Loc_NavPkHax}" />
+                            </StackPanel>
+                        </RadioButton>
+
+                        <RadioButton x:Name="NavLogs" Style="{StaticResource NavRadioButton}" Checked="NavLogs_Checked">
+                            <StackPanel Orientation="Horizontal">
+                                <controls:PixelIcon Kind="terminal" FontSize="{DynamicResource FsBody}" Foreground="{DynamicResource BrushBrandPrimary}" Margin="0,0,8,0" VerticalAlignment="Center" />
+                                <TextBlock Text="{DynamicResource Loc_NavLogs}" />
+                            </StackPanel>
+                        </RadioButton>
+                    </StackPanel>
+
+                    <!-- Bottom Quick Info Card -->
+                    <Border x:Name="SidebarInfoCard" Grid.Row="2" Background="{DynamicResource BrushCardBg}" BorderBrush="{DynamicResource BrushCardBorder}" BorderThickness="1" CornerRadius="10" Padding="12">
+                        <StackPanel>
+                            <TextBlock Text="{DynamicResource Loc_EngineOnline}" FontSize="{DynamicResource FsSmall}" FontWeight="Bold" Foreground="{DynamicResource BrushBrandSecondary}" />
+                            <TextBlock Text="{DynamicResource Loc_EngineSub}" FontSize="{DynamicResource FsBody}" Foreground="{DynamicResource BrushTextSecondary}" Margin="0,2,0,0" />
+                            <TextBlock Text="100% .NET 10" FontSize="{DynamicResource FsBody}" Foreground="{DynamicResource BrushEmerald}" />
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </Border>
+
+            <!-- Right Dynamic View Host -->
+            <Grid Grid.Column="1" Background="{DynamicResource BrushBgMain}">
+                <views:DashboardView x:Name="ViewDashboard" Visibility="Visible" />
+                <views:ExplorerView x:Name="ViewExplorer" Visibility="Collapsed" />
+                <views:RomPokedexView x:Name="ViewPokedex" Visibility="Collapsed" />
+                <views:ShopExplorerView x:Name="ViewShopExplorer" Visibility="Collapsed" />
+                <views:WikidexView x:Name="ViewWikidex" Visibility="Collapsed" />
+                <views:RandomizerView x:Name="ViewRandomizer" Visibility="Collapsed" />
+                <views:PkHaxView x:Name="ViewPkHax" Visibility="Collapsed" />
+                <views:LogsView x:Name="ViewLogs" Visibility="Collapsed" />
+
+                <!-- Floating Toast for Dev Mode Activation -->
+                <Border x:Name="DevToastOverlay" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,32" Background="{DynamicResource BrushCardBg}" BorderBrush="{DynamicResource BrushBrandPrimary}" BorderThickness="1.5" CornerRadius="14" Padding="18,10" Opacity="0" IsHitTestVisible="False">
+                    <Border.Effect>
+                        <DropShadowEffect BlurRadius="25" ShadowDepth="4" Opacity="0.5" Color="Black"/>
+                    </Border.Effect>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <controls:PixelIcon Kind="bolt" x:Name="DevToastIcon" FontSize="{DynamicResource FsTitle}" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="DevToastText" Text="{DynamicResource Loc_Ui_DeveloperModeEnabled}" FontSize="{DynamicResource FsBody}" FontWeight="Bold" Foreground="#ffffff" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Grid>
+    </Grid>
+</Window>

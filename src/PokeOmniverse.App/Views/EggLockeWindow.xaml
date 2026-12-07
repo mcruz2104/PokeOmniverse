@@ -1,0 +1,187 @@
+<Window x:Class="PokeOmniverse.App.Views.EggLockeWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:PokeOmniverse.App.Controls"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="{DynamicResource Loc_EggLockeTitle}"
+        Height="700" Width="820" MinHeight="620" MinWidth="750"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="CanResizeWithGrip"
+        Foreground="{DynamicResource BrushTextPrimary}"
+        TextElement.Foreground="{DynamicResource BrushTextPrimary}"
+        FontFamily="{DynamicResource AppFontFamily}"
+        FontSize="{DynamicResource FsBody}"
+        UseLayoutRounding="True"
+        TextOptions.TextFormattingMode="Display"
+        TextOptions.TextRenderingMode="{DynamicResource AppTextRendering}"
+        Background="{DynamicResource BrushBgBase}">
+
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- ============================================================= -->
+        <!-- HEADER CARD                                                   -->
+        <!-- ============================================================= -->
+        <Border Grid.Row="0" Style="{StaticResource ModernCard}" Padding="16,12" Margin="0,0,0,12">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <Border Grid.Column="0" Width="44" Height="44" CornerRadius="10" Background="{DynamicResource BrushIconBoxBg}" BorderBrush="{DynamicResource BrushBrandPrimary}" BorderThickness="1" Margin="0,0,14,0">
+                    <controls:PixelIcon Kind="egg" FontSize="{DynamicResource FsHeader}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                </Border>
+
+                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                    <TextBlock Text="{DynamicResource Loc_EggLockeTitle}" FontSize="{DynamicResource FsTitle}" FontFamily="{DynamicResource AppDisplayFont}" FontWeight="ExtraBold" Foreground="{DynamicResource BrushTextPrimary}" />
+                    <TextBlock Text="{DynamicResource Loc_EggLockeHeaderDesc}" FontSize="{DynamicResource FsBody}" Foreground="{DynamicResource BrushTextSecondary}" Margin="0,2,0,4" />
+                    <TextBlock controls:PixelText.Text="{DynamicResource Loc_EggLockeWarning}" FontSize="{DynamicResource FsBody}" FontWeight="SemiBold" Foreground="#F39C12" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- ============================================================= -->
+        <!-- MAIN CONTENT: 2 COLUMNS (BOXES LIST vs SETTINGS)              -->
+        <!-- ============================================================= -->
+        <Grid Grid.Row="1" Margin="0,0,0,12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="280" />
+                <ColumnDefinition Width="14" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <!-- LEFT COLUMN: TARGET BOX SELECTION -->
+            <Border Grid.Column="0" Style="{StaticResource ModernCard}" Padding="14,12">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0" Text="{DynamicResource Loc_EggLockeTargetBoxes}" FontSize="{DynamicResource FsBody}" FontWeight="Bold" Foreground="{DynamicResource BrushTextPrimary}" Margin="0,0,0,8" />
+
+                    <!-- Quick selection toolbar -->
+                    <WrapPanel Grid.Row="1" Margin="0,0,0,8">
+                        <Button Content="{DynamicResource Loc_EggLockeSelectEmpty}" Style="{StaticResource ModernButton}" Height="{DynamicResource CtlHeight}" Padding="8,0" Margin="0,0,6,4" FontSize="{DynamicResource FsBody}" Click="SelectEmptyBoxes_Click" />
+                        <Button Content="{DynamicResource Loc_EggLockeDeselectAll}" Style="{StaticResource ModernButton}" Height="{DynamicResource CtlHeight}" Padding="8,0" Margin="0,0,0,4" FontSize="{DynamicResource FsBody}" Click="DeselectAllBoxes_Click" />
+                    </WrapPanel>
+
+                    <!-- Boxes List -->
+                    <Border Grid.Row="2" Background="{DynamicResource BrushBgDarkest}" BorderBrush="{DynamicResource BrushCardBorder}" BorderThickness="1" CornerRadius="8" Padding="6">
+                        <ScrollViewer VerticalScrollBarVisibility="Auto">
+                            <StackPanel x:Name="BoxesContainer">
+                                <!-- CheckBoxes generated in code-behind -->
+                            </StackPanel>
+                        </ScrollViewer>
+                    </Border>
+
+                    <!-- Total selected summary -->
+                    <Border Grid.Row="3" Background="{DynamicResource BrushCardBgHover}" BorderBrush="{DynamicResource BrushCardBorder}" BorderThickness="1" CornerRadius="6" Padding="8,6" Margin="0,8,0,0">
+                        <TextBlock x:Name="TxtBoxSelectionSummary" Text="{DynamicResource Loc_Ui_0BoxesSelected0Eggs}" FontSize="{DynamicResource FsBody}" FontWeight="Bold" Foreground="{DynamicResource BrushEmerald}" HorizontalAlignment="Center" />
+                    </Border>
+                </Grid>
+            </Border>
+
+            <!-- RIGHT COLUMN: CONFIGURATION & FILTERS -->
+            <Border Grid.Column="2" Style="{StaticResource ModernCard}" Padding="16,14">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel>
+                        <!-- SECTION 1: SPECIES FILTERS -->
+                        <TextBlock Text="Filtros de Pokémon (Especies):" FontSize="{DynamicResource FsBody}" FontWeight="Bold" Foreground="{DynamicResource BrushBrandSecondary}" Margin="0,0,0,8" />
+                        
+                        <CheckBox x:Name="ChkOnlyBase" Content="{DynamicResource Loc_EggLockeOnlyBase}" IsChecked="True" FontWeight="SemiBold" FontSize="{DynamicResource FsBody}" Margin="0,0,0,6" />
+                        <CheckBox x:Name="ChkExcludeMajor" Content="{DynamicResource Loc_EggLockeExcludeMajor}" IsChecked="True" FontWeight="SemiBold" FontSize="{DynamicResource FsBody}" Margin="0,0,0,6" />
+                        <CheckBox x:Name="ChkExcludeMinor" Content="{DynamicResource Loc_EggLockeExcludeMinor}" IsChecked="True" FontWeight="SemiBold" FontSize="{DynamicResource FsBody}" Margin="0,0,0,12" />
+
+                        <Separator Background="{DynamicResource BrushCardBorder}" Margin="0,4,0,12" />
+
+                        <!-- SECTION 2: ABILITY MECHANIC (GEN 6/7 TRICK) -->
+                        <TextBlock Text="{DynamicResource Loc_EggLockeAbilitySection}" FontSize="{DynamicResource FsBody}" FontWeight="Bold" Foreground="{DynamicResource BrushBrandSecondary}" Margin="0,0,0,8" />
+                        
+                        <RadioButton x:Name="RbTruant" Content="{DynamicResource Loc_EggLockeAbilityTruant}" IsChecked="True" FontWeight="SemiBold" FontSize="{DynamicResource FsBody}" Margin="0,0,0,4" Checked="AbilityMode_Changed" />
+                        <Border x:Name="PanelCapsulesInjection" Background="{DynamicResource BrushBgDarkest}" BorderBrush="{DynamicResource BrushCardBorder}" BorderThickness="1" CornerRadius="6" Padding="10,6" Margin="22,2,0,8">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <TextBlock Text="{DynamicResource Loc_EggLockeCapsulesCount}" FontSize="{DynamicResource FsBody}" Foreground="{DynamicResource BrushTextSecondary}" VerticalAlignment="Center" Margin="0,0,8,0" />
+                                <TextBox x:Name="TxtCapsulesCount" Style="{StaticResource ModernTextBox}" Width="55" Height="{DynamicResource CtlHeight}" Text="30" TextAlignment="Center" VerticalContentAlignment="Center" FontSize="{DynamicResource FsBody}" FontWeight="Bold" />
+                                <TextBlock Text="{DynamicResource Loc_Ui_CapsulesInTheMedicinePocket}" FontSize="{DynamicResource FsSmall}" Foreground="{DynamicResource BrushTextSecondary}" VerticalAlignment="Center" Margin="8,0,0,0" />
+                            </StackPanel>
+                        </Border>
+
+                        <RadioButton x:Name="RbRandomAbility" Content="{DynamicResource Loc_EggLockeAbilityRandom}" FontWeight="SemiBold" FontSize="{DynamicResource FsBody}" Margin="0,0,0,4" Checked="AbilityMode_Changed" />
+                        <RadioButton x:Name="RbBaseAbility" Content="{DynamicResource Loc_EggLockeAbilityBase}" FontWeight="SemiBold" FontSize="{DynamicResource FsBody}" Margin="0,0,0,12" Checked="AbilityMode_Changed" />
+
+                        <Separator Background="{DynamicResource BrushCardBorder}" Margin="0,4,0,12" />
+
+                        <!-- SECTION 3: MOVESET -->
+                        <TextBlock Text="{DynamicResource Loc_EggLockeMovesSection}" FontSize="{DynamicResource FsBody}" FontWeight="Bold" Foreground="{DynamicResource BrushBrandSecondary}" Margin="0,0,0,8" />
+                        
+                        <RadioButton x:Name="RbTackleOnly" Content="{DynamicResource Loc_EggLockeMovesTackle}" IsChecked="True" FontWeight="SemiBold" FontSize="{DynamicResource FsBody}" Margin="0,0,0,6" />
+                        <RadioButton x:Name="RbRandomMoves" Content="{DynamicResource Loc_EggLockeMovesRandom}" FontWeight="SemiBold" FontSize="{DynamicResource FsBody}" Margin="0,0,0,6" />
+                        <RadioButton x:Name="RbDefaultMoves" Content="{DynamicResource Loc_EggLockeMovesDefault}" FontWeight="SemiBold" FontSize="{DynamicResource FsBody}" Margin="0,0,0,12" />
+
+                        <Separator Background="{DynamicResource BrushCardBorder}" Margin="0,4,0,12" />
+
+                        <!-- SECTION 4: EXTRA OPTIONS (SHINY, IVS, ITEMS, SEED) -->
+                        <TextBlock Text="{DynamicResource Loc_EggLockeExtraSection}" FontSize="{DynamicResource FsBody}" FontWeight="Bold" Foreground="{DynamicResource BrushBrandSecondary}" Margin="0,0,0,8" />
+
+                        <Grid Margin="0,0,0,8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="150" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="{DynamicResource Loc_EggLockeShinyRate}" FontSize="{DynamicResource FsBody}" FontWeight="SemiBold" Foreground="{DynamicResource BrushTextPrimary}" VerticalAlignment="Center" />
+                            <ComboBox x:Name="CmbShinyRate" Grid.Column="1" Style="{StaticResource ModernComboBox}" Height="{DynamicResource CtlHeight}">
+                                <ComboBoxItem Content="{DynamicResource Loc_Ui_2In100002Standard}" IsSelected="True" Tag="2:1000" />
+                                <ComboBoxItem Content="1 de 100 (1%)" Tag="1:100" />
+                                <ComboBoxItem Content="5 de 100 (5%)" Tag="5:100" />
+                                <ComboBoxItem Content="10 de 100 (10%)" Tag="10:100" />
+                                <ComboBoxItem Content="{DynamicResource Loc_Ui_100AllShiny}" Tag="1:1" />
+                                <ComboBoxItem Content="{DynamicResource Loc_Ui_Off0None}" Tag="0:1" />
+                            </ComboBox>
+                        </Grid>
+
+                        <CheckBox x:Name="ChkPerfectIvs" Content="{DynamicResource Loc_EggLockePerfectIvs}" FontWeight="SemiBold" FontSize="{DynamicResource FsBody}" Margin="0,0,0,6" />
+                        <CheckBox x:Name="ChkHeldItem" Content="{DynamicResource Loc_EggLockeHeldItem}" FontWeight="SemiBold" FontSize="{DynamicResource FsBody}" Margin="0,0,0,8" />
+
+                        <Grid Margin="0,2,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="150" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="{DynamicResource Loc_EggLockeSeed}" FontSize="{DynamicResource FsBody}" Foreground="{DynamicResource BrushTextSecondary}" VerticalAlignment="Center" />
+                            <TextBox x:Name="TxtSeed" Grid.Column="1" Style="{StaticResource ModernTextBox}" Height="{DynamicResource CtlHeight}" Padding="6,2" FontSize="{DynamicResource FsBody}" Tag="Aleatoria si se deja vacío" />
+                        </Grid>
+
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+        </Grid>
+
+        <!-- ============================================================= -->
+        <!-- BOTTOM ACTION BAR                                             -->
+        <!-- ============================================================= -->
+        <Border Grid.Row="2" Background="{DynamicResource BrushBgDarkest}" BorderBrush="{DynamicResource BrushCardBorder}" BorderThickness="1" CornerRadius="8" Padding="12,10">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <TextBlock x:Name="TxtStatus" Grid.Column="0" Text="{DynamicResource Loc_Ui_ReadyToGenerateEggs}" FontSize="{DynamicResource FsBody}" Foreground="{DynamicResource BrushTextSecondary}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+
+                <Button Grid.Column="1" Content="{DynamicResource Loc_Ui_Cancel}" Style="{StaticResource ModernButton}" Height="{DynamicResource CtlHeight}" Padding="16,0" Margin="0,0,8,0" FontSize="{DynamicResource FsBody}" Click="Cancel_Click" />
+                <Button x:Name="BtnGenerate" Grid.Column="2" Content="{DynamicResource Loc_EggLockeBtnGenerate}" Style="{StaticResource EmeraldButton}" Height="{DynamicResource CtlHeight}" Padding="20,0" FontSize="{DynamicResource FsBody}" FontWeight="Bold" Click="Generate_Click" />
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

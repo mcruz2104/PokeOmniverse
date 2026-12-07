@@ -1,0 +1,103 @@
+<UserControl x:Class="PokeOmniverse.App.Controls.SearchPickerButton"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:PokeOmniverse.App.Controls"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d">
+    <Grid>
+        <!-- Trigger Button -->
+        <ToggleButton x:Name="BtnTrigger" Height="{Binding ActualHeight, RelativeSource={RelativeSource AncestorType=UserControl}}" Focusable="True" ClickMode="Press">
+            <ToggleButton.Template>
+                <ControlTemplate TargetType="ToggleButton">
+                    <Border x:Name="Bd" Background="{DynamicResource BrushControlBg}" BorderBrush="{DynamicResource BrushControlBorder}" BorderThickness="1" CornerRadius="8" Padding="8,3" SnapsToDevicePixels="True">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+
+                            <TextBlock x:Name="TxtSelected" Grid.Column="0" Text="{DynamicResource Loc_Ui_None}" FontSize="{DynamicResource FsBody}" FontWeight="SemiBold" Foreground="{DynamicResource BrushTextPrimary}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Margin="0,0,4,0" />
+
+                            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                <controls:PixelIcon Kind="search" FontSize="{DynamicResource FsSmall}" Foreground="{DynamicResource BrushBrandSecondary}" Margin="0,0,3,0" VerticalAlignment="Center" />
+                                <controls:PixelIcon Kind="caret" FontSize="{DynamicResource FsSmall}" Foreground="{DynamicResource BrushTextMuted}" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource BrushBrandPrimary}" />
+                            <Setter TargetName="Bd" Property="Background" Value="{DynamicResource BrushCardBgHover}" />
+                        </Trigger>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource BrushBrandPrimary}" />
+                            <Setter TargetName="Bd" Property="Background" Value="{DynamicResource BrushIconBoxBg}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </ToggleButton.Template>
+        </ToggleButton>
+
+        <!-- Dropdown Search Popup -->
+        <Popup x:Name="PickerPopup" PlacementTarget="{Binding ElementName=BtnTrigger}" Placement="Bottom" StaysOpen="False" AllowsTransparency="True" PopupAnimation="Fade" IsOpen="{Binding IsChecked, ElementName=BtnTrigger, Mode=TwoWay}" Opened="PickerPopup_Opened" Closed="PickerPopup_Closed">
+            <Border Background="{DynamicResource BrushCardBg}" BorderBrush="{DynamicResource BrushBrandPrimary}" BorderThickness="1.5" CornerRadius="10" Padding="8" MinWidth="300" MaxWidth="520" MaxHeight="320">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <!-- Search Input Box -->
+                    <Grid Grid.Row="0" Margin="0,0,0,8">
+                        <TextBox x:Name="TxtSearch" Style="{StaticResource ModernTextBox}" Tag="Escribe para buscar..." Height="{DynamicResource CtlHeight}" Padding="6,2" FontSize="{DynamicResource FsBody}" TextChanged="TxtSearch_TextChanged" PreviewKeyDown="TxtSearch_PreviewKeyDown" />
+                    </Grid>
+
+                    <!-- Filtered Items List -->
+                    <ListBox x:Name="LstItems" Grid.Row="1" Grid.IsSharedSizeScope="True" Height="220" Background="Transparent" BorderThickness="0" VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling" ScrollViewer.CanContentScroll="True" SelectionChanged="LstItems_SelectionChanged" PreviewKeyDown="LstItems_PreviewKeyDown" PreviewMouseLeftButtonDown="LstItems_PreviewMouseLeftButtonDown">
+                        <ListBox.ItemContainerStyle>
+                            <Style TargetType="ListBoxItem">
+                                <Setter Property="Background" Value="Transparent" />
+                                <Setter Property="Margin" Value="0,0,0,2" />
+                                <Setter Property="Padding" Value="0" />
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="ListBoxItem">
+                                            <Border x:Name="ItemBd" Background="{TemplateBinding Background}" CornerRadius="6" Padding="8,5" BorderThickness="1" BorderBrush="Transparent">
+                                                <ContentPresenter />
+                                            </Border>
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True">
+                                                    <Setter TargetName="ItemBd" Property="Background" Value="{DynamicResource BrushCardBgHover}" />
+                                                    <Setter TargetName="ItemBd" Property="BorderBrush" Value="{DynamicResource BrushCardBorderHover}" />
+                                                </Trigger>
+                                                <Trigger Property="IsSelected" Value="True">
+                                                    <Setter TargetName="ItemBd" Property="Background" Value="{DynamicResource BrushIconBoxBg}" />
+                                                    <Setter TargetName="ItemBd" Property="BorderBrush" Value="{DynamicResource BrushBrandPrimary}" />
+                                                </Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </ListBox.ItemContainerStyle>
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" SharedSizeGroup="PickerNum" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="{Binding Id, StringFormat='#{0:D3}'}" FontSize="{DynamicResource FsSmall}" FontWeight="Bold" Foreground="{DynamicResource BrushBrandSecondary}" VerticalAlignment="Center" Margin="0,0,10,0" />
+                                    <TextBlock Grid.Column="1" Text="{Binding Name}" FontSize="{DynamicResource FsBody}" FontWeight="SemiBold" Foreground="{DynamicResource BrushTextPrimary}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                                    <TextBlock Grid.Column="2" Text="{Binding Subtitle}" FontSize="{DynamicResource FsSmall}" Foreground="{DynamicResource BrushTextSecondary}" VerticalAlignment="Center" Margin="10,0,0,0" />
+                                </Grid>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </Grid>
+            </Border>
+        </Popup>
+    </Grid>
+</UserControl>

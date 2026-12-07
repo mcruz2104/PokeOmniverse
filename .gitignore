@@ -1,0 +1,66 @@
+# ── Compilación .NET ────────────────────────────────
+bin/
+obj/
+*.user
+*.suo
+.vs/
+.idea/
+TestResults/
+/PokeOmniverse.exe
+/switchbridge/
+*.pdb
+
+# ── Datos locales / generados ──────────────────────
+cache/
+saves_active/
+_backup_*/
+_to_delete/
+*.log
+log.txt
+
+# ── ROMs (nunca al repositorio) ────────────────────
+*.gb
+*.gbc
+*.gba
+*.nds
+*.3ds
+*.cci
+*.cxi
+*.cia
+*.nsp
+*.xci
+*.nca
+romfs/
+exefs/
+
+# ── Claves de Switch ───────────────────────────────
+*.keys
+prod.keys
+title.keys
+
+# ── Partidas guardadas ─────────────────────────────
+*.sav
+*.dsv
+*.bak
+main
+
+# ── Binarios de terceros y compilados en tools/ ────
+tools/*.exe
+tools/*.jar
+tools/*.class
+tools/jre/
+
+# Pruebas locales
+_pruebas/
+
+# ── Solo en local (no hacen falta para usar el programa) ──
+/tests/
+/FUNCIONES.md
+/PLAN_SWITCH.md
+/LEEME.txt
+/presets.json
+tools/Test*.java
+tools/CountItems.java
+tools/DumpRegItems.java
+tools/InspectScripts.java
+tools/*.rsf

@@ -1,0 +1,6861 @@
+{
+  "IRAS": {
+    "0": {
+      "OriginalSpeciesId": 495,
+      "OriginalSpeciesName": "Snivy",
+      "OriginalLevel": 5,
+      "Category": "Inicial",
+      "Location": "Encuentro #1"
+    },
+    "1": {
+      "OriginalSpeciesId": 498,
+      "OriginalSpeciesName": "Tepig",
+      "OriginalLevel": 5,
+      "Category": "Inicial",
+      "Location": "Encuentro #2"
+    },
+    "2": {
+      "OriginalSpeciesId": 501,
+      "OriginalSpeciesName": "Oshawott",
+      "OriginalLevel": 5,
+      "Category": "Inicial",
+      "Location": "Encuentro #3"
+    },
+    "3": {
+      "OriginalSpeciesId": 511,
+      "OriginalSpeciesName": "Pansage",
+      "OriginalLevel": 10,
+      "Category": "Estático",
+      "Location": "Encuentro #4"
+    },
+    "4": {
+      "OriginalSpeciesId": 513,
+      "OriginalSpeciesName": "Pansear",
+      "OriginalLevel": 10,
+      "Category": "Estático",
+      "Location": "Encuentro #5"
+    },
+    "5": {
+      "OriginalSpeciesId": 515,
+      "OriginalSpeciesName": "Panpour",
+      "OriginalLevel": 10,
+      "Category": "Estático",
+      "Location": "Encuentro #6"
+    },
+    "6": {
+      "OriginalSpeciesId": 129,
+      "OriginalSpeciesName": "Magikarp",
+      "OriginalLevel": 5,
+      "Category": "Estático",
+      "Location": "Encuentro #7"
+    },
+    "7": {
+      "OriginalSpeciesId": 570,
+      "OriginalSpeciesName": "Zorua",
+      "OriginalLevel": 10,
+      "Category": "Estático",
+      "Location": "Encuentro #8"
+    },
+    "8": {
+      "OriginalSpeciesId": 636,
+      "OriginalSpeciesName": "Larvesta",
+      "OriginalLevel": 1,
+      "Category": "Estático",
+      "Location": "Encuentro #9"
+    },
+    "9": {
+      "OriginalSpeciesId": 555,
+      "OriginalSpeciesName": "Darmanitan",
+      "OriginalLevel": 35,
+      "Category": "Estático",
+      "Location": "Encuentro #10"
+    },
+    "10": {
+      "OriginalSpeciesId": 555,
+      "OriginalSpeciesName": "Darmanitan",
+      "OriginalLevel": 35,
+      "Category": "Estático",
+      "Location": "Encuentro #11"
+    },
+    "11": {
+      "OriginalSpeciesId": 555,
+      "OriginalSpeciesName": "Darmanitan",
+      "OriginalLevel": 35,
+      "Category": "Estático",
+      "Location": "Encuentro #12"
+    },
+    "12": {
+      "OriginalSpeciesId": 555,
+      "OriginalSpeciesName": "Darmanitan",
+      "OriginalLevel": 35,
+      "Category": "Estático",
+      "Location": "Encuentro #13"
+    },
+    "13": {
+      "OriginalSpeciesId": 555,
+      "OriginalSpeciesName": "Darmanitan",
+      "OriginalLevel": 35,
+      "Category": "Estático",
+      "Location": "Encuentro #14"
+    },
+    "14": {
+      "OriginalSpeciesId": 518,
+      "OriginalSpeciesName": "Musharna",
+      "OriginalLevel": 50,
+      "Category": "Estático",
+      "Location": "Encuentro #15"
+    },
+    "15": {
+      "OriginalSpeciesId": 571,
+      "OriginalSpeciesName": "Zoroark",
+      "OriginalLevel": 25,
+      "Category": "Estático",
+      "Location": "Encuentro #16"
+    },
+    "16": {
+      "OriginalSpeciesId": 637,
+      "OriginalSpeciesName": "Volcarona",
+      "OriginalLevel": 70,
+      "Category": "Legendarios",
+      "Location": "Encuentro #17"
+    },
+    "17": {
+      "OriginalSpeciesId": 494,
+      "OriginalSpeciesName": "Victini",
+      "OriginalLevel": 15,
+      "Category": "Estático",
+      "Location": "Encuentro #18"
+    },
+    "18": {
+      "OriginalSpeciesId": 643,
+      "OriginalSpeciesName": "Reshiram",
+      "OriginalLevel": 50,
+      "Category": "Estático",
+      "Location": "Encuentro #19"
+    },
+    "19": {
+      "OriginalSpeciesId": 644,
+      "OriginalSpeciesName": "Zekrom",
+      "OriginalLevel": 50,
+      "Category": "Estático",
+      "Location": "Encuentro #20"
+    },
+    "20": {
+      "OriginalSpeciesId": 638,
+      "OriginalSpeciesName": "Cobalion",
+      "OriginalLevel": 42,
+      "Category": "Estático",
+      "Location": "Encuentro #21"
+    },
+    "21": {
+      "OriginalSpeciesId": 639,
+      "OriginalSpeciesName": "Terrakion",
+      "OriginalLevel": 42,
+      "Category": "Estático",
+      "Location": "Encuentro #22"
+    },
+    "22": {
+      "OriginalSpeciesId": 640,
+      "OriginalSpeciesName": "Virizion",
+      "OriginalLevel": 42,
+      "Category": "Estático",
+      "Location": "Encuentro #23"
+    },
+    "23": {
+      "OriginalSpeciesId": 645,
+      "OriginalSpeciesName": "Landorus",
+      "OriginalLevel": 70,
+      "Category": "Legendarios",
+      "Location": "Encuentro #24"
+    },
+    "24": {
+      "OriginalSpeciesId": 646,
+      "OriginalSpeciesName": "Kyurem",
+      "OriginalLevel": 75,
+      "Category": "Legendarios",
+      "Location": "Encuentro #25"
+    },
+    "25": {
+      "OriginalSpeciesId": 408,
+      "OriginalSpeciesName": "Cranidos",
+      "OriginalLevel": 25,
+      "Category": "Estático",
+      "Location": "Encuentro #26"
+    },
+    "26": {
+      "OriginalSpeciesId": 410,
+      "OriginalSpeciesName": "Shieldon",
+      "OriginalLevel": 25,
+      "Category": "Estático",
+      "Location": "Encuentro #27"
+    },
+    "27": {
+      "OriginalSpeciesId": 138,
+      "OriginalSpeciesName": "Omanyte",
+      "OriginalLevel": 25,
+      "Category": "Estático",
+      "Location": "Encuentro #28"
+    },
+    "28": {
+      "OriginalSpeciesId": 140,
+      "OriginalSpeciesName": "Kabuto",
+      "OriginalLevel": 25,
+      "Category": "Estático",
+      "Location": "Encuentro #29"
+    },
+    "29": {
+      "OriginalSpeciesId": 142,
+      "OriginalSpeciesName": "Aerodactyl",
+      "OriginalLevel": 25,
+      "Category": "Estático",
+      "Location": "Encuentro #30"
+    },
+    "30": {
+      "OriginalSpeciesId": 347,
+      "OriginalSpeciesName": "Anorith",
+      "OriginalLevel": 25,
+      "Category": "Estático",
+      "Location": "Encuentro #31"
+    },
+    "31": {
+      "OriginalSpeciesId": 345,
+      "OriginalSpeciesName": "Lileep",
+      "OriginalLevel": 25,
+      "Category": "Estático",
+      "Location": "Encuentro #32"
+    },
+    "32": {
+      "OriginalSpeciesId": 564,
+      "OriginalSpeciesName": "Tirtouga",
+      "OriginalLevel": 25,
+      "Category": "Estático",
+      "Location": "Encuentro #33"
+    },
+    "33": {
+      "OriginalSpeciesId": 566,
+      "OriginalSpeciesName": "Archen",
+      "OriginalLevel": 25,
+      "Category": "Estático",
+      "Location": "Encuentro #34"
+    },
+    "34": {
+      "OriginalSpeciesId": 590,
+      "OriginalSpeciesName": "Foongus",
+      "OriginalLevel": 20,
+      "Category": "Estático",
+      "Location": "Encuentro #35"
+    },
+    "35": {
+      "OriginalSpeciesId": 591,
+      "OriginalSpeciesName": "Amoonguss",
+      "OriginalLevel": 40,
+      "Category": "Estático",
+      "Location": "Encuentro #36"
+    }
+  },
+  "IRES": {
+    "0": {
+      "OriginalSpeciesId": 495,
+      "OriginalSpeciesName": "Snivy",
+      "OriginalLevel": 5,
+      "Category": "Inicial",
+      "Location": "Ciudad Engobe (Regalo de Bel)"
+    },
+    "1": {
+      "OriginalSpeciesId": 498,
+      "OriginalSpeciesName": "Tepig",
+      "OriginalLevel": 5,
+      "Category": "Inicial",
+      "Location": "Ciudad Engobe (Regalo de Bel)"
+    },
+    "2": {
+      "OriginalSpeciesId": 501,
+      "OriginalSpeciesName": "Oshawott",
+      "OriginalLevel": 5,
+      "Category": "Inicial",
+      "Location": "Ciudad Engobe (Regalo de Bel)"
+    },
+    "3": {
+      "OriginalSpeciesId": 638,
+      "OriginalSpeciesName": "Cobalion",
+      "OriginalLevel": 45,
+      "Category": "Legendarios",
+      "Location": "Ruta 13"
+    },
+    "4": {
+      "OriginalSpeciesId": 640,
+      "OriginalSpeciesName": "Virizion",
+      "OriginalLevel": 45,
+      "Category": "Legendarios",
+      "Location": "Ruta 11"
+    },
+    "5": {
+      "OriginalSpeciesId": 639,
+      "OriginalSpeciesName": "Terrakion",
+      "OriginalLevel": 45,
+      "Category": "Legendarios",
+      "Location": "Ruta 22"
+    },
+    "6": {
+      "OriginalSpeciesId": 643,
+      "OriginalSpeciesName": "Reshiram",
+      "OriginalLevel": 70,
+      "Category": "Legendarios",
+      "Location": "Torre Duodraco (Reshiram en B2 / Zekrom en W2)"
+    },
+    "7": {
+      "OriginalSpeciesId": 644,
+      "OriginalSpeciesName": "Zekrom",
+      "OriginalLevel": 70,
+      "Category": "Legendarios",
+      "Location": "Torre Duodraco (Zekrom en B2 / Reshiram en W2)"
+    },
+    "8": {
+      "OriginalSpeciesId": 646,
+      "OriginalSpeciesName": "Kyurem",
+      "OriginalLevel": 70,
+      "Category": "Legendarios",
+      "Location": "Boquete Gigante"
+    },
+    "9": {
+      "OriginalSpeciesId": 646,
+      "OriginalSpeciesName": "Kyurem",
+      "OriginalLevel": 55,
+      "Category": "Legendarios",
+      "Location": "Fragata Plasma (Kyurem Blanco)"
+    },
+    "10": {
+      "OriginalSpeciesId": 646,
+      "OriginalSpeciesName": "Kyurem",
+      "OriginalLevel": 55,
+      "Category": "Legendarios",
+      "Location": "Fragata Plasma (Kyurem Negro)"
+    },
+    "11": {
+      "OriginalSpeciesId": 380,
+      "OriginalSpeciesName": "Latias",
+      "OriginalLevel": 68,
+      "Category": "Legendarios",
+      "Location": "Solar de los Sueños (Latias en W2 / Latios en B2)"
+    },
+    "12": {
+      "OriginalSpeciesId": 381,
+      "OriginalSpeciesName": "Latios",
+      "OriginalLevel": 68,
+      "Category": "Legendarios",
+      "Location": "Solar de los Sueños (Latios en B2 / Latias en W2)"
+    },
+    "13": {
+      "OriginalSpeciesId": 480,
+      "OriginalSpeciesName": "Uxie",
+      "OriginalLevel": 65,
+      "Category": "Legendarios",
+      "Location": "Museo de Esmalte"
+    },
+    "14": {
+      "OriginalSpeciesId": 481,
+      "OriginalSpeciesName": "Mesprit",
+      "OriginalLevel": 65,
+      "Category": "Legendarios",
+      "Location": "Torre de los Cielos"
+    },
+    "15": {
+      "OriginalSpeciesId": 482,
+      "OriginalSpeciesName": "Azelf",
+      "OriginalLevel": 65,
+      "Category": "Legendarios",
+      "Location": "Ruta 23"
+    },
+    "16": {
+      "OriginalSpeciesId": 377,
+      "OriginalSpeciesName": "Regirock",
+      "OriginalLevel": 65,
+      "Category": "Legendarios",
+      "Location": "Ruinas Subterráneas"
+    },
+    "17": {
+      "OriginalSpeciesId": 378,
+      "OriginalSpeciesName": "Regice",
+      "OriginalLevel": 65,
+      "Category": "Legendarios",
+      "Location": "Ruinas Subterráneas (Cueva Iceberg)"
+    },
+    "18": {
+      "OriginalSpeciesId": 379,
+      "OriginalSpeciesName": "Registeel",
+      "OriginalLevel": 65,
+      "Category": "Legendarios",
+      "Location": "Ruinas Subterráneas (Cueva Hierro)"
+    },
+    "19": {
+      "OriginalSpeciesId": 486,
+      "OriginalSpeciesName": "Regigigas",
+      "OriginalLevel": 68,
+      "Category": "Legendarios",
+      "Location": "Monte Tuerca"
+    },
+    "20": {
+      "OriginalSpeciesId": 488,
+      "OriginalSpeciesName": "Cresselia",
+      "OriginalLevel": 68,
+      "Category": "Legendarios",
+      "Location": "Puente Progreso"
+    },
+    "21": {
+      "OriginalSpeciesId": 485,
+      "OriginalSpeciesName": "Heatran",
+      "OriginalLevel": 68,
+      "Category": "Legendarios",
+      "Location": "Montaña Reversa"
+    },
+    "22": {
+      "OriginalSpeciesId": 630,
+      "OriginalSpeciesName": "Mandibuzz",
+      "OriginalLevel": 25,
+      "Category": "Estático",
+      "Location": "Ruta 4 (Jueves - Negro 2)"
+    },
+    "23": {
+      "OriginalSpeciesId": 628,
+      "OriginalSpeciesName": "Braviary",
+      "OriginalLevel": 25,
+      "Category": "Estático",
+      "Location": "Ruta 4 (Lunes - Blanco 2)"
+    },
+    "24": {
+      "OriginalSpeciesId": 637,
+      "OriginalSpeciesName": "Volcarona",
+      "OriginalLevel": 35,
+      "Category": "Estático",
+      "Location": "Castillo Ancestral"
+    },
+    "25": {
+      "OriginalSpeciesId": 558,
+      "OriginalSpeciesName": "Crustle",
+      "OriginalLevel": 42,
+      "Category": "Estático",
+      "Location": "Cueva Marina"
+    },
+    "26": {
+      "OriginalSpeciesId": 593,
+      "OriginalSpeciesName": "Jellicent",
+      "OriginalLevel": 40,
+      "Category": "Estático",
+      "Location": "Bahía Arenisca (Lunes/Jueves)"
+    },
+    "27": {
+      "OriginalSpeciesId": 612,
+      "OriginalSpeciesName": "Haxorus",
+      "OriginalLevel": 60,
+      "Category": "Estático",
+      "Location": "Reserva Natural (Variocolor)"
+    },
+    "28": {
+      "OriginalSpeciesId": 133,
+      "OriginalSpeciesName": "Eevee",
+      "OriginalLevel": 10,
+      "Category": "Regalo & Mega",
+      "Location": "Ciudad Porcelana (Regalo de Oryza)"
+    },
+    "29": {
+      "OriginalSpeciesId": 585,
+      "OriginalSpeciesName": "Deerling",
+      "OriginalLevel": 30,
+      "Category": "Regalo & Mega",
+      "Location": "Ruta 6 (Instituto Meteorológico)"
+    },
+    "30": {
+      "OriginalSpeciesId": 443,
+      "OriginalSpeciesName": "Gible",
+      "OriginalLevel": 1,
+      "Category": "Regalo & Mega",
+      "Location": "Ciudad Negra (Regalo de Guial)"
+    },
+    "31": {
+      "OriginalSpeciesId": 147,
+      "OriginalSpeciesName": "Dratini",
+      "OriginalLevel": 1,
+      "Category": "Regalo & Mega",
+      "Location": "Bosque Blanco (Regalo de Guial)"
+    },
+    "32": {
+      "OriginalSpeciesId": 440,
+      "OriginalSpeciesName": "Happiny",
+      "OriginalLevel": 1,
+      "Category": "Regalo & Mega",
+      "Location": "Ciudad Esmalte (Huevo de Criadora)"
+    },
+    "33": {
+      "OriginalSpeciesId": 129,
+      "OriginalSpeciesName": "Magikarp",
+      "OriginalLevel": 5,
+      "Category": "Regalo & Mega",
+      "Location": "Puente Progreso (Vendedor por 500P)"
+    },
+    "34": {
+      "OriginalSpeciesId": 408,
+      "OriginalSpeciesName": "Cranidos",
+      "OriginalLevel": 25,
+      "Category": "Fósil",
+      "Location": "Museo de Esmalte (Fósil Cráneo)"
+    },
+    "35": {
+      "OriginalSpeciesId": 410,
+      "OriginalSpeciesName": "Shieldon",
+      "OriginalLevel": 25,
+      "Category": "Fósil",
+      "Location": "Museo de Esmalte (Fósil Coraza)"
+    },
+    "36": {
+      "OriginalSpeciesId": 138,
+      "OriginalSpeciesName": "Omanyte",
+      "OriginalLevel": 25,
+      "Category": "Fósil",
+      "Location": "Museo de Esmalte (Fósil Hélix)"
+    },
+    "37": {
+      "OriginalSpeciesId": 140,
+      "OriginalSpeciesName": "Kabuto",
+      "OriginalLevel": 25,
+      "Category": "Fósil",
+      "Location": "Museo de Esmalte (Fósil Domo)"
+    },
+    "38": {
+      "OriginalSpeciesId": 142,
+      "OriginalSpeciesName": "Aerodactyl",
+      "OriginalLevel": 25,
+      "Category": "Fósil",
+      "Location": "Museo de Esmalte (Ámbar Viejo)"
+    },
+    "39": {
+      "OriginalSpeciesId": 347,
+      "OriginalSpeciesName": "Anorith",
+      "OriginalLevel": 25,
+      "Category": "Fósil",
+      "Location": "Museo de Esmalte (Fósil Garra)"
+    },
+    "40": {
+      "OriginalSpeciesId": 345,
+      "OriginalSpeciesName": "Lileep",
+      "OriginalLevel": 25,
+      "Category": "Fósil",
+      "Location": "Museo de Esmalte (Fósil Raíz)"
+    },
+    "41": {
+      "OriginalSpeciesId": 564,
+      "OriginalSpeciesName": "Tirtouga",
+      "OriginalLevel": 25,
+      "Category": "Fósil",
+      "Location": "Museo de Esmalte (Fósil Tapa)"
+    },
+    "42": {
+      "OriginalSpeciesId": 566,
+      "OriginalSpeciesName": "Archen",
+      "OriginalLevel": 25,
+      "Category": "Fósil",
+      "Location": "Museo de Esmalte (Fósil Pluma)"
+    },
+    "43": {
+      "OriginalSpeciesId": 570,
+      "OriginalSpeciesName": "Zorua",
+      "OriginalLevel": 25,
+      "Category": "Regalo & Mega",
+      "Location": "Ciudad Fayenza (Zorua de N)"
+    },
+    "44": {
+      "OriginalSpeciesId": 590,
+      "OriginalSpeciesName": "Foongus",
+      "OriginalLevel": 29,
+      "Category": "Estático",
+      "Location": "Ruta 6 (Objeto trampa)"
+    },
+    "45": {
+      "OriginalSpeciesId": 591,
+      "OriginalSpeciesName": "Amoonguss",
+      "OriginalLevel": 43,
+      "Category": "Estático",
+      "Location": "Ruta 22 (Objeto trampa)"
+    },
+    "46": {
+      "OriginalSpeciesId": 206,
+      "OriginalSpeciesName": "Dunsparce",
+      "OriginalLevel": 10,
+      "Category": "Estático",
+      "Location": "Ruta 20 (Claro Oculto)"
+    },
+    "47": {
+      "OriginalSpeciesId": 507,
+      "OriginalSpeciesName": "Herdier",
+      "OriginalLevel": 10,
+      "Category": "Estático",
+      "Location": "Ruta 20 (Claro Oculto)"
+    },
+    "48": {
+      "OriginalSpeciesId": 183,
+      "OriginalSpeciesName": "Marill",
+      "OriginalLevel": 10,
+      "Category": "Estático",
+      "Location": "Ruta 20 (Claro Oculto)"
+    },
+    "49": {
+      "OriginalSpeciesId": 572,
+      "OriginalSpeciesName": "Minccino",
+      "OriginalLevel": 20,
+      "Category": "Estático",
+      "Location": "Ruta 5 (Claro Oculto de Bel)"
+    },
+    "50": {
+      "OriginalSpeciesId": 510,
+      "OriginalSpeciesName": "Liepard",
+      "OriginalLevel": 20,
+      "Category": "Estático",
+      "Location": "Ruta 5 (Claro Oculto de Bel)"
+    },
+    "51": {
+      "OriginalSpeciesId": 590,
+      "OriginalSpeciesName": "Foongus",
+      "OriginalLevel": 20,
+      "Category": "Estático",
+      "Location": "Ruta 5 (Claro Oculto de Bel)"
+    },
+    "52": {
+      "OriginalSpeciesId": 127,
+      "OriginalSpeciesName": "Pinsir",
+      "OriginalLevel": 20,
+      "Category": "Estático",
+      "Location": "Bosque Perdidos (Claro Oculto)"
+    },
+    "53": {
+      "OriginalSpeciesId": 214,
+      "OriginalSpeciesName": "Heracross",
+      "OriginalLevel": 20,
+      "Category": "Estático",
+      "Location": "Bosque Perdidos (Claro Oculto)"
+    },
+    "54": {
+      "OriginalSpeciesId": 542,
+      "OriginalSpeciesName": "Leavanny",
+      "OriginalLevel": 20,
+      "Category": "Estático",
+      "Location": "Bosque Perdidos (Claro Oculto)"
+    },
+    "55": {
+      "OriginalSpeciesId": 415,
+      "OriginalSpeciesName": "Combee",
+      "OriginalLevel": 20,
+      "Category": "Estático",
+      "Location": "Bosque Perdidos (Claro Oculto)"
+    },
+    "56": {
+      "OriginalSpeciesId": 206,
+      "OriginalSpeciesName": "Dunsparce",
+      "OriginalLevel": 25,
+      "Category": "Estático",
+      "Location": "Ruta 6 (Claro Oculto Norte)"
+    },
+    "57": {
+      "OriginalSpeciesId": 527,
+      "OriginalSpeciesName": "Woobat",
+      "OriginalLevel": 25,
+      "Category": "Estático",
+      "Location": "Ruta 6 (Claro Oculto Norte)"
+    },
+    "58": {
+      "OriginalSpeciesId": 590,
+      "OriginalSpeciesName": "Foongus",
+      "OriginalLevel": 25,
+      "Category": "Estático",
+      "Location": "Ruta 6 (Claro Oculto Norte)"
+    },
+    "59": {
+      "OriginalSpeciesId": 299,
+      "OriginalSpeciesName": "Nosepass",
+      "OriginalLevel": 25,
+      "Category": "Estático",
+      "Location": "Ruta 6 (Claro Oculto Sur)"
+    },
+    "60": {
+      "OriginalSpeciesId": 527,
+      "OriginalSpeciesName": "Woobat",
+      "OriginalLevel": 25,
+      "Category": "Estático",
+      "Location": "Ruta 6 (Claro Oculto Sur)"
+    },
+    "61": {
+      "OriginalSpeciesId": 590,
+      "OriginalSpeciesName": "Foongus",
+      "OriginalLevel": 25,
+      "Category": "Estático",
+      "Location": "Ruta 6 (Claro Oculto Sur)"
+    },
+    "62": {
+      "OriginalSpeciesId": 613,
+      "OriginalSpeciesName": "Cubchoo",
+      "OriginalLevel": 30,
+      "Category": "Estático",
+      "Location": "Ruta 7 (Claro Oculto)"
+    },
+    "63": {
+      "OriginalSpeciesId": 505,
+      "OriginalSpeciesName": "Watchog",
+      "OriginalLevel": 30,
+      "Category": "Estático",
+      "Location": "Ruta 7 (Claro Oculto)"
+    },
+    "64": {
+      "OriginalSpeciesId": 335,
+      "OriginalSpeciesName": "Zangoose",
+      "OriginalLevel": 30,
+      "Category": "Estático",
+      "Location": "Ruta 7 (Claro Oculto)"
+    },
+    "65": {
+      "OriginalSpeciesId": 336,
+      "OriginalSpeciesName": "Seviper",
+      "OriginalLevel": 30,
+      "Category": "Estático",
+      "Location": "Ruta 7 (Claro Oculto)"
+    },
+    "66": {
+      "OriginalSpeciesId": 451,
+      "OriginalSpeciesName": "Skorupi",
+      "OriginalLevel": 35,
+      "Category": "Estático",
+      "Location": "Ruta 13 (Claro Oculto Norte)"
+    },
+    "67": {
+      "OriginalSpeciesId": 114,
+      "OriginalSpeciesName": "Tangela",
+      "OriginalLevel": 35,
+      "Category": "Estático",
+      "Location": "Ruta 13 (Claro Oculto Norte)"
+    },
+    "68": {
+      "OriginalSpeciesId": 590,
+      "OriginalSpeciesName": "Foongus",
+      "OriginalLevel": 35,
+      "Category": "Estático",
+      "Location": "Ruta 13 (Claro Oculto Norte)"
+    },
+    "69": {
+      "OriginalSpeciesId": 363,
+      "OriginalSpeciesName": "Spheal",
+      "OriginalLevel": 35,
+      "Category": "Estático",
+      "Location": "Ruta 13 (Claro Oculto Sur)"
+    },
+    "70": {
+      "OriginalSpeciesId": 425,
+      "OriginalSpeciesName": "Drifloon",
+      "OriginalLevel": 35,
+      "Category": "Estático",
+      "Location": "Ruta 13 (Claro Oculto Sur)"
+    },
+    "71": {
+      "OriginalSpeciesId": 590,
+      "OriginalSpeciesName": "Foongus",
+      "OriginalLevel": 35,
+      "Category": "Estático",
+      "Location": "Ruta 13 (Claro Oculto Sur)"
+    },
+    "72": {
+      "OriginalSpeciesId": 626,
+      "OriginalSpeciesName": "Bouffalant",
+      "OriginalLevel": 35,
+      "Category": "Estático",
+      "Location": "Ruta 9 (Claro Oculto)"
+    },
+    "73": {
+      "OriginalSpeciesId": 89,
+      "OriginalSpeciesName": "Muk",
+      "OriginalLevel": 35,
+      "Category": "Estático",
+      "Location": "Ruta 9 (Claro Oculto)"
+    },
+    "74": {
+      "OriginalSpeciesId": 569,
+      "OriginalSpeciesName": "Garbodor",
+      "OriginalLevel": 35,
+      "Category": "Estático",
+      "Location": "Ruta 9 (Claro Oculto)"
+    },
+    "75": {
+      "OriginalSpeciesId": 510,
+      "OriginalSpeciesName": "Liepard",
+      "OriginalLevel": 35,
+      "Category": "Estático",
+      "Location": "Ruta 9 (Claro Oculto)"
+    },
+    "76": {
+      "OriginalSpeciesId": 132,
+      "OriginalSpeciesName": "Ditto",
+      "OriginalLevel": 45,
+      "Category": "Estático",
+      "Location": "Boquete Gigante (Claro Oculto)"
+    },
+    "77": {
+      "OriginalSpeciesId": 375,
+      "OriginalSpeciesName": "Metang",
+      "OriginalLevel": 45,
+      "Category": "Estático",
+      "Location": "Boquete Gigante (Claro Oculto)"
+    },
+    "78": {
+      "OriginalSpeciesId": 215,
+      "OriginalSpeciesName": "Sneasel",
+      "OriginalLevel": 45,
+      "Category": "Estático",
+      "Location": "Boquete Gigante (Claro Oculto)"
+    },
+    "79": {
+      "OriginalSpeciesId": 35,
+      "OriginalSpeciesName": "Clefairy",
+      "OriginalLevel": 45,
+      "Category": "Estático",
+      "Location": "Boquete Gigante (Claro Oculto)"
+    },
+    "80": {
+      "OriginalSpeciesId": 619,
+      "OriginalSpeciesName": "Mienfoo",
+      "OriginalLevel": 40,
+      "Category": "Estático",
+      "Location": "Ruta 22 (Claro Oculto)"
+    },
+    "81": {
+      "OriginalSpeciesId": 279,
+      "OriginalSpeciesName": "Pelipper",
+      "OriginalLevel": 40,
+      "Category": "Estático",
+      "Location": "Ruta 22 (Claro Oculto)"
+    },
+    "82": {
+      "OriginalSpeciesId": 591,
+      "OriginalSpeciesName": "Amoonguss",
+      "OriginalLevel": 40,
+      "Category": "Estático",
+      "Location": "Ruta 22 (Claro Oculto)"
+    },
+    "83": {
+      "OriginalSpeciesId": 207,
+      "OriginalSpeciesName": "Gligar",
+      "OriginalLevel": 50,
+      "Category": "Estático",
+      "Location": "Ruta 23 (Claro Oculto)"
+    },
+    "84": {
+      "OriginalSpeciesId": 55,
+      "OriginalSpeciesName": "Golduck",
+      "OriginalLevel": 50,
+      "Category": "Estático",
+      "Location": "Ruta 23 (Claro Oculto)"
+    },
+    "85": {
+      "OriginalSpeciesId": 359,
+      "OriginalSpeciesName": "Absol",
+      "OriginalLevel": 50,
+      "Category": "Estático",
+      "Location": "Ruta 23 (Claro Oculto)"
+    },
+    "86": {
+      "OriginalSpeciesId": 335,
+      "OriginalSpeciesName": "Zangoose",
+      "OriginalLevel": 50,
+      "Category": "Estático",
+      "Location": "Ruta 23 (Claro Oculto)"
+    },
+    "87": {
+      "OriginalSpeciesId": 336,
+      "OriginalSpeciesName": "Seviper",
+      "OriginalLevel": 50,
+      "Category": "Estático",
+      "Location": "Ruta 23 (Claro Oculto)"
+    },
+    "88": {
+      "OriginalSpeciesId": 37,
+      "OriginalSpeciesName": "Vulpix",
+      "OriginalLevel": 35,
+      "Category": "Estático",
+      "Location": "Santuario Abundancia (Claro Oculto 1)"
+    },
+    "89": {
+      "OriginalSpeciesId": 436,
+      "OriginalSpeciesName": "Bronzor",
+      "OriginalLevel": 35,
+      "Category": "Estático",
+      "Location": "Santuario Abundancia (Claro Oculto 1)"
+    },
+    "90": {
+      "OriginalSpeciesId": 591,
+      "OriginalSpeciesName": "Amoonguss",
+      "OriginalLevel": 35,
+      "Category": "Estático",
+      "Location": "Santuario Abundancia (Claro Oculto 1)"
+    },
+    "91": {
+      "OriginalSpeciesId": 333,
+      "OriginalSpeciesName": "Swablu",
+      "OriginalLevel": 35,
+      "Category": "Estático",
+      "Location": "Santuario Abundancia (Claro Oculto 2)"
+    },
+    "92": {
+      "OriginalSpeciesId": 55,
+      "OriginalSpeciesName": "Golduck",
+      "OriginalLevel": 35,
+      "Category": "Estático",
+      "Location": "Santuario Abundancia (Claro Oculto 2)"
+    },
+    "93": {
+      "OriginalSpeciesId": 591,
+      "OriginalSpeciesName": "Amoonguss",
+      "OriginalLevel": 35,
+      "Category": "Estático",
+      "Location": "Santuario Abundancia (Claro Oculto 2)"
+    },
+    "94": {
+      "OriginalSpeciesId": 198,
+      "OriginalSpeciesName": "Murkrow",
+      "OriginalLevel": 55,
+      "Category": "Estático",
+      "Location": "Santuario Abundancia (Claro Oculto 3)"
+    },
+    "95": {
+      "OriginalSpeciesId": 15,
+      "OriginalSpeciesName": "Beedrill",
+      "OriginalLevel": 55,
+      "Category": "Estático",
+      "Location": "Santuario Abundancia (Claro Oculto 3)"
+    },
+    "96": {
+      "OriginalSpeciesId": 591,
+      "OriginalSpeciesName": "Amoonguss",
+      "OriginalLevel": 55,
+      "Category": "Estático",
+      "Location": "Santuario Abundancia (Claro Oculto 3)"
+    },
+    "97": {
+      "OriginalSpeciesId": 286,
+      "OriginalSpeciesName": "Breloom",
+      "OriginalLevel": 55,
+      "Category": "Estático",
+      "Location": "Ruta 2 (Claro Oculto)"
+    },
+    "98": {
+      "OriginalSpeciesId": 61,
+      "OriginalSpeciesName": "Poliwhirl",
+      "OriginalLevel": 55,
+      "Category": "Estático",
+      "Location": "Ruta 3 (Claro Oculto Estanque)"
+    },
+    "99": {
+      "OriginalSpeciesId": 371,
+      "OriginalSpeciesName": "Bagon",
+      "OriginalLevel": 55,
+      "Category": "Estático",
+      "Location": "Ruta 3 (Claro Oculto Entrada)"
+    },
+    "100": {
+      "OriginalSpeciesId": 308,
+      "OriginalSpeciesName": "Medicham",
+      "OriginalLevel": 55,
+      "Category": "Estático",
+      "Location": "Ruta 3 (Claro Oculto Hierba)"
+    },
+    "101": {
+      "OriginalSpeciesId": 297,
+      "OriginalSpeciesName": "Hariyama",
+      "OriginalLevel": 55,
+      "Category": "Estático",
+      "Location": "Ruta 18 (Claro Oculto)"
+    },
+    "102": {
+      "OriginalSpeciesId": 523,
+      "OriginalSpeciesName": "Zebstrika",
+      "OriginalLevel": 55,
+      "Category": "Estático",
+      "Location": "Ruta 18 (Claro Oculto)"
+    },
+    "103": {
+      "OriginalSpeciesId": 310,
+      "OriginalSpeciesName": "Manectric",
+      "OriginalLevel": 55,
+      "Category": "Estático",
+      "Location": "Ruta 18 (Claro Oculto)"
+    },
+    "104": {
+      "OriginalSpeciesId": 417,
+      "OriginalSpeciesName": "Pachirisu",
+      "OriginalLevel": 55,
+      "Category": "Estático",
+      "Location": "Ruta 18 (Claro Oculto)"
+    },
+    "105": {
+      "OriginalSpeciesId": 271,
+      "OriginalSpeciesName": "Lombre",
+      "OriginalLevel": 55,
+      "Category": "Estático",
+      "Location": "Ruta 18 (Claro Oculto)"
+    },
+    "106": {
+      "OriginalSpeciesId": 48,
+      "OriginalSpeciesName": "Venonat",
+      "OriginalLevel": 55,
+      "Category": "Estático",
+      "Location": "Ruta 18 (Claro Oculto)"
+    },
+    "107": {
+      "OriginalSpeciesId": 400,
+      "OriginalSpeciesName": "Bibarel",
+      "OriginalLevel": 55,
+      "Category": "Estático",
+      "Location": "Ruta 18 (Claro Oculto)"
+    },
+    "108": {
+      "OriginalSpeciesId": 210,
+      "OriginalSpeciesName": "Granbull",
+      "OriginalLevel": 55,
+      "Category": "Estático",
+      "Location": "Ruta 18 (Claro Oculto)"
+    },
+    "109": {
+      "OriginalSpeciesId": 32,
+      "OriginalSpeciesName": "Nidoran♂",
+      "OriginalLevel": 55,
+      "Category": "Estático",
+      "Location": "Ruta 18 (Claro Oculto)"
+    },
+    "110": {
+      "OriginalSpeciesId": 29,
+      "OriginalSpeciesName": "Nidoran♀",
+      "OriginalLevel": 55,
+      "Category": "Estático",
+      "Location": "Ruta 18 (Claro Oculto)"
+    },
+    "111": {
+      "OriginalSpeciesId": 505,
+      "OriginalSpeciesName": "Watchog",
+      "OriginalLevel": 55,
+      "Category": "Estático",
+      "Location": "Ruta 18 (Claro Oculto)"
+    },
+    "112": {
+      "OriginalSpeciesId": 149,
+      "OriginalSpeciesName": "Dragonite",
+      "OriginalLevel": 55,
+      "Category": "Estático",
+      "Location": "Ruta 18 (Claro Oculto)"
+    },
+    "113": {
+      "OriginalSpeciesId": 441,
+      "OriginalSpeciesName": "Chatot",
+      "OriginalLevel": 55,
+      "Category": "Estático",
+      "Location": "Ruta 18 (Claro Oculto)"
+    },
+    "114": {
+      "OriginalSpeciesId": 99,
+      "OriginalSpeciesName": "Kingler",
+      "OriginalLevel": 55,
+      "Category": "Estático",
+      "Location": "Ruta 18 (Claro Oculto)"
+    },
+    "115": {
+      "OriginalSpeciesId": 222,
+      "OriginalSpeciesName": "Corsola",
+      "OriginalLevel": 55,
+      "Category": "Estático",
+      "Location": "Ruta 18 (Claro Oculto)"
+    }
+  },
+  "ADAS": {
+    "0": {
+      "OriginalSpeciesId": 387,
+      "OriginalSpeciesName": "TURTWIG",
+      "OriginalLevel": 5,
+      "Category": "Inicial",
+      "Location": "Encuentro #1"
+    },
+    "1": {
+      "OriginalSpeciesId": 390,
+      "OriginalSpeciesName": "CHIMCHAR",
+      "OriginalLevel": 5,
+      "Category": "Inicial",
+      "Location": "Encuentro #2"
+    },
+    "2": {
+      "OriginalSpeciesId": 393,
+      "OriginalSpeciesName": "PIPLUP",
+      "OriginalLevel": 5,
+      "Category": "Inicial",
+      "Location": "Encuentro #3"
+    },
+    "3": {
+      "OriginalSpeciesId": 396,
+      "OriginalSpeciesName": "STARLY",
+      "OriginalLevel": 2,
+      "Category": "Estático",
+      "Location": "Encuentro #4"
+    },
+    "4": {
+      "OriginalSpeciesId": 483,
+      "OriginalSpeciesName": "DIALGA",
+      "OriginalLevel": 47,
+      "Category": "Estático",
+      "Location": "Encuentro #5"
+    },
+    "5": {
+      "OriginalSpeciesId": 484,
+      "OriginalSpeciesName": "PALKIA",
+      "OriginalLevel": 47,
+      "Category": "Estático",
+      "Location": "Encuentro #6"
+    },
+    "6": {
+      "OriginalSpeciesId": 480,
+      "OriginalSpeciesName": "UXIE",
+      "OriginalLevel": 50,
+      "Category": "Estático",
+      "Location": "Encuentro #7"
+    },
+    "7": {
+      "OriginalSpeciesId": 482,
+      "OriginalSpeciesName": "AZELF",
+      "OriginalLevel": 50,
+      "Category": "Estático",
+      "Location": "Encuentro #8"
+    },
+    "8": {
+      "OriginalSpeciesId": 485,
+      "OriginalSpeciesName": "HEATRAN",
+      "OriginalLevel": 70,
+      "Category": "Legendarios",
+      "Location": "Encuentro #9"
+    },
+    "9": {
+      "OriginalSpeciesId": 486,
+      "OriginalSpeciesName": "REGIGIGAS",
+      "OriginalLevel": 70,
+      "Category": "Legendarios",
+      "Location": "Encuentro #10"
+    },
+    "10": {
+      "OriginalSpeciesId": 487,
+      "OriginalSpeciesName": "GIRATINA",
+      "OriginalLevel": 70,
+      "Category": "Legendarios",
+      "Location": "Encuentro #11"
+    },
+    "11": {
+      "OriginalSpeciesId": 491,
+      "OriginalSpeciesName": "DARKRAI",
+      "OriginalLevel": 40,
+      "Category": "Estático",
+      "Location": "Encuentro #12"
+    },
+    "12": {
+      "OriginalSpeciesId": 492,
+      "OriginalSpeciesName": "SHAYMIN",
+      "OriginalLevel": 30,
+      "Category": "Estático",
+      "Location": "Encuentro #13"
+    },
+    "13": {
+      "OriginalSpeciesId": 493,
+      "OriginalSpeciesName": "ARCEUS",
+      "OriginalLevel": 80,
+      "Category": "Legendarios",
+      "Location": "Encuentro #14"
+    },
+    "14": {
+      "OriginalSpeciesId": 133,
+      "OriginalSpeciesName": "EEVEE",
+      "OriginalLevel": 5,
+      "Category": "Estático",
+      "Location": "Encuentro #15"
+    },
+    "15": {
+      "OriginalSpeciesId": 440,
+      "OriginalSpeciesName": "HAPPINY",
+      "OriginalLevel": 1,
+      "Category": "Estático",
+      "Location": "Encuentro #16"
+    },
+    "16": {
+      "OriginalSpeciesId": 447,
+      "OriginalSpeciesName": "RIOLU",
+      "OriginalLevel": 1,
+      "Category": "Estático",
+      "Location": "Encuentro #17"
+    },
+    "17": {
+      "OriginalSpeciesId": 425,
+      "OriginalSpeciesName": "DRIFLOON",
+      "OriginalLevel": 22,
+      "Category": "Estático",
+      "Location": "Encuentro #18"
+    },
+    "18": {
+      "OriginalSpeciesId": 479,
+      "OriginalSpeciesName": "ROTOM",
+      "OriginalLevel": 15,
+      "Category": "Estático",
+      "Location": "Encuentro #19"
+    },
+    "19": {
+      "OriginalSpeciesId": 442,
+      "OriginalSpeciesName": "SPIRITOMB",
+      "OriginalLevel": 25,
+      "Category": "Estático",
+      "Location": "Encuentro #20"
+    },
+    "20": {
+      "OriginalSpeciesId": 142,
+      "OriginalSpeciesName": "AERODACTYL",
+      "OriginalLevel": 20,
+      "Category": "Estático",
+      "Location": "Encuentro #21"
+    },
+    "21": {
+      "OriginalSpeciesId": 138,
+      "OriginalSpeciesName": "OMANYTE",
+      "OriginalLevel": 20,
+      "Category": "Estático",
+      "Location": "Encuentro #22"
+    },
+    "22": {
+      "OriginalSpeciesId": 140,
+      "OriginalSpeciesName": "KABUTO",
+      "OriginalLevel": 20,
+      "Category": "Estático",
+      "Location": "Encuentro #23"
+    },
+    "23": {
+      "OriginalSpeciesId": 345,
+      "OriginalSpeciesName": "LILEEP",
+      "OriginalLevel": 20,
+      "Category": "Estático",
+      "Location": "Encuentro #24"
+    },
+    "24": {
+      "OriginalSpeciesId": 347,
+      "OriginalSpeciesName": "ANORITH",
+      "OriginalLevel": 20,
+      "Category": "Estático",
+      "Location": "Encuentro #25"
+    },
+    "25": {
+      "OriginalSpeciesId": 410,
+      "OriginalSpeciesName": "SHIELDON",
+      "OriginalLevel": 20,
+      "Category": "Estático",
+      "Location": "Encuentro #26"
+    },
+    "26": {
+      "OriginalSpeciesId": 408,
+      "OriginalSpeciesName": "CRANIDOS",
+      "OriginalLevel": 20,
+      "Category": "Estático",
+      "Location": "Encuentro #27"
+    }
+  },
+  "CPUS": {
+    "0": {
+      "OriginalSpeciesId": 387,
+      "OriginalSpeciesName": "TURTWIG",
+      "OriginalLevel": 5,
+      "Category": "Inicial",
+      "Location": "Encuentro #1"
+    },
+    "1": {
+      "OriginalSpeciesId": 390,
+      "OriginalSpeciesName": "CHIMCHAR",
+      "OriginalLevel": 5,
+      "Category": "Inicial",
+      "Location": "Encuentro #2"
+    },
+    "2": {
+      "OriginalSpeciesId": 393,
+      "OriginalSpeciesName": "PIPLUP",
+      "OriginalLevel": 5,
+      "Category": "Inicial",
+      "Location": "Encuentro #3"
+    },
+    "3": {
+      "OriginalSpeciesId": 487,
+      "OriginalSpeciesName": "GIRATINA",
+      "OriginalLevel": 47,
+      "Category": "Estático",
+      "Location": "Encuentro #4"
+    },
+    "4": {
+      "OriginalSpeciesId": 480,
+      "OriginalSpeciesName": "UXIE",
+      "OriginalLevel": 50,
+      "Category": "Estático",
+      "Location": "Encuentro #5"
+    },
+    "5": {
+      "OriginalSpeciesId": 482,
+      "OriginalSpeciesName": "AZELF",
+      "OriginalLevel": 50,
+      "Category": "Estático",
+      "Location": "Encuentro #6"
+    },
+    "6": {
+      "OriginalSpeciesId": 483,
+      "OriginalSpeciesName": "DIALGA",
+      "OriginalLevel": 70,
+      "Category": "Legendarios",
+      "Location": "Encuentro #7"
+    },
+    "7": {
+      "OriginalSpeciesId": 484,
+      "OriginalSpeciesName": "PALKIA",
+      "OriginalLevel": 70,
+      "Category": "Legendarios",
+      "Location": "Encuentro #8"
+    },
+    "8": {
+      "OriginalSpeciesId": 485,
+      "OriginalSpeciesName": "HEATRAN",
+      "OriginalLevel": 50,
+      "Category": "Estático",
+      "Location": "Encuentro #9"
+    },
+    "9": {
+      "OriginalSpeciesId": 486,
+      "OriginalSpeciesName": "REGIGIGAS",
+      "OriginalLevel": 1,
+      "Category": "Estático",
+      "Location": "Encuentro #10"
+    },
+    "10": {
+      "OriginalSpeciesId": 379,
+      "OriginalSpeciesName": "REGISTEEL",
+      "OriginalLevel": 30,
+      "Category": "Estático",
+      "Location": "Encuentro #11"
+    },
+    "11": {
+      "OriginalSpeciesId": 378,
+      "OriginalSpeciesName": "REGICE",
+      "OriginalLevel": 30,
+      "Category": "Estático",
+      "Location": "Encuentro #12"
+    },
+    "12": {
+      "OriginalSpeciesId": 377,
+      "OriginalSpeciesName": "REGIROCK",
+      "OriginalLevel": 30,
+      "Category": "Estático",
+      "Location": "Encuentro #13"
+    },
+    "13": {
+      "OriginalSpeciesId": 491,
+      "OriginalSpeciesName": "DARKRAI",
+      "OriginalLevel": 50,
+      "Category": "Estático",
+      "Location": "Encuentro #14"
+    },
+    "14": {
+      "OriginalSpeciesId": 492,
+      "OriginalSpeciesName": "SHAYMIN",
+      "OriginalLevel": 30,
+      "Category": "Estático",
+      "Location": "Encuentro #15"
+    },
+    "15": {
+      "OriginalSpeciesId": 493,
+      "OriginalSpeciesName": "ARCEUS",
+      "OriginalLevel": 80,
+      "Category": "Legendarios",
+      "Location": "Encuentro #16"
+    },
+    "16": {
+      "OriginalSpeciesId": 175,
+      "OriginalSpeciesName": "TOGEPI",
+      "OriginalLevel": 1,
+      "Category": "Estático",
+      "Location": "Encuentro #17"
+    },
+    "17": {
+      "OriginalSpeciesId": 133,
+      "OriginalSpeciesName": "EEVEE",
+      "OriginalLevel": 20,
+      "Category": "Estático",
+      "Location": "Encuentro #18"
+    },
+    "18": {
+      "OriginalSpeciesId": 137,
+      "OriginalSpeciesName": "PORYGON",
+      "OriginalLevel": 25,
+      "Category": "Estático",
+      "Location": "Encuentro #19"
+    },
+    "19": {
+      "OriginalSpeciesId": 447,
+      "OriginalSpeciesName": "RIOLU",
+      "OriginalLevel": 1,
+      "Category": "Estático",
+      "Location": "Encuentro #20"
+    },
+    "20": {
+      "OriginalSpeciesId": 425,
+      "OriginalSpeciesName": "DRIFLOON",
+      "OriginalLevel": 15,
+      "Category": "Estático",
+      "Location": "Encuentro #21"
+    },
+    "21": {
+      "OriginalSpeciesId": 479,
+      "OriginalSpeciesName": "ROTOM",
+      "OriginalLevel": 20,
+      "Category": "Estático",
+      "Location": "Encuentro #22"
+    },
+    "22": {
+      "OriginalSpeciesId": 442,
+      "OriginalSpeciesName": "SPIRITOMB",
+      "OriginalLevel": 25,
+      "Category": "Estático",
+      "Location": "Encuentro #23"
+    },
+    "23": {
+      "OriginalSpeciesId": 142,
+      "OriginalSpeciesName": "AERODACTYL",
+      "OriginalLevel": 20,
+      "Category": "Estático",
+      "Location": "Encuentro #24"
+    },
+    "24": {
+      "OriginalSpeciesId": 138,
+      "OriginalSpeciesName": "OMANYTE",
+      "OriginalLevel": 20,
+      "Category": "Estático",
+      "Location": "Encuentro #25"
+    },
+    "25": {
+      "OriginalSpeciesId": 140,
+      "OriginalSpeciesName": "KABUTO",
+      "OriginalLevel": 20,
+      "Category": "Estático",
+      "Location": "Encuentro #26"
+    },
+    "26": {
+      "OriginalSpeciesId": 345,
+      "OriginalSpeciesName": "LILEEP",
+      "OriginalLevel": 20,
+      "Category": "Estático",
+      "Location": "Encuentro #27"
+    },
+    "27": {
+      "OriginalSpeciesId": 347,
+      "OriginalSpeciesName": "ANORITH",
+      "OriginalLevel": 20,
+      "Category": "Estático",
+      "Location": "Encuentro #28"
+    },
+    "28": {
+      "OriginalSpeciesId": 410,
+      "OriginalSpeciesName": "SHIELDON",
+      "OriginalLevel": 20,
+      "Category": "Estático",
+      "Location": "Encuentro #29"
+    },
+    "29": {
+      "OriginalSpeciesId": 408,
+      "OriginalSpeciesName": "CRANIDOS",
+      "OriginalLevel": 20,
+      "Category": "Estático",
+      "Location": "Encuentro #30"
+    }
+  },
+  "IPKS": {
+    "0": {
+      "OriginalSpeciesId": 152,
+      "OriginalSpeciesName": "CHIKORITA",
+      "OriginalLevel": 5,
+      "Category": "Inicial",
+      "Location": "Encuentro #1"
+    },
+    "1": {
+      "OriginalSpeciesId": 155,
+      "OriginalSpeciesName": "CYNDAQUIL",
+      "OriginalLevel": 5,
+      "Category": "Inicial",
+      "Location": "Encuentro #2"
+    },
+    "2": {
+      "OriginalSpeciesId": 158,
+      "OriginalSpeciesName": "TOTODILE",
+      "OriginalLevel": 5,
+      "Category": "Inicial",
+      "Location": "Encuentro #3"
+    },
+    "3": {
+      "OriginalSpeciesId": 249,
+      "OriginalSpeciesName": "LUGIA",
+      "OriginalLevel": 45,
+      "Category": "Estático",
+      "Location": "Encuentro #4"
+    },
+    "4": {
+      "OriginalSpeciesId": 250,
+      "OriginalSpeciesName": "HO-OH",
+      "OriginalLevel": 45,
+      "Category": "Estático",
+      "Location": "Encuentro #5"
+    },
+    "5": {
+      "OriginalSpeciesId": 245,
+      "OriginalSpeciesName": "SUICUNE",
+      "OriginalLevel": 40,
+      "Category": "Estático",
+      "Location": "Encuentro #6"
+    },
+    "6": {
+      "OriginalSpeciesId": 144,
+      "OriginalSpeciesName": "ARTICUNO",
+      "OriginalLevel": 50,
+      "Category": "Estático",
+      "Location": "Encuentro #7"
+    },
+    "7": {
+      "OriginalSpeciesId": 145,
+      "OriginalSpeciesName": "ZAPDOS",
+      "OriginalLevel": 50,
+      "Category": "Estático",
+      "Location": "Encuentro #8"
+    },
+    "8": {
+      "OriginalSpeciesId": 146,
+      "OriginalSpeciesName": "MOLTRES",
+      "OriginalLevel": 50,
+      "Category": "Estático",
+      "Location": "Encuentro #9"
+    },
+    "9": {
+      "OriginalSpeciesId": 150,
+      "OriginalSpeciesName": "MEWTWO",
+      "OriginalLevel": 70,
+      "Category": "Legendarios",
+      "Location": "Encuentro #10"
+    },
+    "10": {
+      "OriginalSpeciesId": 382,
+      "OriginalSpeciesName": "KYOGRE",
+      "OriginalLevel": 50,
+      "Category": "Estático",
+      "Location": "Encuentro #11"
+    },
+    "11": {
+      "OriginalSpeciesId": 383,
+      "OriginalSpeciesName": "GROUDON",
+      "OriginalLevel": 50,
+      "Category": "Estático",
+      "Location": "Encuentro #12"
+    },
+    "12": {
+      "OriginalSpeciesId": 384,
+      "OriginalSpeciesName": "RAYQUAZA",
+      "OriginalLevel": 50,
+      "Category": "Estático",
+      "Location": "Encuentro #13"
+    },
+    "13": {
+      "OriginalSpeciesId": 483,
+      "OriginalSpeciesName": "DIALGA",
+      "OriginalLevel": 1,
+      "Category": "Estático",
+      "Location": "Encuentro #14"
+    },
+    "14": {
+      "OriginalSpeciesId": 484,
+      "OriginalSpeciesName": "PALKIA",
+      "OriginalLevel": 1,
+      "Category": "Estático",
+      "Location": "Encuentro #15"
+    },
+    "15": {
+      "OriginalSpeciesId": 487,
+      "OriginalSpeciesName": "GIRATINA",
+      "OriginalLevel": 1,
+      "Category": "Estático",
+      "Location": "Encuentro #16"
+    },
+    "16": {
+      "OriginalSpeciesId": 380,
+      "OriginalSpeciesName": "LATIAS",
+      "OriginalLevel": 40,
+      "Category": "Estático",
+      "Location": "Encuentro #17"
+    },
+    "17": {
+      "OriginalSpeciesId": 381,
+      "OriginalSpeciesName": "LATIOS",
+      "OriginalLevel": 40,
+      "Category": "Estático",
+      "Location": "Encuentro #18"
+    },
+    "18": {
+      "OriginalSpeciesId": 185,
+      "OriginalSpeciesName": "SUDOWOODO",
+      "OriginalLevel": 20,
+      "Category": "Estático",
+      "Location": "Encuentro #19"
+    },
+    "19": {
+      "OriginalSpeciesId": 131,
+      "OriginalSpeciesName": "LAPRAS",
+      "OriginalLevel": 20,
+      "Category": "Estático",
+      "Location": "Encuentro #20"
+    },
+    "20": {
+      "OriginalSpeciesId": 130,
+      "OriginalSpeciesName": "GYARADOS",
+      "OriginalLevel": 30,
+      "Category": "Estático",
+      "Location": "Encuentro #21"
+    },
+    "21": {
+      "OriginalSpeciesId": 143,
+      "OriginalSpeciesName": "SNORLAX",
+      "OriginalLevel": 50,
+      "Category": "Estático",
+      "Location": "Encuentro #22"
+    },
+    "22": {
+      "OriginalSpeciesId": 109,
+      "OriginalSpeciesName": "KOFFING",
+      "OriginalLevel": 21,
+      "Category": "Estático",
+      "Location": "Encuentro #23"
+    },
+    "23": {
+      "OriginalSpeciesId": 100,
+      "OriginalSpeciesName": "VOLTORB",
+      "OriginalLevel": 23,
+      "Category": "Estático",
+      "Location": "Encuentro #24"
+    },
+    "24": {
+      "OriginalSpeciesId": 74,
+      "OriginalSpeciesName": "GEODUDE",
+      "OriginalLevel": 21,
+      "Category": "Estático",
+      "Location": "Encuentro #25"
+    },
+    "25": {
+      "OriginalSpeciesId": 101,
+      "OriginalSpeciesName": "ELECTRODE",
+      "OriginalLevel": 23,
+      "Category": "Estático",
+      "Location": "Encuentro #26"
+    },
+    "26": {
+      "OriginalSpeciesId": 101,
+      "OriginalSpeciesName": "ELECTRODE",
+      "OriginalLevel": 23,
+      "Category": "Estático",
+      "Location": "Encuentro #27"
+    },
+    "27": {
+      "OriginalSpeciesId": 101,
+      "OriginalSpeciesName": "ELECTRODE",
+      "OriginalLevel": 23,
+      "Category": "Estático",
+      "Location": "Encuentro #28"
+    },
+    "28": {
+      "OriginalSpeciesId": 133,
+      "OriginalSpeciesName": "EEVEE",
+      "OriginalLevel": 5,
+      "Category": "Estático",
+      "Location": "Encuentro #29"
+    },
+    "29": {
+      "OriginalSpeciesId": 236,
+      "OriginalSpeciesName": "TYROGUE",
+      "OriginalLevel": 10,
+      "Category": "Estático",
+      "Location": "Encuentro #30"
+    },
+    "30": {
+      "OriginalSpeciesId": 147,
+      "OriginalSpeciesName": "DRATINI",
+      "OriginalLevel": 15,
+      "Category": "Estático",
+      "Location": "Encuentro #31"
+    },
+    "31": {
+      "OriginalSpeciesId": 1,
+      "OriginalSpeciesName": "BULBASAUR",
+      "OriginalLevel": 5,
+      "Category": "Estático",
+      "Location": "Encuentro #32"
+    },
+    "32": {
+      "OriginalSpeciesId": 7,
+      "OriginalSpeciesName": "SQUIRTLE",
+      "OriginalLevel": 5,
+      "Category": "Estático",
+      "Location": "Encuentro #33"
+    },
+    "33": {
+      "OriginalSpeciesId": 4,
+      "OriginalSpeciesName": "CHARMANDER",
+      "OriginalLevel": 5,
+      "Category": "Estático",
+      "Location": "Encuentro #34"
+    },
+    "34": {
+      "OriginalSpeciesId": 252,
+      "OriginalSpeciesName": "TREECKO",
+      "OriginalLevel": 5,
+      "Category": "Estático",
+      "Location": "Encuentro #35"
+    },
+    "35": {
+      "OriginalSpeciesId": 255,
+      "OriginalSpeciesName": "TORCHIC",
+      "OriginalLevel": 5,
+      "Category": "Estático",
+      "Location": "Encuentro #36"
+    },
+    "36": {
+      "OriginalSpeciesId": 258,
+      "OriginalSpeciesName": "MUDKIP",
+      "OriginalLevel": 5,
+      "Category": "Estático",
+      "Location": "Encuentro #37"
+    },
+    "37": {
+      "OriginalSpeciesId": 179,
+      "OriginalSpeciesName": "MAREEP",
+      "OriginalLevel": 1,
+      "Category": "Estático",
+      "Location": "Encuentro #38"
+    },
+    "38": {
+      "OriginalSpeciesId": 194,
+      "OriginalSpeciesName": "WOOPER",
+      "OriginalLevel": 1,
+      "Category": "Estático",
+      "Location": "Encuentro #39"
+    },
+    "39": {
+      "OriginalSpeciesId": 218,
+      "OriginalSpeciesName": "SLUGMA",
+      "OriginalLevel": 1,
+      "Category": "Estático",
+      "Location": "Encuentro #40"
+    },
+    "40": {
+      "OriginalSpeciesId": 72,
+      "OriginalSpeciesName": "TENTACOOL",
+      "OriginalLevel": 15,
+      "Category": "Estático",
+      "Location": "Encuentro #41"
+    },
+    "41": {
+      "OriginalSpeciesId": 63,
+      "OriginalSpeciesName": "ABRA",
+      "OriginalLevel": 15,
+      "Category": "Estático",
+      "Location": "Encuentro #42"
+    },
+    "42": {
+      "OriginalSpeciesId": 23,
+      "OriginalSpeciesName": "EKANS",
+      "OriginalLevel": 15,
+      "Category": "Estático",
+      "Location": "Encuentro #43"
+    },
+    "43": {
+      "OriginalSpeciesId": 27,
+      "OriginalSpeciesName": "SANDSHREW",
+      "OriginalLevel": 15,
+      "Category": "Estático",
+      "Location": "Encuentro #44"
+    },
+    "44": {
+      "OriginalSpeciesId": 147,
+      "OriginalSpeciesName": "DRATINI",
+      "OriginalLevel": 15,
+      "Category": "Estático",
+      "Location": "Encuentro #45"
+    },
+    "45": {
+      "OriginalSpeciesId": 122,
+      "OriginalSpeciesName": "MR. MIME",
+      "OriginalLevel": 15,
+      "Category": "Estático",
+      "Location": "Encuentro #46"
+    },
+    "46": {
+      "OriginalSpeciesId": 133,
+      "OriginalSpeciesName": "EEVEE",
+      "OriginalLevel": 15,
+      "Category": "Estático",
+      "Location": "Encuentro #47"
+    },
+    "47": {
+      "OriginalSpeciesId": 137,
+      "OriginalSpeciesName": "PORYGON",
+      "OriginalLevel": 15,
+      "Category": "Estático",
+      "Location": "Encuentro #48"
+    },
+    "48": {
+      "OriginalSpeciesId": 213,
+      "OriginalSpeciesName": "SHUCKLE",
+      "OriginalLevel": 20,
+      "Category": "Estático",
+      "Location": "Encuentro #49"
+    },
+    "49": {
+      "OriginalSpeciesId": 21,
+      "OriginalSpeciesName": "SPEAROW",
+      "OriginalLevel": 20,
+      "Category": "Estático",
+      "Location": "Encuentro #50"
+    },
+    "50": {
+      "OriginalSpeciesId": 175,
+      "OriginalSpeciesName": "TOGEPI",
+      "OriginalLevel": 1,
+      "Category": "Estático",
+      "Location": "Encuentro #51"
+    },
+    "51": {
+      "OriginalSpeciesId": 142,
+      "OriginalSpeciesName": "AERODACTYL",
+      "OriginalLevel": 20,
+      "Category": "Estático",
+      "Location": "Encuentro #52"
+    },
+    "52": {
+      "OriginalSpeciesId": 138,
+      "OriginalSpeciesName": "OMANYTE",
+      "OriginalLevel": 20,
+      "Category": "Estático",
+      "Location": "Encuentro #53"
+    },
+    "53": {
+      "OriginalSpeciesId": 140,
+      "OriginalSpeciesName": "KABUTO",
+      "OriginalLevel": 20,
+      "Category": "Estático",
+      "Location": "Encuentro #54"
+    },
+    "54": {
+      "OriginalSpeciesId": 345,
+      "OriginalSpeciesName": "LILEEP",
+      "OriginalLevel": 20,
+      "Category": "Estático",
+      "Location": "Encuentro #55"
+    },
+    "55": {
+      "OriginalSpeciesId": 347,
+      "OriginalSpeciesName": "ANORITH",
+      "OriginalLevel": 20,
+      "Category": "Estático",
+      "Location": "Encuentro #56"
+    },
+    "56": {
+      "OriginalSpeciesId": 410,
+      "OriginalSpeciesName": "SHIELDON",
+      "OriginalLevel": 20,
+      "Category": "Estático",
+      "Location": "Encuentro #57"
+    },
+    "57": {
+      "OriginalSpeciesId": 408,
+      "OriginalSpeciesName": "CRANIDOS",
+      "OriginalLevel": 20,
+      "Category": "Estático",
+      "Location": "Encuentro #58"
+    }
+  },
+  "CTR-P-EK2A": {
+    "0": {
+      "OriginalSpeciesId": 650,
+      "OriginalSpeciesName": "Chespin",
+      "OriginalLevel": 5,
+      "Category": "Inicial",
+      "Location": "Encuentro #1"
+    },
+    "1": {
+      "OriginalSpeciesId": 653,
+      "OriginalSpeciesName": "Fennekin",
+      "OriginalLevel": 5,
+      "Category": "Inicial",
+      "Location": "Encuentro #2"
+    },
+    "2": {
+      "OriginalSpeciesId": 656,
+      "OriginalSpeciesName": "Froakie",
+      "OriginalLevel": 5,
+      "Category": "Inicial",
+      "Location": "Encuentro #3"
+    },
+    "3": {
+      "OriginalSpeciesId": 1,
+      "OriginalSpeciesName": "Bulbasaur",
+      "OriginalLevel": 5,
+      "Category": "Inicial",
+      "Location": "Encuentro #4"
+    },
+    "4": {
+      "OriginalSpeciesId": 4,
+      "OriginalSpeciesName": "Charmander",
+      "OriginalLevel": 5,
+      "Category": "Inicial",
+      "Location": "Encuentro #5"
+    },
+    "5": {
+      "OriginalSpeciesId": 7,
+      "OriginalSpeciesName": "Squirtle",
+      "OriginalLevel": 5,
+      "Category": "Inicial",
+      "Location": "Encuentro #6"
+    },
+    "6": {
+      "OriginalSpeciesId": 143,
+      "OriginalSpeciesName": "Snorlax",
+      "OriginalLevel": 15,
+      "Category": "Estático",
+      "Location": "Encuentro #7"
+    },
+    "7": {
+      "OriginalSpeciesId": 717,
+      "OriginalSpeciesName": "Yveltal",
+      "OriginalLevel": 50,
+      "Category": "Estático",
+      "Location": "Encuentro #8"
+    },
+    "8": {
+      "OriginalSpeciesId": 716,
+      "OriginalSpeciesName": "Xerneas",
+      "OriginalLevel": 50,
+      "Category": "Estático",
+      "Location": "Encuentro #9"
+    },
+    "9": {
+      "OriginalSpeciesId": 664,
+      "OriginalSpeciesName": "Scatterbug",
+      "OriginalLevel": 2,
+      "Category": "Estático",
+      "Location": "Encuentro #10"
+    },
+    "10": {
+      "OriginalSpeciesId": 16,
+      "OriginalSpeciesName": "Pidgey",
+      "OriginalLevel": 3,
+      "Category": "Estático",
+      "Location": "Encuentro #11"
+    },
+    "11": {
+      "OriginalSpeciesId": 144,
+      "OriginalSpeciesName": "Articuno",
+      "OriginalLevel": 70,
+      "Category": "Legendarios",
+      "Location": "Encuentro #12"
+    },
+    "12": {
+      "OriginalSpeciesId": 145,
+      "OriginalSpeciesName": "Zapdos",
+      "OriginalLevel": 70,
+      "Category": "Legendarios",
+      "Location": "Encuentro #13"
+    },
+    "13": {
+      "OriginalSpeciesId": 146,
+      "OriginalSpeciesName": "Moltres",
+      "OriginalLevel": 70,
+      "Category": "Legendarios",
+      "Location": "Encuentro #14"
+    },
+    "14": {
+      "OriginalSpeciesId": 718,
+      "OriginalSpeciesName": "Zygarde",
+      "OriginalLevel": 70,
+      "Category": "Legendarios",
+      "Location": "Encuentro #15"
+    },
+    "15": {
+      "OriginalSpeciesId": 460,
+      "OriginalSpeciesName": "Abomasnow",
+      "OriginalLevel": 45,
+      "Category": "Estático",
+      "Location": "Encuentro #16"
+    },
+    "16": {
+      "OriginalSpeciesId": 150,
+      "OriginalSpeciesName": "Mewtwo",
+      "OriginalLevel": 70,
+      "Category": "Legendarios",
+      "Location": "Encuentro #17"
+    },
+    "17": {
+      "OriginalSpeciesId": 345,
+      "OriginalSpeciesName": "Lileep",
+      "OriginalLevel": 20,
+      "Category": "Estático",
+      "Location": "Encuentro #18"
+    },
+    "18": {
+      "OriginalSpeciesId": 347,
+      "OriginalSpeciesName": "Anorith",
+      "OriginalLevel": 20,
+      "Category": "Estático",
+      "Location": "Encuentro #19"
+    },
+    "19": {
+      "OriginalSpeciesId": 138,
+      "OriginalSpeciesName": "Omanyte",
+      "OriginalLevel": 20,
+      "Category": "Estático",
+      "Location": "Encuentro #20"
+    },
+    "20": {
+      "OriginalSpeciesId": 140,
+      "OriginalSpeciesName": "Kabuto",
+      "OriginalLevel": 20,
+      "Category": "Estático",
+      "Location": "Encuentro #21"
+    },
+    "21": {
+      "OriginalSpeciesId": 142,
+      "OriginalSpeciesName": "Aerodactyl",
+      "OriginalLevel": 20,
+      "Category": "Estático",
+      "Location": "Encuentro #22"
+    },
+    "22": {
+      "OriginalSpeciesId": 410,
+      "OriginalSpeciesName": "Shieldon",
+      "OriginalLevel": 20,
+      "Category": "Estático",
+      "Location": "Encuentro #23"
+    },
+    "23": {
+      "OriginalSpeciesId": 408,
+      "OriginalSpeciesName": "Cranidos",
+      "OriginalLevel": 20,
+      "Category": "Estático",
+      "Location": "Encuentro #24"
+    },
+    "24": {
+      "OriginalSpeciesId": 564,
+      "OriginalSpeciesName": "Tirtouga",
+      "OriginalLevel": 20,
+      "Category": "Estático",
+      "Location": "Encuentro #25"
+    },
+    "25": {
+      "OriginalSpeciesId": 566,
+      "OriginalSpeciesName": "Archen",
+      "OriginalLevel": 20,
+      "Category": "Estático",
+      "Location": "Encuentro #26"
+    },
+    "26": {
+      "OriginalSpeciesId": 131,
+      "OriginalSpeciesName": "Lapras",
+      "OriginalLevel": 30,
+      "Category": "Estático",
+      "Location": "Encuentro #27"
+    },
+    "27": {
+      "OriginalSpeciesId": 448,
+      "OriginalSpeciesName": "Lucario",
+      "OriginalLevel": 32,
+      "Category": "Estático",
+      "Location": "Encuentro #28"
+    },
+    "28": {
+      "OriginalSpeciesId": 696,
+      "OriginalSpeciesName": "Tyrunt",
+      "OriginalLevel": 20,
+      "Category": "Estático",
+      "Location": "Encuentro #29"
+    },
+    "29": {
+      "OriginalSpeciesId": 698,
+      "OriginalSpeciesName": "Amaura",
+      "OriginalLevel": 20,
+      "Category": "Estático",
+      "Location": "Encuentro #30"
+    },
+    "30": {
+      "OriginalSpeciesId": 569,
+      "OriginalSpeciesName": "Garbodor",
+      "OriginalLevel": 50,
+      "Category": "Estático",
+      "Location": "Encuentro #31"
+    },
+    "31": {
+      "OriginalSpeciesId": 354,
+      "OriginalSpeciesName": "Banette",
+      "OriginalLevel": 50,
+      "Category": "Estático",
+      "Location": "Encuentro #32"
+    },
+    "32": {
+      "OriginalSpeciesId": 569,
+      "OriginalSpeciesName": "Garbodor",
+      "OriginalLevel": 38,
+      "Category": "Estático",
+      "Location": "Encuentro #33"
+    },
+    "33": {
+      "OriginalSpeciesId": 568,
+      "OriginalSpeciesName": "Trubbish",
+      "OriginalLevel": 35,
+      "Category": "Estático",
+      "Location": "Encuentro #34"
+    },
+    "34": {
+      "OriginalSpeciesId": 479,
+      "OriginalSpeciesName": "Rotom",
+      "OriginalLevel": 38,
+      "Category": "Estático",
+      "Location": "Encuentro #35"
+    },
+    "35": {
+      "OriginalSpeciesId": 479,
+      "OriginalSpeciesName": "Rotom",
+      "OriginalLevel": 38,
+      "Category": "Estático",
+      "Location": "Encuentro #36"
+    },
+    "36": {
+      "OriginalSpeciesId": 479,
+      "OriginalSpeciesName": "Rotom",
+      "OriginalLevel": 38,
+      "Category": "Estático",
+      "Location": "Encuentro #37"
+    },
+    "37": {
+      "OriginalSpeciesId": 479,
+      "OriginalSpeciesName": "Rotom",
+      "OriginalLevel": 38,
+      "Category": "Estático",
+      "Location": "Encuentro #38"
+    },
+    "38": {
+      "OriginalSpeciesId": 479,
+      "OriginalSpeciesName": "Rotom",
+      "OriginalLevel": 38,
+      "Category": "Estático",
+      "Location": "Encuentro #39"
+    },
+    "39": {
+      "OriginalSpeciesId": 479,
+      "OriginalSpeciesName": "Rotom",
+      "OriginalLevel": 38,
+      "Category": "Estático",
+      "Location": "Encuentro #40"
+    }
+  },
+  "CTR-P-ECRA": {
+    "0": {
+      "OriginalSpeciesId": 252,
+      "OriginalSpeciesName": "Treecko",
+      "OriginalLevel": 5,
+      "Category": "Inicial",
+      "Location": "Encuentro #1"
+    },
+    "1": {
+      "OriginalSpeciesId": 255,
+      "OriginalSpeciesName": "Torchic",
+      "OriginalLevel": 5,
+      "Category": "Inicial",
+      "Location": "Encuentro #2"
+    },
+    "2": {
+      "OriginalSpeciesId": 258,
+      "OriginalSpeciesName": "Mudkip",
+      "OriginalLevel": 5,
+      "Category": "Inicial",
+      "Location": "Encuentro #3"
+    },
+    "3": {
+      "OriginalSpeciesId": 152,
+      "OriginalSpeciesName": "Chikorita",
+      "OriginalLevel": 5,
+      "Category": "Inicial",
+      "Location": "Encuentro #4"
+    },
+    "4": {
+      "OriginalSpeciesId": 155,
+      "OriginalSpeciesName": "Cyndaquil",
+      "OriginalLevel": 5,
+      "Category": "Inicial",
+      "Location": "Encuentro #5"
+    },
+    "5": {
+      "OriginalSpeciesId": 158,
+      "OriginalSpeciesName": "Totodile",
+      "OriginalLevel": 5,
+      "Category": "Inicial",
+      "Location": "Encuentro #6"
+    },
+    "6": {
+      "OriginalSpeciesId": 387,
+      "OriginalSpeciesName": "Turtwig",
+      "OriginalLevel": 5,
+      "Category": "Inicial",
+      "Location": "Encuentro #7"
+    },
+    "7": {
+      "OriginalSpeciesId": 390,
+      "OriginalSpeciesName": "Chimchar",
+      "OriginalLevel": 5,
+      "Category": "Inicial",
+      "Location": "Encuentro #8"
+    },
+    "8": {
+      "OriginalSpeciesId": 393,
+      "OriginalSpeciesName": "Piplup",
+      "OriginalLevel": 5,
+      "Category": "Inicial",
+      "Location": "Encuentro #9"
+    },
+    "9": {
+      "OriginalSpeciesId": 495,
+      "OriginalSpeciesName": "Snivy",
+      "OriginalLevel": 5,
+      "Category": "Inicial",
+      "Location": "Encuentro #10"
+    },
+    "10": {
+      "OriginalSpeciesId": 498,
+      "OriginalSpeciesName": "Tepig",
+      "OriginalLevel": 5,
+      "Category": "Inicial",
+      "Location": "Encuentro #11"
+    },
+    "11": {
+      "OriginalSpeciesId": 501,
+      "OriginalSpeciesName": "Oshawott",
+      "OriginalLevel": 5,
+      "Category": "Inicial",
+      "Location": "Encuentro #12"
+    },
+    "12": {
+      "OriginalSpeciesId": 261,
+      "OriginalSpeciesName": "Poochyena",
+      "OriginalLevel": 3,
+      "Category": "Estático",
+      "Location": "Encuentro #13"
+    },
+    "13": {
+      "OriginalSpeciesId": 642,
+      "OriginalSpeciesName": "Thundurus",
+      "OriginalLevel": 50,
+      "Category": "Estático",
+      "Location": "Encuentro #14"
+    },
+    "14": {
+      "OriginalSpeciesId": 641,
+      "OriginalSpeciesName": "Tornadus",
+      "OriginalLevel": 50,
+      "Category": "Estático",
+      "Location": "Encuentro #15"
+    },
+    "15": {
+      "OriginalSpeciesId": 645,
+      "OriginalSpeciesName": "Landorus",
+      "OriginalLevel": 50,
+      "Category": "Estático",
+      "Location": "Encuentro #16"
+    },
+    "16": {
+      "OriginalSpeciesId": 483,
+      "OriginalSpeciesName": "Dialga",
+      "OriginalLevel": 50,
+      "Category": "Estático",
+      "Location": "Encuentro #17"
+    },
+    "17": {
+      "OriginalSpeciesId": 484,
+      "OriginalSpeciesName": "Palkia",
+      "OriginalLevel": 50,
+      "Category": "Estático",
+      "Location": "Encuentro #18"
+    },
+    "18": {
+      "OriginalSpeciesId": 487,
+      "OriginalSpeciesName": "Giratina",
+      "OriginalLevel": 50,
+      "Category": "Estático",
+      "Location": "Encuentro #19"
+    },
+    "19": {
+      "OriginalSpeciesId": 244,
+      "OriginalSpeciesName": "Entei",
+      "OriginalLevel": 50,
+      "Category": "Estático",
+      "Location": "Encuentro #20"
+    },
+    "20": {
+      "OriginalSpeciesId": 243,
+      "OriginalSpeciesName": "Raikou",
+      "OriginalLevel": 50,
+      "Category": "Estático",
+      "Location": "Encuentro #21"
+    },
+    "21": {
+      "OriginalSpeciesId": 245,
+      "OriginalSpeciesName": "Suicune",
+      "OriginalLevel": 50,
+      "Category": "Estático",
+      "Location": "Encuentro #22"
+    },
+    "22": {
+      "OriginalSpeciesId": 639,
+      "OriginalSpeciesName": "Terrakion",
+      "OriginalLevel": 50,
+      "Category": "Estático",
+      "Location": "Encuentro #23"
+    },
+    "23": {
+      "OriginalSpeciesId": 638,
+      "OriginalSpeciesName": "Cobalion",
+      "OriginalLevel": 50,
+      "Category": "Estático",
+      "Location": "Encuentro #24"
+    },
+    "24": {
+      "OriginalSpeciesId": 640,
+      "OriginalSpeciesName": "Virizion",
+      "OriginalLevel": 50,
+      "Category": "Estático",
+      "Location": "Encuentro #25"
+    },
+    "25": {
+      "OriginalSpeciesId": 480,
+      "OriginalSpeciesName": "Uxie",
+      "OriginalLevel": 50,
+      "Category": "Estático",
+      "Location": "Encuentro #26"
+    },
+    "26": {
+      "OriginalSpeciesId": 482,
+      "OriginalSpeciesName": "Azelf",
+      "OriginalLevel": 50,
+      "Category": "Estático",
+      "Location": "Encuentro #27"
+    },
+    "27": {
+      "OriginalSpeciesId": 481,
+      "OriginalSpeciesName": "Mesprit",
+      "OriginalLevel": 50,
+      "Category": "Estático",
+      "Location": "Encuentro #28"
+    },
+    "28": {
+      "OriginalSpeciesId": 643,
+      "OriginalSpeciesName": "Reshiram",
+      "OriginalLevel": 50,
+      "Category": "Estático",
+      "Location": "Encuentro #29"
+    },
+    "29": {
+      "OriginalSpeciesId": 644,
+      "OriginalSpeciesName": "Zekrom",
+      "OriginalLevel": 50,
+      "Category": "Estático",
+      "Location": "Encuentro #30"
+    },
+    "30": {
+      "OriginalSpeciesId": 646,
+      "OriginalSpeciesName": "Kyurem",
+      "OriginalLevel": 50,
+      "Category": "Estático",
+      "Location": "Encuentro #31"
+    },
+    "31": {
+      "OriginalSpeciesId": 250,
+      "OriginalSpeciesName": "Ho-Oh",
+      "OriginalLevel": 50,
+      "Category": "Estático",
+      "Location": "Encuentro #32"
+    },
+    "32": {
+      "OriginalSpeciesId": 249,
+      "OriginalSpeciesName": "Lugia",
+      "OriginalLevel": 50,
+      "Category": "Estático",
+      "Location": "Encuentro #33"
+    },
+    "33": {
+      "OriginalSpeciesId": 100,
+      "OriginalSpeciesName": "Voltorb",
+      "OriginalLevel": 25,
+      "Category": "Estático",
+      "Location": "Encuentro #34"
+    },
+    "34": {
+      "OriginalSpeciesId": 100,
+      "OriginalSpeciesName": "Voltorb",
+      "OriginalLevel": 25,
+      "Category": "Estático",
+      "Location": "Encuentro #35"
+    },
+    "35": {
+      "OriginalSpeciesId": 100,
+      "OriginalSpeciesName": "Voltorb",
+      "OriginalLevel": 25,
+      "Category": "Estático",
+      "Location": "Encuentro #36"
+    },
+    "36": {
+      "OriginalSpeciesId": 100,
+      "OriginalSpeciesName": "Voltorb",
+      "OriginalLevel": 25,
+      "Category": "Estático",
+      "Location": "Encuentro #37"
+    },
+    "37": {
+      "OriginalSpeciesId": 442,
+      "OriginalSpeciesName": "Spiritomb",
+      "OriginalLevel": 50,
+      "Category": "Estático",
+      "Location": "Encuentro #38"
+    },
+    "38": {
+      "OriginalSpeciesId": 382,
+      "OriginalSpeciesName": "Kyogre",
+      "OriginalLevel": 45,
+      "Category": "Estático",
+      "Location": "Encuentro #39"
+    },
+    "39": {
+      "OriginalSpeciesId": 383,
+      "OriginalSpeciesName": "Groudon",
+      "OriginalLevel": 45,
+      "Category": "Estático",
+      "Location": "Encuentro #40"
+    },
+    "40": {
+      "OriginalSpeciesId": 384,
+      "OriginalSpeciesName": "Rayquaza",
+      "OriginalLevel": 70,
+      "Category": "Legendarios",
+      "Location": "Encuentro #41"
+    },
+    "41": {
+      "OriginalSpeciesId": 386,
+      "OriginalSpeciesName": "Deoxys",
+      "OriginalLevel": 80,
+      "Category": "Legendarios",
+      "Location": "Encuentro #42"
+    },
+    "42": {
+      "OriginalSpeciesId": 276,
+      "OriginalSpeciesName": "Taillow",
+      "OriginalLevel": 40,
+      "Category": "Estático",
+      "Location": "Encuentro #43"
+    },
+    "43": {
+      "OriginalSpeciesId": 278,
+      "OriginalSpeciesName": "Wingull",
+      "OriginalLevel": 40,
+      "Category": "Estático",
+      "Location": "Encuentro #44"
+    },
+    "44": {
+      "OriginalSpeciesId": 279,
+      "OriginalSpeciesName": "Pelipper",
+      "OriginalLevel": 40,
+      "Category": "Estático",
+      "Location": "Encuentro #45"
+    },
+    "45": {
+      "OriginalSpeciesId": 333,
+      "OriginalSpeciesName": "Swablu",
+      "OriginalLevel": 40,
+      "Category": "Estático",
+      "Location": "Encuentro #46"
+    },
+    "46": {
+      "OriginalSpeciesId": 628,
+      "OriginalSpeciesName": "Braviary",
+      "OriginalLevel": 45,
+      "Category": "Estático",
+      "Location": "Encuentro #47"
+    },
+    "47": {
+      "OriginalSpeciesId": 425,
+      "OriginalSpeciesName": "Drifloon",
+      "OriginalLevel": 45,
+      "Category": "Estático",
+      "Location": "Encuentro #48"
+    },
+    "48": {
+      "OriginalSpeciesId": 198,
+      "OriginalSpeciesName": "Murkrow",
+      "OriginalLevel": 45,
+      "Category": "Estático",
+      "Location": "Encuentro #49"
+    },
+    "49": {
+      "OriginalSpeciesId": 485,
+      "OriginalSpeciesName": "Heatran",
+      "OriginalLevel": 50,
+      "Category": "Estático",
+      "Location": "Encuentro #50"
+    },
+    "50": {
+      "OriginalSpeciesId": 488,
+      "OriginalSpeciesName": "Cresselia",
+      "OriginalLevel": 50,
+      "Category": "Estático",
+      "Location": "Encuentro #51"
+    },
+    "51": {
+      "OriginalSpeciesId": 352,
+      "OriginalSpeciesName": "Kecleon",
+      "OriginalLevel": 30,
+      "Category": "Estático",
+      "Location": "Encuentro #52"
+    },
+    "52": {
+      "OriginalSpeciesId": 352,
+      "OriginalSpeciesName": "Kecleon",
+      "OriginalLevel": 30,
+      "Category": "Estático",
+      "Location": "Encuentro #53"
+    },
+    "53": {
+      "OriginalSpeciesId": 352,
+      "OriginalSpeciesName": "Kecleon",
+      "OriginalLevel": 30,
+      "Category": "Estático",
+      "Location": "Encuentro #54"
+    },
+    "54": {
+      "OriginalSpeciesId": 352,
+      "OriginalSpeciesName": "Kecleon",
+      "OriginalLevel": 30,
+      "Category": "Estático",
+      "Location": "Encuentro #55"
+    },
+    "55": {
+      "OriginalSpeciesId": 352,
+      "OriginalSpeciesName": "Kecleon",
+      "OriginalLevel": 40,
+      "Category": "Estático",
+      "Location": "Encuentro #56"
+    },
+    "56": {
+      "OriginalSpeciesId": 352,
+      "OriginalSpeciesName": "Kecleon",
+      "OriginalLevel": 45,
+      "Category": "Estático",
+      "Location": "Encuentro #57"
+    },
+    "57": {
+      "OriginalSpeciesId": 101,
+      "OriginalSpeciesName": "Electrode",
+      "OriginalLevel": 40,
+      "Category": "Estático",
+      "Location": "Encuentro #58"
+    },
+    "58": {
+      "OriginalSpeciesId": 101,
+      "OriginalSpeciesName": "Electrode",
+      "OriginalLevel": 40,
+      "Category": "Estático",
+      "Location": "Encuentro #59"
+    },
+    "59": {
+      "OriginalSpeciesId": 101,
+      "OriginalSpeciesName": "Electrode",
+      "OriginalLevel": 40,
+      "Category": "Estático",
+      "Location": "Encuentro #60"
+    },
+    "60": {
+      "OriginalSpeciesId": 101,
+      "OriginalSpeciesName": "Electrode",
+      "OriginalLevel": 40,
+      "Category": "Estático",
+      "Location": "Encuentro #61"
+    },
+    "61": {
+      "OriginalSpeciesId": 377,
+      "OriginalSpeciesName": "Regirock",
+      "OriginalLevel": 40,
+      "Category": "Estático",
+      "Location": "Encuentro #62"
+    },
+    "62": {
+      "OriginalSpeciesId": 378,
+      "OriginalSpeciesName": "Regice",
+      "OriginalLevel": 40,
+      "Category": "Estático",
+      "Location": "Encuentro #63"
+    },
+    "63": {
+      "OriginalSpeciesId": 379,
+      "OriginalSpeciesName": "Registeel",
+      "OriginalLevel": 40,
+      "Category": "Estático",
+      "Location": "Encuentro #64"
+    },
+    "64": {
+      "OriginalSpeciesId": 486,
+      "OriginalSpeciesName": "Regigigas",
+      "OriginalLevel": 50,
+      "Category": "Estático",
+      "Location": "Encuentro #65"
+    },
+    "65": {
+      "OriginalSpeciesId": 265,
+      "OriginalSpeciesName": "Wurmple",
+      "OriginalLevel": 3,
+      "Category": "Estático",
+      "Location": "Encuentro #66"
+    },
+    "66": {
+      "OriginalSpeciesId": 1,
+      "OriginalSpeciesName": "Bulbasaur",
+      "OriginalLevel": 10,
+      "Category": "Estático",
+      "Location": "Encuentro #67"
+    },
+    "67": {
+      "OriginalSpeciesId": 4,
+      "OriginalSpeciesName": "Charmander",
+      "OriginalLevel": 10,
+      "Category": "Estático",
+      "Location": "Encuentro #68"
+    },
+    "68": {
+      "OriginalSpeciesId": 7,
+      "OriginalSpeciesName": "Squirtle",
+      "OriginalLevel": 10,
+      "Category": "Estático",
+      "Location": "Encuentro #69"
+    },
+    "69": {
+      "OriginalSpeciesId": 345,
+      "OriginalSpeciesName": "Lileep",
+      "OriginalLevel": 20,
+      "Category": "Estático",
+      "Location": "Encuentro #70"
+    },
+    "70": {
+      "OriginalSpeciesId": 347,
+      "OriginalSpeciesName": "Anorith",
+      "OriginalLevel": 20,
+      "Category": "Estático",
+      "Location": "Encuentro #71"
+    },
+    "71": {
+      "OriginalSpeciesId": 138,
+      "OriginalSpeciesName": "Omanyte",
+      "OriginalLevel": 20,
+      "Category": "Estático",
+      "Location": "Encuentro #72"
+    },
+    "72": {
+      "OriginalSpeciesId": 140,
+      "OriginalSpeciesName": "Kabuto",
+      "OriginalLevel": 20,
+      "Category": "Estático",
+      "Location": "Encuentro #73"
+    },
+    "73": {
+      "OriginalSpeciesId": 142,
+      "OriginalSpeciesName": "Aerodactyl",
+      "OriginalLevel": 20,
+      "Category": "Estático",
+      "Location": "Encuentro #74"
+    },
+    "74": {
+      "OriginalSpeciesId": 410,
+      "OriginalSpeciesName": "Shieldon",
+      "OriginalLevel": 20,
+      "Category": "Estático",
+      "Location": "Encuentro #75"
+    },
+    "75": {
+      "OriginalSpeciesId": 408,
+      "OriginalSpeciesName": "Cranidos",
+      "OriginalLevel": 20,
+      "Category": "Estático",
+      "Location": "Encuentro #76"
+    },
+    "76": {
+      "OriginalSpeciesId": 564,
+      "OriginalSpeciesName": "Tirtouga",
+      "OriginalLevel": 20,
+      "Category": "Estático",
+      "Location": "Encuentro #77"
+    },
+    "77": {
+      "OriginalSpeciesId": 566,
+      "OriginalSpeciesName": "Archen",
+      "OriginalLevel": 20,
+      "Category": "Estático",
+      "Location": "Encuentro #78"
+    },
+    "78": {
+      "OriginalSpeciesId": 351,
+      "OriginalSpeciesName": "Castform",
+      "OriginalLevel": 30,
+      "Category": "Estático",
+      "Location": "Encuentro #79"
+    },
+    "79": {
+      "OriginalSpeciesId": 448,
+      "OriginalSpeciesName": "Lucario",
+      "OriginalLevel": 32,
+      "Category": "Estático",
+      "Location": "Encuentro #80"
+    },
+    "80": {
+      "OriginalSpeciesId": 696,
+      "OriginalSpeciesName": "Tyrunt",
+      "OriginalLevel": 20,
+      "Category": "Estático",
+      "Location": "Encuentro #81"
+    },
+    "81": {
+      "OriginalSpeciesId": 698,
+      "OriginalSpeciesName": "Amaura",
+      "OriginalLevel": 20,
+      "Category": "Estático",
+      "Location": "Encuentro #82"
+    },
+    "82": {
+      "OriginalSpeciesId": 25,
+      "OriginalSpeciesName": "Pikachu",
+      "OriginalLevel": 20,
+      "Category": "Estático",
+      "Location": "Encuentro #83"
+    },
+    "83": {
+      "OriginalSpeciesId": 374,
+      "OriginalSpeciesName": "Beldum",
+      "OriginalLevel": 1,
+      "Category": "Estático",
+      "Location": "Encuentro #84"
+    },
+    "84": {
+      "OriginalSpeciesId": 323,
+      "OriginalSpeciesName": "Camerupt",
+      "OriginalLevel": 40,
+      "Category": "Estático",
+      "Location": "Encuentro #85"
+    },
+    "85": {
+      "OriginalSpeciesId": 319,
+      "OriginalSpeciesName": "Sharpedo",
+      "OriginalLevel": 40,
+      "Category": "Estático",
+      "Location": "Encuentro #86"
+    },
+    "86": {
+      "OriginalSpeciesId": 381,
+      "OriginalSpeciesName": "Latios",
+      "OriginalLevel": 30,
+      "Category": "Estático",
+      "Location": "Encuentro #87"
+    },
+    "87": {
+      "OriginalSpeciesId": 380,
+      "OriginalSpeciesName": "Latias",
+      "OriginalLevel": 30,
+      "Category": "Estático",
+      "Location": "Encuentro #88"
+    },
+    "88": {
+      "OriginalSpeciesId": 360,
+      "OriginalSpeciesName": "Wynaut",
+      "OriginalLevel": 1,
+      "Category": "Estático",
+      "Location": "Encuentro #89"
+    },
+    "89": {
+      "OriginalSpeciesId": 175,
+      "OriginalSpeciesName": "Togepi",
+      "OriginalLevel": 1,
+      "Category": "Estático",
+      "Location": "Encuentro #90"
+    }
+  },
+  "CTR-P-ECLA": {
+    "0": {
+      "OriginalSpeciesId": 252,
+      "OriginalSpeciesName": "Treecko",
+      "OriginalLevel": 5,
+      "Category": "Inicial",
+      "Location": "Encuentro #1"
+    },
+    "1": {
+      "OriginalSpeciesId": 255,
+      "OriginalSpeciesName": "Torchic",
+      "OriginalLevel": 5,
+      "Category": "Inicial",
+      "Location": "Encuentro #2"
+    },
+    "2": {
+      "OriginalSpeciesId": 258,
+      "OriginalSpeciesName": "Mudkip",
+      "OriginalLevel": 5,
+      "Category": "Inicial",
+      "Location": "Encuentro #3"
+    },
+    "3": {
+      "OriginalSpeciesId": 152,
+      "OriginalSpeciesName": "Chikorita",
+      "OriginalLevel": 5,
+      "Category": "Inicial",
+      "Location": "Encuentro #4"
+    },
+    "4": {
+      "OriginalSpeciesId": 155,
+      "OriginalSpeciesName": "Cyndaquil",
+      "OriginalLevel": 5,
+      "Category": "Inicial",
+      "Location": "Encuentro #5"
+    },
+    "5": {
+      "OriginalSpeciesId": 158,
+      "OriginalSpeciesName": "Totodile",
+      "OriginalLevel": 5,
+      "Category": "Inicial",
+      "Location": "Encuentro #6"
+    },
+    "6": {
+      "OriginalSpeciesId": 387,
+      "OriginalSpeciesName": "Turtwig",
+      "OriginalLevel": 5,
+      "Category": "Inicial",
+      "Location": "Encuentro #7"
+    },
+    "7": {
+      "OriginalSpeciesId": 390,
+      "OriginalSpeciesName": "Chimchar",
+      "OriginalLevel": 5,
+      "Category": "Inicial",
+      "Location": "Encuentro #8"
+    },
+    "8": {
+      "OriginalSpeciesId": 393,
+      "OriginalSpeciesName": "Piplup",
+      "OriginalLevel": 5,
+      "Category": "Inicial",
+      "Location": "Encuentro #9"
+    },
+    "9": {
+      "OriginalSpeciesId": 495,
+      "OriginalSpeciesName": "Snivy",
+      "OriginalLevel": 5,
+      "Category": "Inicial",
+      "Location": "Encuentro #10"
+    },
+    "10": {
+      "OriginalSpeciesId": 498,
+      "OriginalSpeciesName": "Tepig",
+      "OriginalLevel": 5,
+      "Category": "Inicial",
+      "Location": "Encuentro #11"
+    },
+    "11": {
+      "OriginalSpeciesId": 501,
+      "OriginalSpeciesName": "Oshawott",
+      "OriginalLevel": 5,
+      "Category": "Inicial",
+      "Location": "Encuentro #12"
+    },
+    "12": {
+      "OriginalSpeciesId": 261,
+      "OriginalSpeciesName": "Poochyena",
+      "OriginalLevel": 3,
+      "Category": "Estático",
+      "Location": "Encuentro #13"
+    },
+    "13": {
+      "OriginalSpeciesId": 642,
+      "OriginalSpeciesName": "Thundurus",
+      "OriginalLevel": 50,
+      "Category": "Estático",
+      "Location": "Encuentro #14"
+    },
+    "14": {
+      "OriginalSpeciesId": 641,
+      "OriginalSpeciesName": "Tornadus",
+      "OriginalLevel": 50,
+      "Category": "Estático",
+      "Location": "Encuentro #15"
+    },
+    "15": {
+      "OriginalSpeciesId": 645,
+      "OriginalSpeciesName": "Landorus",
+      "OriginalLevel": 50,
+      "Category": "Estático",
+      "Location": "Encuentro #16"
+    },
+    "16": {
+      "OriginalSpeciesId": 483,
+      "OriginalSpeciesName": "Dialga",
+      "OriginalLevel": 50,
+      "Category": "Estático",
+      "Location": "Encuentro #17"
+    },
+    "17": {
+      "OriginalSpeciesId": 484,
+      "OriginalSpeciesName": "Palkia",
+      "OriginalLevel": 50,
+      "Category": "Estático",
+      "Location": "Encuentro #18"
+    },
+    "18": {
+      "OriginalSpeciesId": 487,
+      "OriginalSpeciesName": "Giratina",
+      "OriginalLevel": 50,
+      "Category": "Estático",
+      "Location": "Encuentro #19"
+    },
+    "19": {
+      "OriginalSpeciesId": 244,
+      "OriginalSpeciesName": "Entei",
+      "OriginalLevel": 50,
+      "Category": "Estático",
+      "Location": "Encuentro #20"
+    },
+    "20": {
+      "OriginalSpeciesId": 243,
+      "OriginalSpeciesName": "Raikou",
+      "OriginalLevel": 50,
+      "Category": "Estático",
+      "Location": "Encuentro #21"
+    },
+    "21": {
+      "OriginalSpeciesId": 245,
+      "OriginalSpeciesName": "Suicune",
+      "OriginalLevel": 50,
+      "Category": "Estático",
+      "Location": "Encuentro #22"
+    },
+    "22": {
+      "OriginalSpeciesId": 639,
+      "OriginalSpeciesName": "Terrakion",
+      "OriginalLevel": 50,
+      "Category": "Estático",
+      "Location": "Encuentro #23"
+    },
+    "23": {
+      "OriginalSpeciesId": 638,
+      "OriginalSpeciesName": "Cobalion",
+      "OriginalLevel": 50,
+      "Category": "Estático",
+      "Location": "Encuentro #24"
+    },
+    "24": {
+      "OriginalSpeciesId": 640,
+      "OriginalSpeciesName": "Virizion",
+      "OriginalLevel": 50,
+      "Category": "Estático",
+      "Location": "Encuentro #25"
+    },
+    "25": {
+      "OriginalSpeciesId": 480,
+      "OriginalSpeciesName": "Uxie",
+      "OriginalLevel": 50,
+      "Category": "Estático",
+      "Location": "Encuentro #26"
+    },
+    "26": {
+      "OriginalSpeciesId": 482,
+      "OriginalSpeciesName": "Azelf",
+      "OriginalLevel": 50,
+      "Category": "Estático",
+      "Location": "Encuentro #27"
+    },
+    "27": {
+      "OriginalSpeciesId": 481,
+      "OriginalSpeciesName": "Mesprit",
+      "OriginalLevel": 50,
+      "Category": "Estático",
+      "Location": "Encuentro #28"
+    },
+    "28": {
+      "OriginalSpeciesId": 643,
+      "OriginalSpeciesName": "Reshiram",
+      "OriginalLevel": 50,
+      "Category": "Estático",
+      "Location": "Encuentro #29"
+    },
+    "29": {
+      "OriginalSpeciesId": 644,
+      "OriginalSpeciesName": "Zekrom",
+      "OriginalLevel": 50,
+      "Category": "Estático",
+      "Location": "Encuentro #30"
+    },
+    "30": {
+      "OriginalSpeciesId": 646,
+      "OriginalSpeciesName": "Kyurem",
+      "OriginalLevel": 50,
+      "Category": "Estático",
+      "Location": "Encuentro #31"
+    },
+    "31": {
+      "OriginalSpeciesId": 250,
+      "OriginalSpeciesName": "Ho-Oh",
+      "OriginalLevel": 50,
+      "Category": "Estático",
+      "Location": "Encuentro #32"
+    },
+    "32": {
+      "OriginalSpeciesId": 249,
+      "OriginalSpeciesName": "Lugia",
+      "OriginalLevel": 50,
+      "Category": "Estático",
+      "Location": "Encuentro #33"
+    },
+    "33": {
+      "OriginalSpeciesId": 100,
+      "OriginalSpeciesName": "Voltorb",
+      "OriginalLevel": 25,
+      "Category": "Estático",
+      "Location": "Encuentro #34"
+    },
+    "34": {
+      "OriginalSpeciesId": 100,
+      "OriginalSpeciesName": "Voltorb",
+      "OriginalLevel": 25,
+      "Category": "Estático",
+      "Location": "Encuentro #35"
+    },
+    "35": {
+      "OriginalSpeciesId": 100,
+      "OriginalSpeciesName": "Voltorb",
+      "OriginalLevel": 25,
+      "Category": "Estático",
+      "Location": "Encuentro #36"
+    },
+    "36": {
+      "OriginalSpeciesId": 100,
+      "OriginalSpeciesName": "Voltorb",
+      "OriginalLevel": 25,
+      "Category": "Estático",
+      "Location": "Encuentro #37"
+    },
+    "37": {
+      "OriginalSpeciesId": 442,
+      "OriginalSpeciesName": "Spiritomb",
+      "OriginalLevel": 50,
+      "Category": "Estático",
+      "Location": "Encuentro #38"
+    },
+    "38": {
+      "OriginalSpeciesId": 382,
+      "OriginalSpeciesName": "Kyogre",
+      "OriginalLevel": 45,
+      "Category": "Estático",
+      "Location": "Encuentro #39"
+    },
+    "39": {
+      "OriginalSpeciesId": 383,
+      "OriginalSpeciesName": "Groudon",
+      "OriginalLevel": 45,
+      "Category": "Estático",
+      "Location": "Encuentro #40"
+    },
+    "40": {
+      "OriginalSpeciesId": 384,
+      "OriginalSpeciesName": "Rayquaza",
+      "OriginalLevel": 70,
+      "Category": "Legendarios",
+      "Location": "Encuentro #41"
+    },
+    "41": {
+      "OriginalSpeciesId": 386,
+      "OriginalSpeciesName": "Deoxys",
+      "OriginalLevel": 80,
+      "Category": "Legendarios",
+      "Location": "Encuentro #42"
+    },
+    "42": {
+      "OriginalSpeciesId": 276,
+      "OriginalSpeciesName": "Taillow",
+      "OriginalLevel": 40,
+      "Category": "Estático",
+      "Location": "Encuentro #43"
+    },
+    "43": {
+      "OriginalSpeciesId": 278,
+      "OriginalSpeciesName": "Wingull",
+      "OriginalLevel": 40,
+      "Category": "Estático",
+      "Location": "Encuentro #44"
+    },
+    "44": {
+      "OriginalSpeciesId": 279,
+      "OriginalSpeciesName": "Pelipper",
+      "OriginalLevel": 40,
+      "Category": "Estático",
+      "Location": "Encuentro #45"
+    },
+    "45": {
+      "OriginalSpeciesId": 333,
+      "OriginalSpeciesName": "Swablu",
+      "OriginalLevel": 40,
+      "Category": "Estático",
+      "Location": "Encuentro #46"
+    },
+    "46": {
+      "OriginalSpeciesId": 628,
+      "OriginalSpeciesName": "Braviary",
+      "OriginalLevel": 45,
+      "Category": "Estático",
+      "Location": "Encuentro #47"
+    },
+    "47": {
+      "OriginalSpeciesId": 425,
+      "OriginalSpeciesName": "Drifloon",
+      "OriginalLevel": 45,
+      "Category": "Estático",
+      "Location": "Encuentro #48"
+    },
+    "48": {
+      "OriginalSpeciesId": 198,
+      "OriginalSpeciesName": "Murkrow",
+      "OriginalLevel": 45,
+      "Category": "Estático",
+      "Location": "Encuentro #49"
+    },
+    "49": {
+      "OriginalSpeciesId": 485,
+      "OriginalSpeciesName": "Heatran",
+      "OriginalLevel": 50,
+      "Category": "Estático",
+      "Location": "Encuentro #50"
+    },
+    "50": {
+      "OriginalSpeciesId": 488,
+      "OriginalSpeciesName": "Cresselia",
+      "OriginalLevel": 50,
+      "Category": "Estático",
+      "Location": "Encuentro #51"
+    },
+    "51": {
+      "OriginalSpeciesId": 352,
+      "OriginalSpeciesName": "Kecleon",
+      "OriginalLevel": 30,
+      "Category": "Estático",
+      "Location": "Encuentro #52"
+    },
+    "52": {
+      "OriginalSpeciesId": 352,
+      "OriginalSpeciesName": "Kecleon",
+      "OriginalLevel": 30,
+      "Category": "Estático",
+      "Location": "Encuentro #53"
+    },
+    "53": {
+      "OriginalSpeciesId": 352,
+      "OriginalSpeciesName": "Kecleon",
+      "OriginalLevel": 30,
+      "Category": "Estático",
+      "Location": "Encuentro #54"
+    },
+    "54": {
+      "OriginalSpeciesId": 352,
+      "OriginalSpeciesName": "Kecleon",
+      "OriginalLevel": 30,
+      "Category": "Estático",
+      "Location": "Encuentro #55"
+    },
+    "55": {
+      "OriginalSpeciesId": 352,
+      "OriginalSpeciesName": "Kecleon",
+      "OriginalLevel": 40,
+      "Category": "Estático",
+      "Location": "Encuentro #56"
+    },
+    "56": {
+      "OriginalSpeciesId": 352,
+      "OriginalSpeciesName": "Kecleon",
+      "OriginalLevel": 45,
+      "Category": "Estático",
+      "Location": "Encuentro #57"
+    },
+    "57": {
+      "OriginalSpeciesId": 101,
+      "OriginalSpeciesName": "Electrode",
+      "OriginalLevel": 40,
+      "Category": "Estático",
+      "Location": "Encuentro #58"
+    },
+    "58": {
+      "OriginalSpeciesId": 101,
+      "OriginalSpeciesName": "Electrode",
+      "OriginalLevel": 40,
+      "Category": "Estático",
+      "Location": "Encuentro #59"
+    },
+    "59": {
+      "OriginalSpeciesId": 101,
+      "OriginalSpeciesName": "Electrode",
+      "OriginalLevel": 40,
+      "Category": "Estático",
+      "Location": "Encuentro #60"
+    },
+    "60": {
+      "OriginalSpeciesId": 101,
+      "OriginalSpeciesName": "Electrode",
+      "OriginalLevel": 40,
+      "Category": "Estático",
+      "Location": "Encuentro #61"
+    },
+    "61": {
+      "OriginalSpeciesId": 377,
+      "OriginalSpeciesName": "Regirock",
+      "OriginalLevel": 40,
+      "Category": "Estático",
+      "Location": "Encuentro #62"
+    },
+    "62": {
+      "OriginalSpeciesId": 378,
+      "OriginalSpeciesName": "Regice",
+      "OriginalLevel": 40,
+      "Category": "Estático",
+      "Location": "Encuentro #63"
+    },
+    "63": {
+      "OriginalSpeciesId": 379,
+      "OriginalSpeciesName": "Registeel",
+      "OriginalLevel": 40,
+      "Category": "Estático",
+      "Location": "Encuentro #64"
+    },
+    "64": {
+      "OriginalSpeciesId": 486,
+      "OriginalSpeciesName": "Regigigas",
+      "OriginalLevel": 50,
+      "Category": "Estático",
+      "Location": "Encuentro #65"
+    },
+    "65": {
+      "OriginalSpeciesId": 265,
+      "OriginalSpeciesName": "Wurmple",
+      "OriginalLevel": 3,
+      "Category": "Estático",
+      "Location": "Encuentro #66"
+    },
+    "66": {
+      "OriginalSpeciesId": 1,
+      "OriginalSpeciesName": "Bulbasaur",
+      "OriginalLevel": 10,
+      "Category": "Estático",
+      "Location": "Encuentro #67"
+    },
+    "67": {
+      "OriginalSpeciesId": 4,
+      "OriginalSpeciesName": "Charmander",
+      "OriginalLevel": 10,
+      "Category": "Estático",
+      "Location": "Encuentro #68"
+    },
+    "68": {
+      "OriginalSpeciesId": 7,
+      "OriginalSpeciesName": "Squirtle",
+      "OriginalLevel": 10,
+      "Category": "Estático",
+      "Location": "Encuentro #69"
+    },
+    "69": {
+      "OriginalSpeciesId": 345,
+      "OriginalSpeciesName": "Lileep",
+      "OriginalLevel": 20,
+      "Category": "Estático",
+      "Location": "Encuentro #70"
+    },
+    "70": {
+      "OriginalSpeciesId": 347,
+      "OriginalSpeciesName": "Anorith",
+      "OriginalLevel": 20,
+      "Category": "Estático",
+      "Location": "Encuentro #71"
+    },
+    "71": {
+      "OriginalSpeciesId": 138,
+      "OriginalSpeciesName": "Omanyte",
+      "OriginalLevel": 20,
+      "Category": "Estático",
+      "Location": "Encuentro #72"
+    },
+    "72": {
+      "OriginalSpeciesId": 140,
+      "OriginalSpeciesName": "Kabuto",
+      "OriginalLevel": 20,
+      "Category": "Estático",
+      "Location": "Encuentro #73"
+    },
+    "73": {
+      "OriginalSpeciesId": 142,
+      "OriginalSpeciesName": "Aerodactyl",
+      "OriginalLevel": 20,
+      "Category": "Estático",
+      "Location": "Encuentro #74"
+    },
+    "74": {
+      "OriginalSpeciesId": 410,
+      "OriginalSpeciesName": "Shieldon",
+      "OriginalLevel": 20,
+      "Category": "Estático",
+      "Location": "Encuentro #75"
+    },
+    "75": {
+      "OriginalSpeciesId": 408,
+      "OriginalSpeciesName": "Cranidos",
+      "OriginalLevel": 20,
+      "Category": "Estático",
+      "Location": "Encuentro #76"
+    },
+    "76": {
+      "OriginalSpeciesId": 564,
+      "OriginalSpeciesName": "Tirtouga",
+      "OriginalLevel": 20,
+      "Category": "Estático",
+      "Location": "Encuentro #77"
+    },
+    "77": {
+      "OriginalSpeciesId": 566,
+      "OriginalSpeciesName": "Archen",
+      "OriginalLevel": 20,
+      "Category": "Estático",
+      "Location": "Encuentro #78"
+    },
+    "78": {
+      "OriginalSpeciesId": 351,
+      "OriginalSpeciesName": "Castform",
+      "OriginalLevel": 30,
+      "Category": "Estático",
+      "Location": "Encuentro #79"
+    },
+    "79": {
+      "OriginalSpeciesId": 448,
+      "OriginalSpeciesName": "Lucario",
+      "OriginalLevel": 32,
+      "Category": "Estático",
+      "Location": "Encuentro #80"
+    },
+    "80": {
+      "OriginalSpeciesId": 696,
+      "OriginalSpeciesName": "Tyrunt",
+      "OriginalLevel": 20,
+      "Category": "Estático",
+      "Location": "Encuentro #81"
+    },
+    "81": {
+      "OriginalSpeciesId": 698,
+      "OriginalSpeciesName": "Amaura",
+      "OriginalLevel": 20,
+      "Category": "Estático",
+      "Location": "Encuentro #82"
+    },
+    "82": {
+      "OriginalSpeciesId": 25,
+      "OriginalSpeciesName": "Pikachu",
+      "OriginalLevel": 20,
+      "Category": "Estático",
+      "Location": "Encuentro #83"
+    },
+    "83": {
+      "OriginalSpeciesId": 374,
+      "OriginalSpeciesName": "Beldum",
+      "OriginalLevel": 1,
+      "Category": "Estático",
+      "Location": "Encuentro #84"
+    },
+    "84": {
+      "OriginalSpeciesId": 323,
+      "OriginalSpeciesName": "Camerupt",
+      "OriginalLevel": 40,
+      "Category": "Estático",
+      "Location": "Encuentro #85"
+    },
+    "85": {
+      "OriginalSpeciesId": 319,
+      "OriginalSpeciesName": "Sharpedo",
+      "OriginalLevel": 40,
+      "Category": "Estático",
+      "Location": "Encuentro #86"
+    },
+    "86": {
+      "OriginalSpeciesId": 381,
+      "OriginalSpeciesName": "Latios",
+      "OriginalLevel": 30,
+      "Category": "Estático",
+      "Location": "Encuentro #87"
+    },
+    "87": {
+      "OriginalSpeciesId": 380,
+      "OriginalSpeciesName": "Latias",
+      "OriginalLevel": 30,
+      "Category": "Estático",
+      "Location": "Encuentro #88"
+    },
+    "88": {
+      "OriginalSpeciesId": 360,
+      "OriginalSpeciesName": "Wynaut",
+      "OriginalLevel": 1,
+      "Category": "Estático",
+      "Location": "Encuentro #89"
+    },
+    "89": {
+      "OriginalSpeciesId": 175,
+      "OriginalSpeciesName": "Togepi",
+      "OriginalLevel": 1,
+      "Category": "Estático",
+      "Location": "Encuentro #90"
+    }
+  },
+  "CTR-P-A2AA": {
+    "0": {
+      "OriginalSpeciesId": 722,
+      "OriginalSpeciesName": "Rowlet",
+      "OriginalLevel": 5,
+      "Category": "Inicial",
+      "Location": "Encuentro #1"
+    },
+    "1": {
+      "OriginalSpeciesId": 725,
+      "OriginalSpeciesName": "Litten",
+      "OriginalLevel": 5,
+      "Category": "Inicial",
+      "Location": "Encuentro #2"
+    },
+    "2": {
+      "OriginalSpeciesId": 728,
+      "OriginalSpeciesName": "Popplio",
+      "OriginalLevel": 5,
+      "Category": "Inicial",
+      "Location": "Encuentro #3"
+    },
+    "3": {
+      "OriginalSpeciesId": 138,
+      "OriginalSpeciesName": "Omanyte",
+      "OriginalLevel": 15,
+      "Category": "Estático",
+      "Location": "Encuentro #4"
+    },
+    "4": {
+      "OriginalSpeciesId": 140,
+      "OriginalSpeciesName": "Kabuto",
+      "OriginalLevel": 15,
+      "Category": "Estático",
+      "Location": "Encuentro #5"
+    },
+    "5": {
+      "OriginalSpeciesId": 142,
+      "OriginalSpeciesName": "Aerodactyl",
+      "OriginalLevel": 15,
+      "Category": "Estático",
+      "Location": "Encuentro #6"
+    },
+    "6": {
+      "OriginalSpeciesId": 345,
+      "OriginalSpeciesName": "Lileep",
+      "OriginalLevel": 15,
+      "Category": "Estático",
+      "Location": "Encuentro #7"
+    },
+    "7": {
+      "OriginalSpeciesId": 347,
+      "OriginalSpeciesName": "Anorith",
+      "OriginalLevel": 15,
+      "Category": "Estático",
+      "Location": "Encuentro #8"
+    },
+    "8": {
+      "OriginalSpeciesId": 408,
+      "OriginalSpeciesName": "Cranidos",
+      "OriginalLevel": 15,
+      "Category": "Estático",
+      "Location": "Encuentro #9"
+    },
+    "9": {
+      "OriginalSpeciesId": 410,
+      "OriginalSpeciesName": "Shieldon",
+      "OriginalLevel": 15,
+      "Category": "Estático",
+      "Location": "Encuentro #10"
+    },
+    "10": {
+      "OriginalSpeciesId": 564,
+      "OriginalSpeciesName": "Tirtouga",
+      "OriginalLevel": 15,
+      "Category": "Estático",
+      "Location": "Encuentro #11"
+    },
+    "11": {
+      "OriginalSpeciesId": 566,
+      "OriginalSpeciesName": "Archen",
+      "OriginalLevel": 15,
+      "Category": "Estático",
+      "Location": "Encuentro #12"
+    },
+    "12": {
+      "OriginalSpeciesId": 696,
+      "OriginalSpeciesName": "Tyrunt",
+      "OriginalLevel": 15,
+      "Category": "Estático",
+      "Location": "Encuentro #13"
+    },
+    "13": {
+      "OriginalSpeciesId": 698,
+      "OriginalSpeciesName": "Amaura",
+      "OriginalLevel": 15,
+      "Category": "Estático",
+      "Location": "Encuentro #14"
+    },
+    "14": {
+      "OriginalSpeciesId": 133,
+      "OriginalSpeciesName": "Eevee",
+      "OriginalLevel": 1,
+      "Category": "Estático",
+      "Location": "Encuentro #15"
+    },
+    "15": {
+      "OriginalSpeciesId": 137,
+      "OriginalSpeciesName": "Porygon",
+      "OriginalLevel": 30,
+      "Category": "Estático",
+      "Location": "Encuentro #16"
+    },
+    "16": {
+      "OriginalSpeciesId": 772,
+      "OriginalSpeciesName": "Type: Null",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #17"
+    },
+    "17": {
+      "OriginalSpeciesId": 801,
+      "OriginalSpeciesName": "Magearna",
+      "OriginalLevel": 50,
+      "Category": "Estático",
+      "Location": "Encuentro #18"
+    },
+    "18": {
+      "OriginalSpeciesId": 789,
+      "OriginalSpeciesName": "Cosmog",
+      "OriginalLevel": 5,
+      "Category": "Estático",
+      "Location": "Encuentro #19"
+    },
+    "19": {
+      "OriginalSpeciesId": 142,
+      "OriginalSpeciesName": "Aerodactyl",
+      "OriginalLevel": 40,
+      "Category": "Estático",
+      "Location": "Encuentro #20"
+    },
+    "20": {
+      "OriginalSpeciesId": 25,
+      "OriginalSpeciesName": "Pikachu",
+      "OriginalLevel": 40,
+      "Category": "Estático",
+      "Location": "Encuentro #21"
+    },
+    "21": {
+      "OriginalSpeciesId": 803,
+      "OriginalSpeciesName": "Poipole",
+      "OriginalLevel": 40,
+      "Category": "Estático",
+      "Location": "Encuentro #22"
+    },
+    "22": {
+      "OriginalSpeciesId": 735,
+      "OriginalSpeciesName": "Gumshoos",
+      "OriginalLevel": 20,
+      "Category": "Estático",
+      "Location": "Encuentro #23"
+    },
+    "23": {
+      "OriginalSpeciesId": 20,
+      "OriginalSpeciesName": "Raticate",
+      "OriginalLevel": 20,
+      "Category": "Estático",
+      "Location": "Encuentro #24"
+    },
+    "24": {
+      "OriginalSpeciesId": 105,
+      "OriginalSpeciesName": "Marowak",
+      "OriginalLevel": 25,
+      "Category": "Estático",
+      "Location": "Encuentro #25"
+    },
+    "25": {
+      "OriginalSpeciesId": 752,
+      "OriginalSpeciesName": "Araquanid",
+      "OriginalLevel": 25,
+      "Category": "Estático",
+      "Location": "Encuentro #26"
+    },
+    "26": {
+      "OriginalSpeciesId": 754,
+      "OriginalSpeciesName": "Lurantis",
+      "OriginalLevel": 30,
+      "Category": "Estático",
+      "Location": "Encuentro #27"
+    },
+    "27": {
+      "OriginalSpeciesId": 758,
+      "OriginalSpeciesName": "Salazzle",
+      "OriginalLevel": 30,
+      "Category": "Estático",
+      "Location": "Encuentro #28"
+    },
+    "28": {
+      "OriginalSpeciesId": 738,
+      "OriginalSpeciesName": "Vikavolt",
+      "OriginalLevel": 35,
+      "Category": "Estático",
+      "Location": "Encuentro #29"
+    },
+    "29": {
+      "OriginalSpeciesId": 777,
+      "OriginalSpeciesName": "Togedemaru",
+      "OriginalLevel": 35,
+      "Category": "Estático",
+      "Location": "Encuentro #30"
+    },
+    "30": {
+      "OriginalSpeciesId": 778,
+      "OriginalSpeciesName": "Mimikyu",
+      "OriginalLevel": 40,
+      "Category": "Estático",
+      "Location": "Encuentro #31"
+    },
+    "31": {
+      "OriginalSpeciesId": 743,
+      "OriginalSpeciesName": "Ribombee",
+      "OriginalLevel": 50,
+      "Category": "Estático",
+      "Location": "Encuentro #32"
+    },
+    "32": {
+      "OriginalSpeciesId": 784,
+      "OriginalSpeciesName": "Kommo-o",
+      "OriginalLevel": 50,
+      "Category": "Estático",
+      "Location": "Encuentro #33"
+    },
+    "33": {
+      "OriginalSpeciesId": 718,
+      "OriginalSpeciesName": "Zygarde",
+      "OriginalLevel": 63,
+      "Category": "Estático",
+      "Location": "Encuentro #34"
+    },
+    "34": {
+      "OriginalSpeciesId": 25,
+      "OriginalSpeciesName": "Pikachu",
+      "OriginalLevel": 21,
+      "Category": "Estático",
+      "Location": "Encuentro #35"
+    },
+    "35": {
+      "OriginalSpeciesId": 731,
+      "OriginalSpeciesName": "Pikipek",
+      "OriginalLevel": 3,
+      "Category": "Estático",
+      "Location": "Encuentro #36"
+    },
+    "36": {
+      "OriginalSpeciesId": 791,
+      "OriginalSpeciesName": "Solgaleo",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #37"
+    },
+    "37": {
+      "OriginalSpeciesId": 792,
+      "OriginalSpeciesName": "Lunala",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #38"
+    },
+    "38": {
+      "OriginalSpeciesId": 734,
+      "OriginalSpeciesName": "Yungoos",
+      "OriginalLevel": 11,
+      "Category": "Estático",
+      "Location": "Encuentro #39"
+    },
+    "39": {
+      "OriginalSpeciesId": 735,
+      "OriginalSpeciesName": "Gumshoos",
+      "OriginalLevel": 11,
+      "Category": "Estático",
+      "Location": "Encuentro #40"
+    },
+    "40": {
+      "OriginalSpeciesId": 734,
+      "OriginalSpeciesName": "Yungoos",
+      "OriginalLevel": 11,
+      "Category": "Estático",
+      "Location": "Encuentro #41"
+    },
+    "41": {
+      "OriginalSpeciesId": 19,
+      "OriginalSpeciesName": "Rattata",
+      "OriginalLevel": 11,
+      "Category": "Estático",
+      "Location": "Encuentro #42"
+    },
+    "42": {
+      "OriginalSpeciesId": 20,
+      "OriginalSpeciesName": "Raticate",
+      "OriginalLevel": 11,
+      "Category": "Estático",
+      "Location": "Encuentro #43"
+    },
+    "43": {
+      "OriginalSpeciesId": 19,
+      "OriginalSpeciesName": "Rattata",
+      "OriginalLevel": 11,
+      "Category": "Estático",
+      "Location": "Encuentro #44"
+    },
+    "44": {
+      "OriginalSpeciesId": 746,
+      "OriginalSpeciesName": "Wishiwashi",
+      "OriginalLevel": 17,
+      "Category": "Estático",
+      "Location": "Encuentro #45"
+    },
+    "45": {
+      "OriginalSpeciesId": 746,
+      "OriginalSpeciesName": "Wishiwashi",
+      "OriginalLevel": 18,
+      "Category": "Estático",
+      "Location": "Encuentro #46"
+    },
+    "46": {
+      "OriginalSpeciesId": 105,
+      "OriginalSpeciesName": "Marowak",
+      "OriginalLevel": 18,
+      "Category": "Estático",
+      "Location": "Encuentro #47"
+    },
+    "47": {
+      "OriginalSpeciesId": 105,
+      "OriginalSpeciesName": "Marowak",
+      "OriginalLevel": 18,
+      "Category": "Estático",
+      "Location": "Encuentro #48"
+    },
+    "48": {
+      "OriginalSpeciesId": 25,
+      "OriginalSpeciesName": "Pikachu",
+      "OriginalLevel": 20,
+      "Category": "Estático",
+      "Location": "Encuentro #49"
+    },
+    "49": {
+      "OriginalSpeciesId": 47,
+      "OriginalSpeciesName": "Parasect",
+      "OriginalLevel": 22,
+      "Category": "Estático",
+      "Location": "Encuentro #50"
+    },
+    "50": {
+      "OriginalSpeciesId": 756,
+      "OriginalSpeciesName": "Shiinotic",
+      "OriginalLevel": 22,
+      "Category": "Estático",
+      "Location": "Encuentro #51"
+    },
+    "51": {
+      "OriginalSpeciesId": 753,
+      "OriginalSpeciesName": "Fomantis",
+      "OriginalLevel": 23,
+      "Category": "Estático",
+      "Location": "Encuentro #52"
+    },
+    "52": {
+      "OriginalSpeciesId": 753,
+      "OriginalSpeciesName": "Fomantis",
+      "OriginalLevel": 23,
+      "Category": "Estático",
+      "Location": "Encuentro #53"
+    },
+    "53": {
+      "OriginalSpeciesId": 753,
+      "OriginalSpeciesName": "Fomantis",
+      "OriginalLevel": 23,
+      "Category": "Estático",
+      "Location": "Encuentro #54"
+    },
+    "54": {
+      "OriginalSpeciesId": 753,
+      "OriginalSpeciesName": "Fomantis",
+      "OriginalLevel": 23,
+      "Category": "Estático",
+      "Location": "Encuentro #55"
+    },
+    "55": {
+      "OriginalSpeciesId": 736,
+      "OriginalSpeciesName": "Grubbin",
+      "OriginalLevel": 27,
+      "Category": "Estático",
+      "Location": "Encuentro #56"
+    },
+    "56": {
+      "OriginalSpeciesId": 737,
+      "OriginalSpeciesName": "Charjabug",
+      "OriginalLevel": 27,
+      "Category": "Estático",
+      "Location": "Encuentro #57"
+    },
+    "57": {
+      "OriginalSpeciesId": 737,
+      "OriginalSpeciesName": "Charjabug",
+      "OriginalLevel": 27,
+      "Category": "Estático",
+      "Location": "Encuentro #58"
+    },
+    "58": {
+      "OriginalSpeciesId": 92,
+      "OriginalSpeciesName": "Gastly",
+      "OriginalLevel": 30,
+      "Category": "Estático",
+      "Location": "Encuentro #59"
+    },
+    "59": {
+      "OriginalSpeciesId": 93,
+      "OriginalSpeciesName": "Haunter",
+      "OriginalLevel": 30,
+      "Category": "Estático",
+      "Location": "Encuentro #60"
+    },
+    "60": {
+      "OriginalSpeciesId": 94,
+      "OriginalSpeciesName": "Gengar",
+      "OriginalLevel": 30,
+      "Category": "Estático",
+      "Location": "Encuentro #61"
+    },
+    "61": {
+      "OriginalSpeciesId": 782,
+      "OriginalSpeciesName": "Jangmo-o",
+      "OriginalLevel": 42,
+      "Category": "Estático",
+      "Location": "Encuentro #62"
+    },
+    "62": {
+      "OriginalSpeciesId": 783,
+      "OriginalSpeciesName": "Hakamo-o",
+      "OriginalLevel": 44,
+      "Category": "Estático",
+      "Location": "Encuentro #63"
+    },
+    "63": {
+      "OriginalSpeciesId": 793,
+      "OriginalSpeciesName": "Nihilego",
+      "OriginalLevel": 55,
+      "Category": "Estático",
+      "Location": "Encuentro #64"
+    },
+    "64": {
+      "OriginalSpeciesId": 793,
+      "OriginalSpeciesName": "Nihilego",
+      "OriginalLevel": 55,
+      "Category": "Estático",
+      "Location": "Encuentro #65"
+    },
+    "65": {
+      "OriginalSpeciesId": 794,
+      "OriginalSpeciesName": "Buzzwole",
+      "OriginalLevel": 65,
+      "Category": "Legendarios",
+      "Location": "Encuentro #66"
+    },
+    "66": {
+      "OriginalSpeciesId": 794,
+      "OriginalSpeciesName": "Buzzwole",
+      "OriginalLevel": 65,
+      "Category": "Legendarios",
+      "Location": "Encuentro #67"
+    },
+    "67": {
+      "OriginalSpeciesId": 795,
+      "OriginalSpeciesName": "Pheromosa",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #68"
+    },
+    "68": {
+      "OriginalSpeciesId": 795,
+      "OriginalSpeciesName": "Pheromosa",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #69"
+    },
+    "69": {
+      "OriginalSpeciesId": 795,
+      "OriginalSpeciesName": "Pheromosa",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #70"
+    },
+    "70": {
+      "OriginalSpeciesId": 795,
+      "OriginalSpeciesName": "Pheromosa",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #71"
+    },
+    "71": {
+      "OriginalSpeciesId": 796,
+      "OriginalSpeciesName": "Xurkitree",
+      "OriginalLevel": 65,
+      "Category": "Legendarios",
+      "Location": "Encuentro #72"
+    },
+    "72": {
+      "OriginalSpeciesId": 796,
+      "OriginalSpeciesName": "Xurkitree",
+      "OriginalLevel": 65,
+      "Category": "Legendarios",
+      "Location": "Encuentro #73"
+    },
+    "73": {
+      "OriginalSpeciesId": 796,
+      "OriginalSpeciesName": "Xurkitree",
+      "OriginalLevel": 65,
+      "Category": "Legendarios",
+      "Location": "Encuentro #74"
+    },
+    "74": {
+      "OriginalSpeciesId": 796,
+      "OriginalSpeciesName": "Xurkitree",
+      "OriginalLevel": 65,
+      "Category": "Legendarios",
+      "Location": "Encuentro #75"
+    },
+    "75": {
+      "OriginalSpeciesId": 796,
+      "OriginalSpeciesName": "Xurkitree",
+      "OriginalLevel": 65,
+      "Category": "Legendarios",
+      "Location": "Encuentro #76"
+    },
+    "76": {
+      "OriginalSpeciesId": 796,
+      "OriginalSpeciesName": "Xurkitree",
+      "OriginalLevel": 65,
+      "Category": "Legendarios",
+      "Location": "Encuentro #77"
+    },
+    "77": {
+      "OriginalSpeciesId": 796,
+      "OriginalSpeciesName": "Xurkitree",
+      "OriginalLevel": 65,
+      "Category": "Legendarios",
+      "Location": "Encuentro #78"
+    },
+    "78": {
+      "OriginalSpeciesId": 796,
+      "OriginalSpeciesName": "Xurkitree",
+      "OriginalLevel": 65,
+      "Category": "Legendarios",
+      "Location": "Encuentro #79"
+    },
+    "79": {
+      "OriginalSpeciesId": 796,
+      "OriginalSpeciesName": "Xurkitree",
+      "OriginalLevel": 65,
+      "Category": "Legendarios",
+      "Location": "Encuentro #80"
+    },
+    "80": {
+      "OriginalSpeciesId": 796,
+      "OriginalSpeciesName": "Xurkitree",
+      "OriginalLevel": 65,
+      "Category": "Legendarios",
+      "Location": "Encuentro #81"
+    },
+    "81": {
+      "OriginalSpeciesId": 798,
+      "OriginalSpeciesName": "Kartana",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #82"
+    },
+    "82": {
+      "OriginalSpeciesId": 798,
+      "OriginalSpeciesName": "Kartana",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #83"
+    },
+    "83": {
+      "OriginalSpeciesId": 798,
+      "OriginalSpeciesName": "Kartana",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #84"
+    },
+    "84": {
+      "OriginalSpeciesId": 798,
+      "OriginalSpeciesName": "Kartana",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #85"
+    },
+    "85": {
+      "OriginalSpeciesId": 798,
+      "OriginalSpeciesName": "Kartana",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #86"
+    },
+    "86": {
+      "OriginalSpeciesId": 798,
+      "OriginalSpeciesName": "Kartana",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #87"
+    },
+    "87": {
+      "OriginalSpeciesId": 798,
+      "OriginalSpeciesName": "Kartana",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #88"
+    },
+    "88": {
+      "OriginalSpeciesId": 798,
+      "OriginalSpeciesName": "Kartana",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #89"
+    },
+    "89": {
+      "OriginalSpeciesId": 798,
+      "OriginalSpeciesName": "Kartana",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #90"
+    },
+    "90": {
+      "OriginalSpeciesId": 798,
+      "OriginalSpeciesName": "Kartana",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #91"
+    },
+    "91": {
+      "OriginalSpeciesId": 798,
+      "OriginalSpeciesName": "Kartana",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #92"
+    },
+    "92": {
+      "OriginalSpeciesId": 798,
+      "OriginalSpeciesName": "Kartana",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #93"
+    },
+    "93": {
+      "OriginalSpeciesId": 797,
+      "OriginalSpeciesName": "Celesteela",
+      "OriginalLevel": 65,
+      "Category": "Legendarios",
+      "Location": "Encuentro #94"
+    },
+    "94": {
+      "OriginalSpeciesId": 797,
+      "OriginalSpeciesName": "Celesteela",
+      "OriginalLevel": 65,
+      "Category": "Legendarios",
+      "Location": "Encuentro #95"
+    },
+    "95": {
+      "OriginalSpeciesId": 797,
+      "OriginalSpeciesName": "Celesteela",
+      "OriginalLevel": 65,
+      "Category": "Legendarios",
+      "Location": "Encuentro #96"
+    },
+    "96": {
+      "OriginalSpeciesId": 797,
+      "OriginalSpeciesName": "Celesteela",
+      "OriginalLevel": 65,
+      "Category": "Legendarios",
+      "Location": "Encuentro #97"
+    },
+    "97": {
+      "OriginalSpeciesId": 797,
+      "OriginalSpeciesName": "Celesteela",
+      "OriginalLevel": 65,
+      "Category": "Legendarios",
+      "Location": "Encuentro #98"
+    },
+    "98": {
+      "OriginalSpeciesId": 797,
+      "OriginalSpeciesName": "Celesteela",
+      "OriginalLevel": 65,
+      "Category": "Legendarios",
+      "Location": "Encuentro #99"
+    },
+    "99": {
+      "OriginalSpeciesId": 797,
+      "OriginalSpeciesName": "Celesteela",
+      "OriginalLevel": 65,
+      "Category": "Legendarios",
+      "Location": "Encuentro #100"
+    },
+    "100": {
+      "OriginalSpeciesId": 797,
+      "OriginalSpeciesName": "Celesteela",
+      "OriginalLevel": 65,
+      "Category": "Legendarios",
+      "Location": "Encuentro #101"
+    },
+    "101": {
+      "OriginalSpeciesId": 797,
+      "OriginalSpeciesName": "Celesteela",
+      "OriginalLevel": 65,
+      "Category": "Legendarios",
+      "Location": "Encuentro #102"
+    },
+    "102": {
+      "OriginalSpeciesId": 797,
+      "OriginalSpeciesName": "Celesteela",
+      "OriginalLevel": 65,
+      "Category": "Legendarios",
+      "Location": "Encuentro #103"
+    },
+    "103": {
+      "OriginalSpeciesId": 797,
+      "OriginalSpeciesName": "Celesteela",
+      "OriginalLevel": 65,
+      "Category": "Legendarios",
+      "Location": "Encuentro #104"
+    },
+    "104": {
+      "OriginalSpeciesId": 797,
+      "OriginalSpeciesName": "Celesteela",
+      "OriginalLevel": 65,
+      "Category": "Legendarios",
+      "Location": "Encuentro #105"
+    },
+    "105": {
+      "OriginalSpeciesId": 797,
+      "OriginalSpeciesName": "Celesteela",
+      "OriginalLevel": 65,
+      "Category": "Legendarios",
+      "Location": "Encuentro #106"
+    },
+    "106": {
+      "OriginalSpeciesId": 797,
+      "OriginalSpeciesName": "Celesteela",
+      "OriginalLevel": 65,
+      "Category": "Legendarios",
+      "Location": "Encuentro #107"
+    },
+    "107": {
+      "OriginalSpeciesId": 797,
+      "OriginalSpeciesName": "Celesteela",
+      "OriginalLevel": 65,
+      "Category": "Legendarios",
+      "Location": "Encuentro #108"
+    },
+    "108": {
+      "OriginalSpeciesId": 797,
+      "OriginalSpeciesName": "Celesteela",
+      "OriginalLevel": 65,
+      "Category": "Legendarios",
+      "Location": "Encuentro #109"
+    },
+    "109": {
+      "OriginalSpeciesId": 797,
+      "OriginalSpeciesName": "Celesteela",
+      "OriginalLevel": 65,
+      "Category": "Legendarios",
+      "Location": "Encuentro #110"
+    },
+    "110": {
+      "OriginalSpeciesId": 797,
+      "OriginalSpeciesName": "Celesteela",
+      "OriginalLevel": 65,
+      "Category": "Legendarios",
+      "Location": "Encuentro #111"
+    },
+    "111": {
+      "OriginalSpeciesId": 799,
+      "OriginalSpeciesName": "Guzzlord",
+      "OriginalLevel": 70,
+      "Category": "Legendarios",
+      "Location": "Encuentro #112"
+    },
+    "112": {
+      "OriginalSpeciesId": 800,
+      "OriginalSpeciesName": "Necrozma",
+      "OriginalLevel": 75,
+      "Category": "Legendarios",
+      "Location": "Encuentro #113"
+    },
+    "113": {
+      "OriginalSpeciesId": 4,
+      "OriginalSpeciesName": "Charmander",
+      "OriginalLevel": 12,
+      "Category": "Estático",
+      "Location": "Encuentro #114"
+    },
+    "114": {
+      "OriginalSpeciesId": 7,
+      "OriginalSpeciesName": "Squirtle",
+      "OriginalLevel": 12,
+      "Category": "Estático",
+      "Location": "Encuentro #115"
+    },
+    "115": {
+      "OriginalSpeciesId": 95,
+      "OriginalSpeciesName": "Onix",
+      "OriginalLevel": 14,
+      "Category": "Estático",
+      "Location": "Encuentro #116"
+    },
+    "116": {
+      "OriginalSpeciesId": 116,
+      "OriginalSpeciesName": "Horsea",
+      "OriginalLevel": 18,
+      "Category": "Estático",
+      "Location": "Encuentro #117"
+    },
+    "117": {
+      "OriginalSpeciesId": 664,
+      "OriginalSpeciesName": "Scatterbug",
+      "OriginalLevel": 9,
+      "Category": "Estático",
+      "Location": "Encuentro #118"
+    },
+    "118": {
+      "OriginalSpeciesId": 1,
+      "OriginalSpeciesName": "Bulbasaur",
+      "OriginalLevel": 10,
+      "Category": "Estático",
+      "Location": "Encuentro #119"
+    },
+    "119": {
+      "OriginalSpeciesId": 607,
+      "OriginalSpeciesName": "Litwick",
+      "OriginalLevel": 9,
+      "Category": "Estático",
+      "Location": "Encuentro #120"
+    },
+    "120": {
+      "OriginalSpeciesId": 280,
+      "OriginalSpeciesName": "Ralts",
+      "OriginalLevel": 17,
+      "Category": "Estático",
+      "Location": "Encuentro #121"
+    },
+    "121": {
+      "OriginalSpeciesId": 363,
+      "OriginalSpeciesName": "Spheal",
+      "OriginalLevel": 19,
+      "Category": "Estático",
+      "Location": "Encuentro #122"
+    },
+    "122": {
+      "OriginalSpeciesId": 256,
+      "OriginalSpeciesName": "Combusken",
+      "OriginalLevel": 20,
+      "Category": "Estático",
+      "Location": "Encuentro #123"
+    },
+    "123": {
+      "OriginalSpeciesId": 679,
+      "OriginalSpeciesName": "Honedge",
+      "OriginalLevel": 24,
+      "Category": "Estático",
+      "Location": "Encuentro #124"
+    },
+    "124": {
+      "OriginalSpeciesId": 15,
+      "OriginalSpeciesName": "Beedrill",
+      "OriginalLevel": 14,
+      "Category": "Estático",
+      "Location": "Encuentro #125"
+    },
+    "125": {
+      "OriginalSpeciesId": 253,
+      "OriginalSpeciesName": "Grovyle",
+      "OriginalLevel": 16,
+      "Category": "Estático",
+      "Location": "Encuentro #126"
+    },
+    "126": {
+      "OriginalSpeciesId": 259,
+      "OriginalSpeciesName": "Marshtomp",
+      "OriginalLevel": 17,
+      "Category": "Estático",
+      "Location": "Encuentro #127"
+    },
+    "127": {
+      "OriginalSpeciesId": 111,
+      "OriginalSpeciesName": "Rhyhorn",
+      "OriginalLevel": 32,
+      "Category": "Estático",
+      "Location": "Encuentro #128"
+    },
+    "128": {
+      "OriginalSpeciesId": 220,
+      "OriginalSpeciesName": "Swinub",
+      "OriginalLevel": 33,
+      "Category": "Estático",
+      "Location": "Encuentro #129"
+    },
+    "129": {
+      "OriginalSpeciesId": 394,
+      "OriginalSpeciesName": "Prinplup",
+      "OriginalLevel": 35,
+      "Category": "Estático",
+      "Location": "Encuentro #130"
+    },
+    "130": {
+      "OriginalSpeciesId": 388,
+      "OriginalSpeciesName": "Grotle",
+      "OriginalLevel": 36,
+      "Category": "Estático",
+      "Location": "Encuentro #131"
+    },
+    "131": {
+      "OriginalSpeciesId": 18,
+      "OriginalSpeciesName": "Pidgeot",
+      "OriginalLevel": 29,
+      "Category": "Estático",
+      "Location": "Encuentro #132"
+    },
+    "132": {
+      "OriginalSpeciesId": 391,
+      "OriginalSpeciesName": "Monferno",
+      "OriginalLevel": 29,
+      "Category": "Estático",
+      "Location": "Encuentro #133"
+    },
+    "133": {
+      "OriginalSpeciesId": 610,
+      "OriginalSpeciesName": "Axew",
+      "OriginalLevel": 30,
+      "Category": "Estático",
+      "Location": "Encuentro #134"
+    },
+    "134": {
+      "OriginalSpeciesId": 604,
+      "OriginalSpeciesName": "Eelektross",
+      "OriginalLevel": 55,
+      "Category": "Estático",
+      "Location": "Encuentro #135"
+    },
+    "135": {
+      "OriginalSpeciesId": 306,
+      "OriginalSpeciesName": "Aggron",
+      "OriginalLevel": 57,
+      "Category": "Estático",
+      "Location": "Encuentro #136"
+    },
+    "136": {
+      "OriginalSpeciesId": 479,
+      "OriginalSpeciesName": "Rotom",
+      "OriginalLevel": 61,
+      "Category": "Legendarios",
+      "Location": "Encuentro #137"
+    },
+    "137": {
+      "OriginalSpeciesId": 542,
+      "OriginalSpeciesName": "Leavanny",
+      "OriginalLevel": 57,
+      "Category": "Estático",
+      "Location": "Encuentro #138"
+    },
+    "138": {
+      "OriginalSpeciesId": 652,
+      "OriginalSpeciesName": "Chesnaught",
+      "OriginalLevel": 45,
+      "Category": "Estático",
+      "Location": "Encuentro #139"
+    },
+    "139": {
+      "OriginalSpeciesId": 658,
+      "OriginalSpeciesName": "Greninja",
+      "OriginalLevel": 44,
+      "Category": "Estático",
+      "Location": "Encuentro #140"
+    },
+    "140": {
+      "OriginalSpeciesId": 655,
+      "OriginalSpeciesName": "Delphox",
+      "OriginalLevel": 44,
+      "Category": "Estático",
+      "Location": "Encuentro #141"
+    },
+    "141": {
+      "OriginalSpeciesId": 785,
+      "OriginalSpeciesName": "Tapu Koko",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #142"
+    },
+    "142": {
+      "OriginalSpeciesId": 786,
+      "OriginalSpeciesName": "Tapu Lele",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #143"
+    },
+    "143": {
+      "OriginalSpeciesId": 787,
+      "OriginalSpeciesName": "Tapu Bulu",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #144"
+    },
+    "144": {
+      "OriginalSpeciesId": 788,
+      "OriginalSpeciesName": "Tapu Fini",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #145"
+    },
+    "145": {
+      "OriginalSpeciesId": 23,
+      "OriginalSpeciesName": "Ekans",
+      "OriginalLevel": 10,
+      "Category": "Estático",
+      "Location": "Encuentro #146"
+    },
+    "146": {
+      "OriginalSpeciesId": 103,
+      "OriginalSpeciesName": "Exeggutor",
+      "OriginalLevel": 40,
+      "Category": "Estático",
+      "Location": "Encuentro #147"
+    },
+    "147": {
+      "OriginalSpeciesId": 751,
+      "OriginalSpeciesName": "Dewpider",
+      "OriginalLevel": 17,
+      "Category": "Estático",
+      "Location": "Encuentro #148"
+    },
+    "148": {
+      "OriginalSpeciesId": 751,
+      "OriginalSpeciesName": "Dewpider",
+      "OriginalLevel": 18,
+      "Category": "Estático",
+      "Location": "Encuentro #149"
+    },
+    "149": {
+      "OriginalSpeciesId": 753,
+      "OriginalSpeciesName": "Fomantis",
+      "OriginalLevel": 17,
+      "Category": "Estático",
+      "Location": "Encuentro #150"
+    },
+    "150": {
+      "OriginalSpeciesId": 764,
+      "OriginalSpeciesName": "Comfey",
+      "OriginalLevel": 21,
+      "Category": "Estático",
+      "Location": "Encuentro #151"
+    },
+    "151": {
+      "OriginalSpeciesId": 753,
+      "OriginalSpeciesName": "Fomantis",
+      "OriginalLevel": 21,
+      "Category": "Estático",
+      "Location": "Encuentro #152"
+    },
+    "152": {
+      "OriginalSpeciesId": 185,
+      "OriginalSpeciesName": "Sudowoodo",
+      "OriginalLevel": 24,
+      "Category": "Estático",
+      "Location": "Encuentro #153"
+    },
+    "153": {
+      "OriginalSpeciesId": 239,
+      "OriginalSpeciesName": "Elekid",
+      "OriginalLevel": 29,
+      "Category": "Estático",
+      "Location": "Encuentro #154"
+    },
+    "154": {
+      "OriginalSpeciesId": 125,
+      "OriginalSpeciesName": "Electabuzz",
+      "OriginalLevel": 30,
+      "Category": "Estático",
+      "Location": "Encuentro #155"
+    },
+    "155": {
+      "OriginalSpeciesId": 734,
+      "OriginalSpeciesName": "Yungoos",
+      "OriginalLevel": 3,
+      "Category": "Estático",
+      "Location": "Encuentro #156"
+    },
+    "156": {
+      "OriginalSpeciesId": 19,
+      "OriginalSpeciesName": "Rattata",
+      "OriginalLevel": 3,
+      "Category": "Estático",
+      "Location": "Encuentro #157"
+    },
+    "157": {
+      "OriginalSpeciesId": 736,
+      "OriginalSpeciesName": "Grubbin",
+      "OriginalLevel": 4,
+      "Category": "Estático",
+      "Location": "Encuentro #158"
+    },
+    "158": {
+      "OriginalSpeciesId": 21,
+      "OriginalSpeciesName": "Spearow",
+      "OriginalLevel": 4,
+      "Category": "Estático",
+      "Location": "Encuentro #159"
+    },
+    "159": {
+      "OriginalSpeciesId": 127,
+      "OriginalSpeciesName": "Pinsir",
+      "OriginalLevel": 42,
+      "Category": "Estático",
+      "Location": "Encuentro #160"
+    },
+    "160": {
+      "OriginalSpeciesId": 127,
+      "OriginalSpeciesName": "Pinsir",
+      "OriginalLevel": 43,
+      "Category": "Estático",
+      "Location": "Encuentro #161"
+    },
+    "161": {
+      "OriginalSpeciesId": 127,
+      "OriginalSpeciesName": "Pinsir",
+      "OriginalLevel": 42,
+      "Category": "Estático",
+      "Location": "Encuentro #162"
+    },
+    "162": {
+      "OriginalSpeciesId": 800,
+      "OriginalSpeciesName": "Necrozma",
+      "OriginalLevel": 65,
+      "Category": "Legendarios",
+      "Location": "Encuentro #163"
+    },
+    "163": {
+      "OriginalSpeciesId": 144,
+      "OriginalSpeciesName": "Articuno",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #164"
+    },
+    "164": {
+      "OriginalSpeciesId": 145,
+      "OriginalSpeciesName": "Zapdos",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #165"
+    },
+    "165": {
+      "OriginalSpeciesId": 146,
+      "OriginalSpeciesName": "Moltres",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #166"
+    },
+    "166": {
+      "OriginalSpeciesId": 250,
+      "OriginalSpeciesName": "Ho-Oh",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #167"
+    },
+    "167": {
+      "OriginalSpeciesId": 384,
+      "OriginalSpeciesName": "Rayquaza",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #168"
+    },
+    "168": {
+      "OriginalSpeciesId": 488,
+      "OriginalSpeciesName": "Cresselia",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #169"
+    },
+    "169": {
+      "OriginalSpeciesId": 641,
+      "OriginalSpeciesName": "Tornadus",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #170"
+    },
+    "170": {
+      "OriginalSpeciesId": 642,
+      "OriginalSpeciesName": "Thundurus",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #171"
+    },
+    "171": {
+      "OriginalSpeciesId": 645,
+      "OriginalSpeciesName": "Landorus",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #172"
+    },
+    "172": {
+      "OriginalSpeciesId": 717,
+      "OriginalSpeciesName": "Yveltal",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #173"
+    },
+    "173": {
+      "OriginalSpeciesId": 150,
+      "OriginalSpeciesName": "Mewtwo",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #174"
+    },
+    "174": {
+      "OriginalSpeciesId": 243,
+      "OriginalSpeciesName": "Raikou",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #175"
+    },
+    "175": {
+      "OriginalSpeciesId": 244,
+      "OriginalSpeciesName": "Entei",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #176"
+    },
+    "176": {
+      "OriginalSpeciesId": 483,
+      "OriginalSpeciesName": "Dialga",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #177"
+    },
+    "177": {
+      "OriginalSpeciesId": 638,
+      "OriginalSpeciesName": "Cobalion",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #178"
+    },
+    "178": {
+      "OriginalSpeciesId": 639,
+      "OriginalSpeciesName": "Terrakion",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #179"
+    },
+    "179": {
+      "OriginalSpeciesId": 640,
+      "OriginalSpeciesName": "Virizion",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #180"
+    },
+    "180": {
+      "OriginalSpeciesId": 643,
+      "OriginalSpeciesName": "Reshiram",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #181"
+    },
+    "181": {
+      "OriginalSpeciesId": 644,
+      "OriginalSpeciesName": "Zekrom",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #182"
+    },
+    "182": {
+      "OriginalSpeciesId": 716,
+      "OriginalSpeciesName": "Xerneas",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #183"
+    },
+    "183": {
+      "OriginalSpeciesId": 377,
+      "OriginalSpeciesName": "Regirock",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #184"
+    },
+    "184": {
+      "OriginalSpeciesId": 378,
+      "OriginalSpeciesName": "Regice",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #185"
+    },
+    "185": {
+      "OriginalSpeciesId": 379,
+      "OriginalSpeciesName": "Registeel",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #186"
+    },
+    "186": {
+      "OriginalSpeciesId": 383,
+      "OriginalSpeciesName": "Groudon",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #187"
+    },
+    "187": {
+      "OriginalSpeciesId": 485,
+      "OriginalSpeciesName": "Heatran",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #188"
+    },
+    "188": {
+      "OriginalSpeciesId": 486,
+      "OriginalSpeciesName": "Regigigas",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #189"
+    },
+    "189": {
+      "OriginalSpeciesId": 484,
+      "OriginalSpeciesName": "Palkia",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #190"
+    },
+    "190": {
+      "OriginalSpeciesId": 487,
+      "OriginalSpeciesName": "Giratina",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #191"
+    },
+    "191": {
+      "OriginalSpeciesId": 245,
+      "OriginalSpeciesName": "Suicune",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #192"
+    },
+    "192": {
+      "OriginalSpeciesId": 249,
+      "OriginalSpeciesName": "Lugia",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #193"
+    },
+    "193": {
+      "OriginalSpeciesId": 380,
+      "OriginalSpeciesName": "Latias",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #194"
+    },
+    "194": {
+      "OriginalSpeciesId": 381,
+      "OriginalSpeciesName": "Latios",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #195"
+    },
+    "195": {
+      "OriginalSpeciesId": 382,
+      "OriginalSpeciesName": "Kyogre",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #196"
+    },
+    "196": {
+      "OriginalSpeciesId": 480,
+      "OriginalSpeciesName": "Uxie",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #197"
+    },
+    "197": {
+      "OriginalSpeciesId": 481,
+      "OriginalSpeciesName": "Mesprit",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #198"
+    },
+    "198": {
+      "OriginalSpeciesId": 482,
+      "OriginalSpeciesName": "Azelf",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #199"
+    },
+    "199": {
+      "OriginalSpeciesId": 646,
+      "OriginalSpeciesName": "Kyurem",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #200"
+    },
+    "200": {
+      "OriginalSpeciesId": 334,
+      "OriginalSpeciesName": "Altaria",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #201"
+    },
+    "201": {
+      "OriginalSpeciesId": 469,
+      "OriginalSpeciesName": "Yanmega",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #202"
+    },
+    "202": {
+      "OriginalSpeciesId": 561,
+      "OriginalSpeciesName": "Sigilyph",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #203"
+    },
+    "203": {
+      "OriginalSpeciesId": 581,
+      "OriginalSpeciesName": "Swanna",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #204"
+    },
+    "204": {
+      "OriginalSpeciesId": 277,
+      "OriginalSpeciesName": "Swellow",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #205"
+    },
+    "205": {
+      "OriginalSpeciesId": 452,
+      "OriginalSpeciesName": "Drapion",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #206"
+    },
+    "206": {
+      "OriginalSpeciesId": 531,
+      "OriginalSpeciesName": "Audino",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #207"
+    },
+    "207": {
+      "OriginalSpeciesId": 695,
+      "OriginalSpeciesName": "Heliolisk",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #208"
+    },
+    "208": {
+      "OriginalSpeciesId": 274,
+      "OriginalSpeciesName": "Nuzleaf",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #209"
+    },
+    "209": {
+      "OriginalSpeciesId": 326,
+      "OriginalSpeciesName": "Grumpig",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #210"
+    },
+    "210": {
+      "OriginalSpeciesId": 460,
+      "OriginalSpeciesName": "Abomasnow",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #211"
+    },
+    "211": {
+      "OriginalSpeciesId": 308,
+      "OriginalSpeciesName": "Medicham",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #212"
+    },
+    "212": {
+      "OriginalSpeciesId": 450,
+      "OriginalSpeciesName": "Hippowdon",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #213"
+    },
+    "213": {
+      "OriginalSpeciesId": 558,
+      "OriginalSpeciesName": "Crustle",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #214"
+    },
+    "214": {
+      "OriginalSpeciesId": 219,
+      "OriginalSpeciesName": "Magcargo",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #215"
+    },
+    "215": {
+      "OriginalSpeciesId": 689,
+      "OriginalSpeciesName": "Barbaracle",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #216"
+    },
+    "216": {
+      "OriginalSpeciesId": 271,
+      "OriginalSpeciesName": "Lombre",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #217"
+    },
+    "217": {
+      "OriginalSpeciesId": 618,
+      "OriginalSpeciesName": "Stunfisk",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #218"
+    },
+    "218": {
+      "OriginalSpeciesId": 419,
+      "OriginalSpeciesName": "Floatzel",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #219"
+    },
+    "219": {
+      "OriginalSpeciesId": 195,
+      "OriginalSpeciesName": "Quagsire",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #220"
+    },
+    "220": {
+      "OriginalSpeciesId": 793,
+      "OriginalSpeciesName": "Nihilego",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #221"
+    },
+    "221": {
+      "OriginalSpeciesId": 794,
+      "OriginalSpeciesName": "Buzzwole",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #222"
+    },
+    "222": {
+      "OriginalSpeciesId": 795,
+      "OriginalSpeciesName": "Pheromosa",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #223"
+    },
+    "223": {
+      "OriginalSpeciesId": 796,
+      "OriginalSpeciesName": "Xurkitree",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #224"
+    },
+    "224": {
+      "OriginalSpeciesId": 797,
+      "OriginalSpeciesName": "Celesteela",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #225"
+    },
+    "225": {
+      "OriginalSpeciesId": 798,
+      "OriginalSpeciesName": "Kartana",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #226"
+    },
+    "226": {
+      "OriginalSpeciesId": 799,
+      "OriginalSpeciesName": "Guzzlord",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #227"
+    },
+    "227": {
+      "OriginalSpeciesId": 760,
+      "OriginalSpeciesName": "Bewear",
+      "OriginalLevel": 28,
+      "Category": "Estático",
+      "Location": "Encuentro #228"
+    },
+    "228": {
+      "OriginalSpeciesId": 97,
+      "OriginalSpeciesName": "Hypno",
+      "OriginalLevel": 29,
+      "Category": "Estático",
+      "Location": "Encuentro #229"
+    },
+    "229": {
+      "OriginalSpeciesId": 97,
+      "OriginalSpeciesName": "Hypno",
+      "OriginalLevel": 29,
+      "Category": "Estático",
+      "Location": "Encuentro #230"
+    },
+    "230": {
+      "OriginalSpeciesId": 97,
+      "OriginalSpeciesName": "Hypno",
+      "OriginalLevel": 29,
+      "Category": "Estático",
+      "Location": "Encuentro #231"
+    },
+    "231": {
+      "OriginalSpeciesId": 92,
+      "OriginalSpeciesName": "Gastly",
+      "OriginalLevel": 19,
+      "Category": "Estático",
+      "Location": "Encuentro #232"
+    },
+    "232": {
+      "OriginalSpeciesId": 425,
+      "OriginalSpeciesName": "Drifloon",
+      "OriginalLevel": 19,
+      "Category": "Estático",
+      "Location": "Encuentro #233"
+    },
+    "233": {
+      "OriginalSpeciesId": 769,
+      "OriginalSpeciesName": "Sandygast",
+      "OriginalLevel": 30,
+      "Category": "Estático",
+      "Location": "Encuentro #234"
+    },
+    "234": {
+      "OriginalSpeciesId": 592,
+      "OriginalSpeciesName": "Frillish",
+      "OriginalLevel": 34,
+      "Category": "Estático",
+      "Location": "Encuentro #235"
+    },
+    "235": {
+      "OriginalSpeciesId": 132,
+      "OriginalSpeciesName": "Ditto",
+      "OriginalLevel": 29,
+      "Category": "Estático",
+      "Location": "Encuentro #236"
+    },
+    "236": {
+      "OriginalSpeciesId": 132,
+      "OriginalSpeciesName": "Ditto",
+      "OriginalLevel": 29,
+      "Category": "Estático",
+      "Location": "Encuentro #237"
+    },
+    "237": {
+      "OriginalSpeciesId": 132,
+      "OriginalSpeciesName": "Ditto",
+      "OriginalLevel": 29,
+      "Category": "Estático",
+      "Location": "Encuentro #238"
+    },
+    "238": {
+      "OriginalSpeciesId": 132,
+      "OriginalSpeciesName": "Ditto",
+      "OriginalLevel": 29,
+      "Category": "Estático",
+      "Location": "Encuentro #239"
+    },
+    "239": {
+      "OriginalSpeciesId": 132,
+      "OriginalSpeciesName": "Ditto",
+      "OriginalLevel": 29,
+      "Category": "Estático",
+      "Location": "Encuentro #240"
+    },
+    "240": {
+      "OriginalSpeciesId": 718,
+      "OriginalSpeciesName": "Zygarde",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #241"
+    },
+    "241": {
+      "OriginalSpeciesId": 805,
+      "OriginalSpeciesName": "Stakataka",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #242"
+    },
+    "242": {
+      "OriginalSpeciesId": 806,
+      "OriginalSpeciesName": "Blacephalon",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #243"
+    },
+    "243": {
+      "OriginalSpeciesId": 101,
+      "OriginalSpeciesName": "Electrode",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #244"
+    },
+    "244": {
+      "OriginalSpeciesId": 718,
+      "OriginalSpeciesName": "Zygarde",
+      "OriginalLevel": 30,
+      "Category": "Estático",
+      "Location": "Encuentro #245"
+    }
+  },
+  "CTR-P-A2BA": {
+    "0": {
+      "OriginalSpeciesId": 722,
+      "OriginalSpeciesName": "Rowlet",
+      "OriginalLevel": 5,
+      "Category": "Inicial",
+      "Location": "Encuentro #1"
+    },
+    "1": {
+      "OriginalSpeciesId": 725,
+      "OriginalSpeciesName": "Litten",
+      "OriginalLevel": 5,
+      "Category": "Inicial",
+      "Location": "Encuentro #2"
+    },
+    "2": {
+      "OriginalSpeciesId": 728,
+      "OriginalSpeciesName": "Popplio",
+      "OriginalLevel": 5,
+      "Category": "Inicial",
+      "Location": "Encuentro #3"
+    },
+    "3": {
+      "OriginalSpeciesId": 138,
+      "OriginalSpeciesName": "Omanyte",
+      "OriginalLevel": 15,
+      "Category": "Estático",
+      "Location": "Encuentro #4"
+    },
+    "4": {
+      "OriginalSpeciesId": 140,
+      "OriginalSpeciesName": "Kabuto",
+      "OriginalLevel": 15,
+      "Category": "Estático",
+      "Location": "Encuentro #5"
+    },
+    "5": {
+      "OriginalSpeciesId": 142,
+      "OriginalSpeciesName": "Aerodactyl",
+      "OriginalLevel": 15,
+      "Category": "Estático",
+      "Location": "Encuentro #6"
+    },
+    "6": {
+      "OriginalSpeciesId": 345,
+      "OriginalSpeciesName": "Lileep",
+      "OriginalLevel": 15,
+      "Category": "Estático",
+      "Location": "Encuentro #7"
+    },
+    "7": {
+      "OriginalSpeciesId": 347,
+      "OriginalSpeciesName": "Anorith",
+      "OriginalLevel": 15,
+      "Category": "Estático",
+      "Location": "Encuentro #8"
+    },
+    "8": {
+      "OriginalSpeciesId": 408,
+      "OriginalSpeciesName": "Cranidos",
+      "OriginalLevel": 15,
+      "Category": "Estático",
+      "Location": "Encuentro #9"
+    },
+    "9": {
+      "OriginalSpeciesId": 410,
+      "OriginalSpeciesName": "Shieldon",
+      "OriginalLevel": 15,
+      "Category": "Estático",
+      "Location": "Encuentro #10"
+    },
+    "10": {
+      "OriginalSpeciesId": 564,
+      "OriginalSpeciesName": "Tirtouga",
+      "OriginalLevel": 15,
+      "Category": "Estático",
+      "Location": "Encuentro #11"
+    },
+    "11": {
+      "OriginalSpeciesId": 566,
+      "OriginalSpeciesName": "Archen",
+      "OriginalLevel": 15,
+      "Category": "Estático",
+      "Location": "Encuentro #12"
+    },
+    "12": {
+      "OriginalSpeciesId": 696,
+      "OriginalSpeciesName": "Tyrunt",
+      "OriginalLevel": 15,
+      "Category": "Estático",
+      "Location": "Encuentro #13"
+    },
+    "13": {
+      "OriginalSpeciesId": 698,
+      "OriginalSpeciesName": "Amaura",
+      "OriginalLevel": 15,
+      "Category": "Estático",
+      "Location": "Encuentro #14"
+    },
+    "14": {
+      "OriginalSpeciesId": 133,
+      "OriginalSpeciesName": "Eevee",
+      "OriginalLevel": 1,
+      "Category": "Estático",
+      "Location": "Encuentro #15"
+    },
+    "15": {
+      "OriginalSpeciesId": 137,
+      "OriginalSpeciesName": "Porygon",
+      "OriginalLevel": 30,
+      "Category": "Estático",
+      "Location": "Encuentro #16"
+    },
+    "16": {
+      "OriginalSpeciesId": 772,
+      "OriginalSpeciesName": "Type: Null",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #17"
+    },
+    "17": {
+      "OriginalSpeciesId": 801,
+      "OriginalSpeciesName": "Magearna",
+      "OriginalLevel": 50,
+      "Category": "Estático",
+      "Location": "Encuentro #18"
+    },
+    "18": {
+      "OriginalSpeciesId": 789,
+      "OriginalSpeciesName": "Cosmog",
+      "OriginalLevel": 5,
+      "Category": "Estático",
+      "Location": "Encuentro #19"
+    },
+    "19": {
+      "OriginalSpeciesId": 142,
+      "OriginalSpeciesName": "Aerodactyl",
+      "OriginalLevel": 40,
+      "Category": "Estático",
+      "Location": "Encuentro #20"
+    },
+    "20": {
+      "OriginalSpeciesId": 25,
+      "OriginalSpeciesName": "Pikachu",
+      "OriginalLevel": 40,
+      "Category": "Estático",
+      "Location": "Encuentro #21"
+    },
+    "21": {
+      "OriginalSpeciesId": 803,
+      "OriginalSpeciesName": "Poipole",
+      "OriginalLevel": 40,
+      "Category": "Estático",
+      "Location": "Encuentro #22"
+    },
+    "22": {
+      "OriginalSpeciesId": 735,
+      "OriginalSpeciesName": "Gumshoos",
+      "OriginalLevel": 20,
+      "Category": "Estático",
+      "Location": "Encuentro #23"
+    },
+    "23": {
+      "OriginalSpeciesId": 20,
+      "OriginalSpeciesName": "Raticate",
+      "OriginalLevel": 20,
+      "Category": "Estático",
+      "Location": "Encuentro #24"
+    },
+    "24": {
+      "OriginalSpeciesId": 105,
+      "OriginalSpeciesName": "Marowak",
+      "OriginalLevel": 25,
+      "Category": "Estático",
+      "Location": "Encuentro #25"
+    },
+    "25": {
+      "OriginalSpeciesId": 752,
+      "OriginalSpeciesName": "Araquanid",
+      "OriginalLevel": 25,
+      "Category": "Estático",
+      "Location": "Encuentro #26"
+    },
+    "26": {
+      "OriginalSpeciesId": 754,
+      "OriginalSpeciesName": "Lurantis",
+      "OriginalLevel": 30,
+      "Category": "Estático",
+      "Location": "Encuentro #27"
+    },
+    "27": {
+      "OriginalSpeciesId": 758,
+      "OriginalSpeciesName": "Salazzle",
+      "OriginalLevel": 30,
+      "Category": "Estático",
+      "Location": "Encuentro #28"
+    },
+    "28": {
+      "OriginalSpeciesId": 738,
+      "OriginalSpeciesName": "Vikavolt",
+      "OriginalLevel": 35,
+      "Category": "Estático",
+      "Location": "Encuentro #29"
+    },
+    "29": {
+      "OriginalSpeciesId": 777,
+      "OriginalSpeciesName": "Togedemaru",
+      "OriginalLevel": 35,
+      "Category": "Estático",
+      "Location": "Encuentro #30"
+    },
+    "30": {
+      "OriginalSpeciesId": 778,
+      "OriginalSpeciesName": "Mimikyu",
+      "OriginalLevel": 40,
+      "Category": "Estático",
+      "Location": "Encuentro #31"
+    },
+    "31": {
+      "OriginalSpeciesId": 743,
+      "OriginalSpeciesName": "Ribombee",
+      "OriginalLevel": 50,
+      "Category": "Estático",
+      "Location": "Encuentro #32"
+    },
+    "32": {
+      "OriginalSpeciesId": 784,
+      "OriginalSpeciesName": "Kommo-o",
+      "OriginalLevel": 50,
+      "Category": "Estático",
+      "Location": "Encuentro #33"
+    },
+    "33": {
+      "OriginalSpeciesId": 718,
+      "OriginalSpeciesName": "Zygarde",
+      "OriginalLevel": 63,
+      "Category": "Estático",
+      "Location": "Encuentro #34"
+    },
+    "34": {
+      "OriginalSpeciesId": 25,
+      "OriginalSpeciesName": "Pikachu",
+      "OriginalLevel": 21,
+      "Category": "Estático",
+      "Location": "Encuentro #35"
+    },
+    "35": {
+      "OriginalSpeciesId": 731,
+      "OriginalSpeciesName": "Pikipek",
+      "OriginalLevel": 3,
+      "Category": "Estático",
+      "Location": "Encuentro #36"
+    },
+    "36": {
+      "OriginalSpeciesId": 791,
+      "OriginalSpeciesName": "Solgaleo",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #37"
+    },
+    "37": {
+      "OriginalSpeciesId": 792,
+      "OriginalSpeciesName": "Lunala",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #38"
+    },
+    "38": {
+      "OriginalSpeciesId": 734,
+      "OriginalSpeciesName": "Yungoos",
+      "OriginalLevel": 11,
+      "Category": "Estático",
+      "Location": "Encuentro #39"
+    },
+    "39": {
+      "OriginalSpeciesId": 735,
+      "OriginalSpeciesName": "Gumshoos",
+      "OriginalLevel": 11,
+      "Category": "Estático",
+      "Location": "Encuentro #40"
+    },
+    "40": {
+      "OriginalSpeciesId": 734,
+      "OriginalSpeciesName": "Yungoos",
+      "OriginalLevel": 11,
+      "Category": "Estático",
+      "Location": "Encuentro #41"
+    },
+    "41": {
+      "OriginalSpeciesId": 19,
+      "OriginalSpeciesName": "Rattata",
+      "OriginalLevel": 11,
+      "Category": "Estático",
+      "Location": "Encuentro #42"
+    },
+    "42": {
+      "OriginalSpeciesId": 20,
+      "OriginalSpeciesName": "Raticate",
+      "OriginalLevel": 11,
+      "Category": "Estático",
+      "Location": "Encuentro #43"
+    },
+    "43": {
+      "OriginalSpeciesId": 19,
+      "OriginalSpeciesName": "Rattata",
+      "OriginalLevel": 11,
+      "Category": "Estático",
+      "Location": "Encuentro #44"
+    },
+    "44": {
+      "OriginalSpeciesId": 746,
+      "OriginalSpeciesName": "Wishiwashi",
+      "OriginalLevel": 17,
+      "Category": "Estático",
+      "Location": "Encuentro #45"
+    },
+    "45": {
+      "OriginalSpeciesId": 746,
+      "OriginalSpeciesName": "Wishiwashi",
+      "OriginalLevel": 18,
+      "Category": "Estático",
+      "Location": "Encuentro #46"
+    },
+    "46": {
+      "OriginalSpeciesId": 105,
+      "OriginalSpeciesName": "Marowak",
+      "OriginalLevel": 18,
+      "Category": "Estático",
+      "Location": "Encuentro #47"
+    },
+    "47": {
+      "OriginalSpeciesId": 105,
+      "OriginalSpeciesName": "Marowak",
+      "OriginalLevel": 18,
+      "Category": "Estático",
+      "Location": "Encuentro #48"
+    },
+    "48": {
+      "OriginalSpeciesId": 25,
+      "OriginalSpeciesName": "Pikachu",
+      "OriginalLevel": 20,
+      "Category": "Estático",
+      "Location": "Encuentro #49"
+    },
+    "49": {
+      "OriginalSpeciesId": 47,
+      "OriginalSpeciesName": "Parasect",
+      "OriginalLevel": 22,
+      "Category": "Estático",
+      "Location": "Encuentro #50"
+    },
+    "50": {
+      "OriginalSpeciesId": 756,
+      "OriginalSpeciesName": "Shiinotic",
+      "OriginalLevel": 22,
+      "Category": "Estático",
+      "Location": "Encuentro #51"
+    },
+    "51": {
+      "OriginalSpeciesId": 753,
+      "OriginalSpeciesName": "Fomantis",
+      "OriginalLevel": 23,
+      "Category": "Estático",
+      "Location": "Encuentro #52"
+    },
+    "52": {
+      "OriginalSpeciesId": 753,
+      "OriginalSpeciesName": "Fomantis",
+      "OriginalLevel": 23,
+      "Category": "Estático",
+      "Location": "Encuentro #53"
+    },
+    "53": {
+      "OriginalSpeciesId": 753,
+      "OriginalSpeciesName": "Fomantis",
+      "OriginalLevel": 23,
+      "Category": "Estático",
+      "Location": "Encuentro #54"
+    },
+    "54": {
+      "OriginalSpeciesId": 753,
+      "OriginalSpeciesName": "Fomantis",
+      "OriginalLevel": 23,
+      "Category": "Estático",
+      "Location": "Encuentro #55"
+    },
+    "55": {
+      "OriginalSpeciesId": 736,
+      "OriginalSpeciesName": "Grubbin",
+      "OriginalLevel": 27,
+      "Category": "Estático",
+      "Location": "Encuentro #56"
+    },
+    "56": {
+      "OriginalSpeciesId": 737,
+      "OriginalSpeciesName": "Charjabug",
+      "OriginalLevel": 27,
+      "Category": "Estático",
+      "Location": "Encuentro #57"
+    },
+    "57": {
+      "OriginalSpeciesId": 737,
+      "OriginalSpeciesName": "Charjabug",
+      "OriginalLevel": 27,
+      "Category": "Estático",
+      "Location": "Encuentro #58"
+    },
+    "58": {
+      "OriginalSpeciesId": 92,
+      "OriginalSpeciesName": "Gastly",
+      "OriginalLevel": 30,
+      "Category": "Estático",
+      "Location": "Encuentro #59"
+    },
+    "59": {
+      "OriginalSpeciesId": 93,
+      "OriginalSpeciesName": "Haunter",
+      "OriginalLevel": 30,
+      "Category": "Estático",
+      "Location": "Encuentro #60"
+    },
+    "60": {
+      "OriginalSpeciesId": 94,
+      "OriginalSpeciesName": "Gengar",
+      "OriginalLevel": 30,
+      "Category": "Estático",
+      "Location": "Encuentro #61"
+    },
+    "61": {
+      "OriginalSpeciesId": 782,
+      "OriginalSpeciesName": "Jangmo-o",
+      "OriginalLevel": 42,
+      "Category": "Estático",
+      "Location": "Encuentro #62"
+    },
+    "62": {
+      "OriginalSpeciesId": 783,
+      "OriginalSpeciesName": "Hakamo-o",
+      "OriginalLevel": 44,
+      "Category": "Estático",
+      "Location": "Encuentro #63"
+    },
+    "63": {
+      "OriginalSpeciesId": 793,
+      "OriginalSpeciesName": "Nihilego",
+      "OriginalLevel": 55,
+      "Category": "Estático",
+      "Location": "Encuentro #64"
+    },
+    "64": {
+      "OriginalSpeciesId": 793,
+      "OriginalSpeciesName": "Nihilego",
+      "OriginalLevel": 55,
+      "Category": "Estático",
+      "Location": "Encuentro #65"
+    },
+    "65": {
+      "OriginalSpeciesId": 794,
+      "OriginalSpeciesName": "Buzzwole",
+      "OriginalLevel": 65,
+      "Category": "Legendarios",
+      "Location": "Encuentro #66"
+    },
+    "66": {
+      "OriginalSpeciesId": 794,
+      "OriginalSpeciesName": "Buzzwole",
+      "OriginalLevel": 65,
+      "Category": "Legendarios",
+      "Location": "Encuentro #67"
+    },
+    "67": {
+      "OriginalSpeciesId": 795,
+      "OriginalSpeciesName": "Pheromosa",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #68"
+    },
+    "68": {
+      "OriginalSpeciesId": 795,
+      "OriginalSpeciesName": "Pheromosa",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #69"
+    },
+    "69": {
+      "OriginalSpeciesId": 795,
+      "OriginalSpeciesName": "Pheromosa",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #70"
+    },
+    "70": {
+      "OriginalSpeciesId": 795,
+      "OriginalSpeciesName": "Pheromosa",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #71"
+    },
+    "71": {
+      "OriginalSpeciesId": 796,
+      "OriginalSpeciesName": "Xurkitree",
+      "OriginalLevel": 65,
+      "Category": "Legendarios",
+      "Location": "Encuentro #72"
+    },
+    "72": {
+      "OriginalSpeciesId": 796,
+      "OriginalSpeciesName": "Xurkitree",
+      "OriginalLevel": 65,
+      "Category": "Legendarios",
+      "Location": "Encuentro #73"
+    },
+    "73": {
+      "OriginalSpeciesId": 796,
+      "OriginalSpeciesName": "Xurkitree",
+      "OriginalLevel": 65,
+      "Category": "Legendarios",
+      "Location": "Encuentro #74"
+    },
+    "74": {
+      "OriginalSpeciesId": 796,
+      "OriginalSpeciesName": "Xurkitree",
+      "OriginalLevel": 65,
+      "Category": "Legendarios",
+      "Location": "Encuentro #75"
+    },
+    "75": {
+      "OriginalSpeciesId": 796,
+      "OriginalSpeciesName": "Xurkitree",
+      "OriginalLevel": 65,
+      "Category": "Legendarios",
+      "Location": "Encuentro #76"
+    },
+    "76": {
+      "OriginalSpeciesId": 796,
+      "OriginalSpeciesName": "Xurkitree",
+      "OriginalLevel": 65,
+      "Category": "Legendarios",
+      "Location": "Encuentro #77"
+    },
+    "77": {
+      "OriginalSpeciesId": 796,
+      "OriginalSpeciesName": "Xurkitree",
+      "OriginalLevel": 65,
+      "Category": "Legendarios",
+      "Location": "Encuentro #78"
+    },
+    "78": {
+      "OriginalSpeciesId": 796,
+      "OriginalSpeciesName": "Xurkitree",
+      "OriginalLevel": 65,
+      "Category": "Legendarios",
+      "Location": "Encuentro #79"
+    },
+    "79": {
+      "OriginalSpeciesId": 796,
+      "OriginalSpeciesName": "Xurkitree",
+      "OriginalLevel": 65,
+      "Category": "Legendarios",
+      "Location": "Encuentro #80"
+    },
+    "80": {
+      "OriginalSpeciesId": 796,
+      "OriginalSpeciesName": "Xurkitree",
+      "OriginalLevel": 65,
+      "Category": "Legendarios",
+      "Location": "Encuentro #81"
+    },
+    "81": {
+      "OriginalSpeciesId": 798,
+      "OriginalSpeciesName": "Kartana",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #82"
+    },
+    "82": {
+      "OriginalSpeciesId": 798,
+      "OriginalSpeciesName": "Kartana",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #83"
+    },
+    "83": {
+      "OriginalSpeciesId": 798,
+      "OriginalSpeciesName": "Kartana",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #84"
+    },
+    "84": {
+      "OriginalSpeciesId": 798,
+      "OriginalSpeciesName": "Kartana",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #85"
+    },
+    "85": {
+      "OriginalSpeciesId": 798,
+      "OriginalSpeciesName": "Kartana",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #86"
+    },
+    "86": {
+      "OriginalSpeciesId": 798,
+      "OriginalSpeciesName": "Kartana",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #87"
+    },
+    "87": {
+      "OriginalSpeciesId": 798,
+      "OriginalSpeciesName": "Kartana",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #88"
+    },
+    "88": {
+      "OriginalSpeciesId": 798,
+      "OriginalSpeciesName": "Kartana",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #89"
+    },
+    "89": {
+      "OriginalSpeciesId": 798,
+      "OriginalSpeciesName": "Kartana",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #90"
+    },
+    "90": {
+      "OriginalSpeciesId": 798,
+      "OriginalSpeciesName": "Kartana",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #91"
+    },
+    "91": {
+      "OriginalSpeciesId": 798,
+      "OriginalSpeciesName": "Kartana",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #92"
+    },
+    "92": {
+      "OriginalSpeciesId": 798,
+      "OriginalSpeciesName": "Kartana",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #93"
+    },
+    "93": {
+      "OriginalSpeciesId": 797,
+      "OriginalSpeciesName": "Celesteela",
+      "OriginalLevel": 65,
+      "Category": "Legendarios",
+      "Location": "Encuentro #94"
+    },
+    "94": {
+      "OriginalSpeciesId": 797,
+      "OriginalSpeciesName": "Celesteela",
+      "OriginalLevel": 65,
+      "Category": "Legendarios",
+      "Location": "Encuentro #95"
+    },
+    "95": {
+      "OriginalSpeciesId": 797,
+      "OriginalSpeciesName": "Celesteela",
+      "OriginalLevel": 65,
+      "Category": "Legendarios",
+      "Location": "Encuentro #96"
+    },
+    "96": {
+      "OriginalSpeciesId": 797,
+      "OriginalSpeciesName": "Celesteela",
+      "OriginalLevel": 65,
+      "Category": "Legendarios",
+      "Location": "Encuentro #97"
+    },
+    "97": {
+      "OriginalSpeciesId": 797,
+      "OriginalSpeciesName": "Celesteela",
+      "OriginalLevel": 65,
+      "Category": "Legendarios",
+      "Location": "Encuentro #98"
+    },
+    "98": {
+      "OriginalSpeciesId": 797,
+      "OriginalSpeciesName": "Celesteela",
+      "OriginalLevel": 65,
+      "Category": "Legendarios",
+      "Location": "Encuentro #99"
+    },
+    "99": {
+      "OriginalSpeciesId": 797,
+      "OriginalSpeciesName": "Celesteela",
+      "OriginalLevel": 65,
+      "Category": "Legendarios",
+      "Location": "Encuentro #100"
+    },
+    "100": {
+      "OriginalSpeciesId": 797,
+      "OriginalSpeciesName": "Celesteela",
+      "OriginalLevel": 65,
+      "Category": "Legendarios",
+      "Location": "Encuentro #101"
+    },
+    "101": {
+      "OriginalSpeciesId": 797,
+      "OriginalSpeciesName": "Celesteela",
+      "OriginalLevel": 65,
+      "Category": "Legendarios",
+      "Location": "Encuentro #102"
+    },
+    "102": {
+      "OriginalSpeciesId": 797,
+      "OriginalSpeciesName": "Celesteela",
+      "OriginalLevel": 65,
+      "Category": "Legendarios",
+      "Location": "Encuentro #103"
+    },
+    "103": {
+      "OriginalSpeciesId": 797,
+      "OriginalSpeciesName": "Celesteela",
+      "OriginalLevel": 65,
+      "Category": "Legendarios",
+      "Location": "Encuentro #104"
+    },
+    "104": {
+      "OriginalSpeciesId": 797,
+      "OriginalSpeciesName": "Celesteela",
+      "OriginalLevel": 65,
+      "Category": "Legendarios",
+      "Location": "Encuentro #105"
+    },
+    "105": {
+      "OriginalSpeciesId": 797,
+      "OriginalSpeciesName": "Celesteela",
+      "OriginalLevel": 65,
+      "Category": "Legendarios",
+      "Location": "Encuentro #106"
+    },
+    "106": {
+      "OriginalSpeciesId": 797,
+      "OriginalSpeciesName": "Celesteela",
+      "OriginalLevel": 65,
+      "Category": "Legendarios",
+      "Location": "Encuentro #107"
+    },
+    "107": {
+      "OriginalSpeciesId": 797,
+      "OriginalSpeciesName": "Celesteela",
+      "OriginalLevel": 65,
+      "Category": "Legendarios",
+      "Location": "Encuentro #108"
+    },
+    "108": {
+      "OriginalSpeciesId": 797,
+      "OriginalSpeciesName": "Celesteela",
+      "OriginalLevel": 65,
+      "Category": "Legendarios",
+      "Location": "Encuentro #109"
+    },
+    "109": {
+      "OriginalSpeciesId": 797,
+      "OriginalSpeciesName": "Celesteela",
+      "OriginalLevel": 65,
+      "Category": "Legendarios",
+      "Location": "Encuentro #110"
+    },
+    "110": {
+      "OriginalSpeciesId": 797,
+      "OriginalSpeciesName": "Celesteela",
+      "OriginalLevel": 65,
+      "Category": "Legendarios",
+      "Location": "Encuentro #111"
+    },
+    "111": {
+      "OriginalSpeciesId": 799,
+      "OriginalSpeciesName": "Guzzlord",
+      "OriginalLevel": 70,
+      "Category": "Legendarios",
+      "Location": "Encuentro #112"
+    },
+    "112": {
+      "OriginalSpeciesId": 800,
+      "OriginalSpeciesName": "Necrozma",
+      "OriginalLevel": 75,
+      "Category": "Legendarios",
+      "Location": "Encuentro #113"
+    },
+    "113": {
+      "OriginalSpeciesId": 4,
+      "OriginalSpeciesName": "Charmander",
+      "OriginalLevel": 12,
+      "Category": "Estático",
+      "Location": "Encuentro #114"
+    },
+    "114": {
+      "OriginalSpeciesId": 7,
+      "OriginalSpeciesName": "Squirtle",
+      "OriginalLevel": 12,
+      "Category": "Estático",
+      "Location": "Encuentro #115"
+    },
+    "115": {
+      "OriginalSpeciesId": 95,
+      "OriginalSpeciesName": "Onix",
+      "OriginalLevel": 14,
+      "Category": "Estático",
+      "Location": "Encuentro #116"
+    },
+    "116": {
+      "OriginalSpeciesId": 116,
+      "OriginalSpeciesName": "Horsea",
+      "OriginalLevel": 18,
+      "Category": "Estático",
+      "Location": "Encuentro #117"
+    },
+    "117": {
+      "OriginalSpeciesId": 664,
+      "OriginalSpeciesName": "Scatterbug",
+      "OriginalLevel": 9,
+      "Category": "Estático",
+      "Location": "Encuentro #118"
+    },
+    "118": {
+      "OriginalSpeciesId": 1,
+      "OriginalSpeciesName": "Bulbasaur",
+      "OriginalLevel": 10,
+      "Category": "Estático",
+      "Location": "Encuentro #119"
+    },
+    "119": {
+      "OriginalSpeciesId": 607,
+      "OriginalSpeciesName": "Litwick",
+      "OriginalLevel": 9,
+      "Category": "Estático",
+      "Location": "Encuentro #120"
+    },
+    "120": {
+      "OriginalSpeciesId": 280,
+      "OriginalSpeciesName": "Ralts",
+      "OriginalLevel": 17,
+      "Category": "Estático",
+      "Location": "Encuentro #121"
+    },
+    "121": {
+      "OriginalSpeciesId": 363,
+      "OriginalSpeciesName": "Spheal",
+      "OriginalLevel": 19,
+      "Category": "Estático",
+      "Location": "Encuentro #122"
+    },
+    "122": {
+      "OriginalSpeciesId": 256,
+      "OriginalSpeciesName": "Combusken",
+      "OriginalLevel": 20,
+      "Category": "Estático",
+      "Location": "Encuentro #123"
+    },
+    "123": {
+      "OriginalSpeciesId": 679,
+      "OriginalSpeciesName": "Honedge",
+      "OriginalLevel": 24,
+      "Category": "Estático",
+      "Location": "Encuentro #124"
+    },
+    "124": {
+      "OriginalSpeciesId": 15,
+      "OriginalSpeciesName": "Beedrill",
+      "OriginalLevel": 14,
+      "Category": "Estático",
+      "Location": "Encuentro #125"
+    },
+    "125": {
+      "OriginalSpeciesId": 253,
+      "OriginalSpeciesName": "Grovyle",
+      "OriginalLevel": 16,
+      "Category": "Estático",
+      "Location": "Encuentro #126"
+    },
+    "126": {
+      "OriginalSpeciesId": 259,
+      "OriginalSpeciesName": "Marshtomp",
+      "OriginalLevel": 17,
+      "Category": "Estático",
+      "Location": "Encuentro #127"
+    },
+    "127": {
+      "OriginalSpeciesId": 111,
+      "OriginalSpeciesName": "Rhyhorn",
+      "OriginalLevel": 32,
+      "Category": "Estático",
+      "Location": "Encuentro #128"
+    },
+    "128": {
+      "OriginalSpeciesId": 220,
+      "OriginalSpeciesName": "Swinub",
+      "OriginalLevel": 33,
+      "Category": "Estático",
+      "Location": "Encuentro #129"
+    },
+    "129": {
+      "OriginalSpeciesId": 394,
+      "OriginalSpeciesName": "Prinplup",
+      "OriginalLevel": 35,
+      "Category": "Estático",
+      "Location": "Encuentro #130"
+    },
+    "130": {
+      "OriginalSpeciesId": 388,
+      "OriginalSpeciesName": "Grotle",
+      "OriginalLevel": 36,
+      "Category": "Estático",
+      "Location": "Encuentro #131"
+    },
+    "131": {
+      "OriginalSpeciesId": 18,
+      "OriginalSpeciesName": "Pidgeot",
+      "OriginalLevel": 29,
+      "Category": "Estático",
+      "Location": "Encuentro #132"
+    },
+    "132": {
+      "OriginalSpeciesId": 391,
+      "OriginalSpeciesName": "Monferno",
+      "OriginalLevel": 29,
+      "Category": "Estático",
+      "Location": "Encuentro #133"
+    },
+    "133": {
+      "OriginalSpeciesId": 610,
+      "OriginalSpeciesName": "Axew",
+      "OriginalLevel": 30,
+      "Category": "Estático",
+      "Location": "Encuentro #134"
+    },
+    "134": {
+      "OriginalSpeciesId": 604,
+      "OriginalSpeciesName": "Eelektross",
+      "OriginalLevel": 55,
+      "Category": "Estático",
+      "Location": "Encuentro #135"
+    },
+    "135": {
+      "OriginalSpeciesId": 306,
+      "OriginalSpeciesName": "Aggron",
+      "OriginalLevel": 57,
+      "Category": "Estático",
+      "Location": "Encuentro #136"
+    },
+    "136": {
+      "OriginalSpeciesId": 479,
+      "OriginalSpeciesName": "Rotom",
+      "OriginalLevel": 61,
+      "Category": "Legendarios",
+      "Location": "Encuentro #137"
+    },
+    "137": {
+      "OriginalSpeciesId": 542,
+      "OriginalSpeciesName": "Leavanny",
+      "OriginalLevel": 57,
+      "Category": "Estático",
+      "Location": "Encuentro #138"
+    },
+    "138": {
+      "OriginalSpeciesId": 652,
+      "OriginalSpeciesName": "Chesnaught",
+      "OriginalLevel": 45,
+      "Category": "Estático",
+      "Location": "Encuentro #139"
+    },
+    "139": {
+      "OriginalSpeciesId": 658,
+      "OriginalSpeciesName": "Greninja",
+      "OriginalLevel": 44,
+      "Category": "Estático",
+      "Location": "Encuentro #140"
+    },
+    "140": {
+      "OriginalSpeciesId": 655,
+      "OriginalSpeciesName": "Delphox",
+      "OriginalLevel": 44,
+      "Category": "Estático",
+      "Location": "Encuentro #141"
+    },
+    "141": {
+      "OriginalSpeciesId": 785,
+      "OriginalSpeciesName": "Tapu Koko",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #142"
+    },
+    "142": {
+      "OriginalSpeciesId": 786,
+      "OriginalSpeciesName": "Tapu Lele",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #143"
+    },
+    "143": {
+      "OriginalSpeciesId": 787,
+      "OriginalSpeciesName": "Tapu Bulu",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #144"
+    },
+    "144": {
+      "OriginalSpeciesId": 788,
+      "OriginalSpeciesName": "Tapu Fini",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #145"
+    },
+    "145": {
+      "OriginalSpeciesId": 23,
+      "OriginalSpeciesName": "Ekans",
+      "OriginalLevel": 10,
+      "Category": "Estático",
+      "Location": "Encuentro #146"
+    },
+    "146": {
+      "OriginalSpeciesId": 103,
+      "OriginalSpeciesName": "Exeggutor",
+      "OriginalLevel": 40,
+      "Category": "Estático",
+      "Location": "Encuentro #147"
+    },
+    "147": {
+      "OriginalSpeciesId": 751,
+      "OriginalSpeciesName": "Dewpider",
+      "OriginalLevel": 17,
+      "Category": "Estático",
+      "Location": "Encuentro #148"
+    },
+    "148": {
+      "OriginalSpeciesId": 751,
+      "OriginalSpeciesName": "Dewpider",
+      "OriginalLevel": 18,
+      "Category": "Estático",
+      "Location": "Encuentro #149"
+    },
+    "149": {
+      "OriginalSpeciesId": 753,
+      "OriginalSpeciesName": "Fomantis",
+      "OriginalLevel": 17,
+      "Category": "Estático",
+      "Location": "Encuentro #150"
+    },
+    "150": {
+      "OriginalSpeciesId": 764,
+      "OriginalSpeciesName": "Comfey",
+      "OriginalLevel": 21,
+      "Category": "Estático",
+      "Location": "Encuentro #151"
+    },
+    "151": {
+      "OriginalSpeciesId": 753,
+      "OriginalSpeciesName": "Fomantis",
+      "OriginalLevel": 21,
+      "Category": "Estático",
+      "Location": "Encuentro #152"
+    },
+    "152": {
+      "OriginalSpeciesId": 185,
+      "OriginalSpeciesName": "Sudowoodo",
+      "OriginalLevel": 24,
+      "Category": "Estático",
+      "Location": "Encuentro #153"
+    },
+    "153": {
+      "OriginalSpeciesId": 239,
+      "OriginalSpeciesName": "Elekid",
+      "OriginalLevel": 29,
+      "Category": "Estático",
+      "Location": "Encuentro #154"
+    },
+    "154": {
+      "OriginalSpeciesId": 125,
+      "OriginalSpeciesName": "Electabuzz",
+      "OriginalLevel": 30,
+      "Category": "Estático",
+      "Location": "Encuentro #155"
+    },
+    "155": {
+      "OriginalSpeciesId": 734,
+      "OriginalSpeciesName": "Yungoos",
+      "OriginalLevel": 3,
+      "Category": "Estático",
+      "Location": "Encuentro #156"
+    },
+    "156": {
+      "OriginalSpeciesId": 19,
+      "OriginalSpeciesName": "Rattata",
+      "OriginalLevel": 3,
+      "Category": "Estático",
+      "Location": "Encuentro #157"
+    },
+    "157": {
+      "OriginalSpeciesId": 736,
+      "OriginalSpeciesName": "Grubbin",
+      "OriginalLevel": 4,
+      "Category": "Estático",
+      "Location": "Encuentro #158"
+    },
+    "158": {
+      "OriginalSpeciesId": 21,
+      "OriginalSpeciesName": "Spearow",
+      "OriginalLevel": 4,
+      "Category": "Estático",
+      "Location": "Encuentro #159"
+    },
+    "159": {
+      "OriginalSpeciesId": 127,
+      "OriginalSpeciesName": "Pinsir",
+      "OriginalLevel": 42,
+      "Category": "Estático",
+      "Location": "Encuentro #160"
+    },
+    "160": {
+      "OriginalSpeciesId": 127,
+      "OriginalSpeciesName": "Pinsir",
+      "OriginalLevel": 43,
+      "Category": "Estático",
+      "Location": "Encuentro #161"
+    },
+    "161": {
+      "OriginalSpeciesId": 127,
+      "OriginalSpeciesName": "Pinsir",
+      "OriginalLevel": 42,
+      "Category": "Estático",
+      "Location": "Encuentro #162"
+    },
+    "162": {
+      "OriginalSpeciesId": 800,
+      "OriginalSpeciesName": "Necrozma",
+      "OriginalLevel": 65,
+      "Category": "Legendarios",
+      "Location": "Encuentro #163"
+    },
+    "163": {
+      "OriginalSpeciesId": 144,
+      "OriginalSpeciesName": "Articuno",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #164"
+    },
+    "164": {
+      "OriginalSpeciesId": 145,
+      "OriginalSpeciesName": "Zapdos",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #165"
+    },
+    "165": {
+      "OriginalSpeciesId": 146,
+      "OriginalSpeciesName": "Moltres",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #166"
+    },
+    "166": {
+      "OriginalSpeciesId": 250,
+      "OriginalSpeciesName": "Ho-Oh",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #167"
+    },
+    "167": {
+      "OriginalSpeciesId": 384,
+      "OriginalSpeciesName": "Rayquaza",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #168"
+    },
+    "168": {
+      "OriginalSpeciesId": 488,
+      "OriginalSpeciesName": "Cresselia",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #169"
+    },
+    "169": {
+      "OriginalSpeciesId": 641,
+      "OriginalSpeciesName": "Tornadus",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #170"
+    },
+    "170": {
+      "OriginalSpeciesId": 642,
+      "OriginalSpeciesName": "Thundurus",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #171"
+    },
+    "171": {
+      "OriginalSpeciesId": 645,
+      "OriginalSpeciesName": "Landorus",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #172"
+    },
+    "172": {
+      "OriginalSpeciesId": 717,
+      "OriginalSpeciesName": "Yveltal",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #173"
+    },
+    "173": {
+      "OriginalSpeciesId": 150,
+      "OriginalSpeciesName": "Mewtwo",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #174"
+    },
+    "174": {
+      "OriginalSpeciesId": 243,
+      "OriginalSpeciesName": "Raikou",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #175"
+    },
+    "175": {
+      "OriginalSpeciesId": 244,
+      "OriginalSpeciesName": "Entei",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #176"
+    },
+    "176": {
+      "OriginalSpeciesId": 483,
+      "OriginalSpeciesName": "Dialga",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #177"
+    },
+    "177": {
+      "OriginalSpeciesId": 638,
+      "OriginalSpeciesName": "Cobalion",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #178"
+    },
+    "178": {
+      "OriginalSpeciesId": 639,
+      "OriginalSpeciesName": "Terrakion",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #179"
+    },
+    "179": {
+      "OriginalSpeciesId": 640,
+      "OriginalSpeciesName": "Virizion",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #180"
+    },
+    "180": {
+      "OriginalSpeciesId": 643,
+      "OriginalSpeciesName": "Reshiram",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #181"
+    },
+    "181": {
+      "OriginalSpeciesId": 644,
+      "OriginalSpeciesName": "Zekrom",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #182"
+    },
+    "182": {
+      "OriginalSpeciesId": 716,
+      "OriginalSpeciesName": "Xerneas",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #183"
+    },
+    "183": {
+      "OriginalSpeciesId": 377,
+      "OriginalSpeciesName": "Regirock",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #184"
+    },
+    "184": {
+      "OriginalSpeciesId": 378,
+      "OriginalSpeciesName": "Regice",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #185"
+    },
+    "185": {
+      "OriginalSpeciesId": 379,
+      "OriginalSpeciesName": "Registeel",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #186"
+    },
+    "186": {
+      "OriginalSpeciesId": 383,
+      "OriginalSpeciesName": "Groudon",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #187"
+    },
+    "187": {
+      "OriginalSpeciesId": 485,
+      "OriginalSpeciesName": "Heatran",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #188"
+    },
+    "188": {
+      "OriginalSpeciesId": 486,
+      "OriginalSpeciesName": "Regigigas",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #189"
+    },
+    "189": {
+      "OriginalSpeciesId": 484,
+      "OriginalSpeciesName": "Palkia",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #190"
+    },
+    "190": {
+      "OriginalSpeciesId": 487,
+      "OriginalSpeciesName": "Giratina",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #191"
+    },
+    "191": {
+      "OriginalSpeciesId": 245,
+      "OriginalSpeciesName": "Suicune",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #192"
+    },
+    "192": {
+      "OriginalSpeciesId": 249,
+      "OriginalSpeciesName": "Lugia",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #193"
+    },
+    "193": {
+      "OriginalSpeciesId": 380,
+      "OriginalSpeciesName": "Latias",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #194"
+    },
+    "194": {
+      "OriginalSpeciesId": 381,
+      "OriginalSpeciesName": "Latios",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #195"
+    },
+    "195": {
+      "OriginalSpeciesId": 382,
+      "OriginalSpeciesName": "Kyogre",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #196"
+    },
+    "196": {
+      "OriginalSpeciesId": 480,
+      "OriginalSpeciesName": "Uxie",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #197"
+    },
+    "197": {
+      "OriginalSpeciesId": 481,
+      "OriginalSpeciesName": "Mesprit",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #198"
+    },
+    "198": {
+      "OriginalSpeciesId": 482,
+      "OriginalSpeciesName": "Azelf",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #199"
+    },
+    "199": {
+      "OriginalSpeciesId": 646,
+      "OriginalSpeciesName": "Kyurem",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #200"
+    },
+    "200": {
+      "OriginalSpeciesId": 334,
+      "OriginalSpeciesName": "Altaria",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #201"
+    },
+    "201": {
+      "OriginalSpeciesId": 469,
+      "OriginalSpeciesName": "Yanmega",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #202"
+    },
+    "202": {
+      "OriginalSpeciesId": 561,
+      "OriginalSpeciesName": "Sigilyph",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #203"
+    },
+    "203": {
+      "OriginalSpeciesId": 581,
+      "OriginalSpeciesName": "Swanna",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #204"
+    },
+    "204": {
+      "OriginalSpeciesId": 277,
+      "OriginalSpeciesName": "Swellow",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #205"
+    },
+    "205": {
+      "OriginalSpeciesId": 452,
+      "OriginalSpeciesName": "Drapion",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #206"
+    },
+    "206": {
+      "OriginalSpeciesId": 531,
+      "OriginalSpeciesName": "Audino",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #207"
+    },
+    "207": {
+      "OriginalSpeciesId": 695,
+      "OriginalSpeciesName": "Heliolisk",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #208"
+    },
+    "208": {
+      "OriginalSpeciesId": 274,
+      "OriginalSpeciesName": "Nuzleaf",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #209"
+    },
+    "209": {
+      "OriginalSpeciesId": 326,
+      "OriginalSpeciesName": "Grumpig",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #210"
+    },
+    "210": {
+      "OriginalSpeciesId": 460,
+      "OriginalSpeciesName": "Abomasnow",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #211"
+    },
+    "211": {
+      "OriginalSpeciesId": 308,
+      "OriginalSpeciesName": "Medicham",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #212"
+    },
+    "212": {
+      "OriginalSpeciesId": 450,
+      "OriginalSpeciesName": "Hippowdon",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #213"
+    },
+    "213": {
+      "OriginalSpeciesId": 558,
+      "OriginalSpeciesName": "Crustle",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #214"
+    },
+    "214": {
+      "OriginalSpeciesId": 219,
+      "OriginalSpeciesName": "Magcargo",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #215"
+    },
+    "215": {
+      "OriginalSpeciesId": 689,
+      "OriginalSpeciesName": "Barbaracle",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #216"
+    },
+    "216": {
+      "OriginalSpeciesId": 271,
+      "OriginalSpeciesName": "Lombre",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #217"
+    },
+    "217": {
+      "OriginalSpeciesId": 618,
+      "OriginalSpeciesName": "Stunfisk",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #218"
+    },
+    "218": {
+      "OriginalSpeciesId": 419,
+      "OriginalSpeciesName": "Floatzel",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #219"
+    },
+    "219": {
+      "OriginalSpeciesId": 195,
+      "OriginalSpeciesName": "Quagsire",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #220"
+    },
+    "220": {
+      "OriginalSpeciesId": 793,
+      "OriginalSpeciesName": "Nihilego",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #221"
+    },
+    "221": {
+      "OriginalSpeciesId": 794,
+      "OriginalSpeciesName": "Buzzwole",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #222"
+    },
+    "222": {
+      "OriginalSpeciesId": 795,
+      "OriginalSpeciesName": "Pheromosa",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #223"
+    },
+    "223": {
+      "OriginalSpeciesId": 796,
+      "OriginalSpeciesName": "Xurkitree",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #224"
+    },
+    "224": {
+      "OriginalSpeciesId": 797,
+      "OriginalSpeciesName": "Celesteela",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #225"
+    },
+    "225": {
+      "OriginalSpeciesId": 798,
+      "OriginalSpeciesName": "Kartana",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #226"
+    },
+    "226": {
+      "OriginalSpeciesId": 799,
+      "OriginalSpeciesName": "Guzzlord",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #227"
+    },
+    "227": {
+      "OriginalSpeciesId": 760,
+      "OriginalSpeciesName": "Bewear",
+      "OriginalLevel": 28,
+      "Category": "Estático",
+      "Location": "Encuentro #228"
+    },
+    "228": {
+      "OriginalSpeciesId": 97,
+      "OriginalSpeciesName": "Hypno",
+      "OriginalLevel": 29,
+      "Category": "Estático",
+      "Location": "Encuentro #229"
+    },
+    "229": {
+      "OriginalSpeciesId": 97,
+      "OriginalSpeciesName": "Hypno",
+      "OriginalLevel": 29,
+      "Category": "Estático",
+      "Location": "Encuentro #230"
+    },
+    "230": {
+      "OriginalSpeciesId": 97,
+      "OriginalSpeciesName": "Hypno",
+      "OriginalLevel": 29,
+      "Category": "Estático",
+      "Location": "Encuentro #231"
+    },
+    "231": {
+      "OriginalSpeciesId": 92,
+      "OriginalSpeciesName": "Gastly",
+      "OriginalLevel": 19,
+      "Category": "Estático",
+      "Location": "Encuentro #232"
+    },
+    "232": {
+      "OriginalSpeciesId": 425,
+      "OriginalSpeciesName": "Drifloon",
+      "OriginalLevel": 19,
+      "Category": "Estático",
+      "Location": "Encuentro #233"
+    },
+    "233": {
+      "OriginalSpeciesId": 769,
+      "OriginalSpeciesName": "Sandygast",
+      "OriginalLevel": 30,
+      "Category": "Estático",
+      "Location": "Encuentro #234"
+    },
+    "234": {
+      "OriginalSpeciesId": 592,
+      "OriginalSpeciesName": "Frillish",
+      "OriginalLevel": 34,
+      "Category": "Estático",
+      "Location": "Encuentro #235"
+    },
+    "235": {
+      "OriginalSpeciesId": 132,
+      "OriginalSpeciesName": "Ditto",
+      "OriginalLevel": 29,
+      "Category": "Estático",
+      "Location": "Encuentro #236"
+    },
+    "236": {
+      "OriginalSpeciesId": 132,
+      "OriginalSpeciesName": "Ditto",
+      "OriginalLevel": 29,
+      "Category": "Estático",
+      "Location": "Encuentro #237"
+    },
+    "237": {
+      "OriginalSpeciesId": 132,
+      "OriginalSpeciesName": "Ditto",
+      "OriginalLevel": 29,
+      "Category": "Estático",
+      "Location": "Encuentro #238"
+    },
+    "238": {
+      "OriginalSpeciesId": 132,
+      "OriginalSpeciesName": "Ditto",
+      "OriginalLevel": 29,
+      "Category": "Estático",
+      "Location": "Encuentro #239"
+    },
+    "239": {
+      "OriginalSpeciesId": 132,
+      "OriginalSpeciesName": "Ditto",
+      "OriginalLevel": 29,
+      "Category": "Estático",
+      "Location": "Encuentro #240"
+    },
+    "240": {
+      "OriginalSpeciesId": 718,
+      "OriginalSpeciesName": "Zygarde",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #241"
+    },
+    "241": {
+      "OriginalSpeciesId": 805,
+      "OriginalSpeciesName": "Stakataka",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #242"
+    },
+    "242": {
+      "OriginalSpeciesId": 806,
+      "OriginalSpeciesName": "Blacephalon",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #243"
+    },
+    "243": {
+      "OriginalSpeciesId": 101,
+      "OriginalSpeciesName": "Electrode",
+      "OriginalLevel": 60,
+      "Category": "Legendarios",
+      "Location": "Encuentro #244"
+    },
+    "244": {
+      "OriginalSpeciesId": 718,
+      "OriginalSpeciesName": "Zygarde",
+      "OriginalLevel": 30,
+      "Category": "Estático",
+      "Location": "Encuentro #245"
+    }
+  }
+}

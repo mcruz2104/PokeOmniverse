@@ -1,0 +1,2442 @@
+{
+  "Kalos_XY": {
+    "Ruta 2": [
+      {
+        "SlotId": 0,
+        "VanillaItemId": 17,
+        "VanillaName": "Poción",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En la entrada sur de la ruta"
+      },
+      {
+        "SlotId": 1,
+        "VanillaItemId": 4,
+        "VanillaName": "Poké Ball",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "Cerca de la hierba alta antes de la salida"
+      }
+    ],
+    "Bosque de Novarte": [
+      {
+        "SlotId": 30,
+        "VanillaItemId": 17,
+        "VanillaName": "Poción",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "Al noroeste del bosque"
+      },
+      {
+        "SlotId": 31,
+        "VanillaItemId": 18,
+        "VanillaName": "Antídoto",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "Cerca del centro del bosque"
+      },
+      {
+        "SlotId": 32,
+        "VanillaItemId": 4,
+        "VanillaName": "Poké Ball",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En la hierba alta cerca de la salida norte"
+      }
+    ],
+    "Ruta 3": [
+      {
+        "SlotId": 2,
+        "VanillaItemId": 26,
+        "VanillaName": "Superpoción",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En el camino de tierra hacia Ciudad Novarte"
+      },
+      {
+        "SlotId": 3,
+        "VanillaItemId": 28,
+        "VanillaName": "Revivir",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "Al noreste, detrás del árbol que requiere Corte"
+      },
+      {
+        "SlotId": 4,
+        "VanillaItemId": 109,
+        "VanillaName": "Piedra Alba",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "Al oeste, cruzando el estanque con Surf"
+      }
+    ],
+    "Ruta 22": [
+      {
+        "SlotId": 5,
+        "VanillaItemId": 26,
+        "VanillaName": "Superpoción",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En el sendero hacia la Cámara Vacía"
+      },
+      {
+        "SlotId": 6,
+        "VanillaItemId": 40,
+        "VanillaName": "Elixir",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En la zona sur del sendero"
+      },
+      {
+        "SlotId": 7,
+        "VanillaItemId": 311,
+        "VanillaName": "Tabla Draco",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "Cerca de la cascada, requiere Surf y Cascada"
+      },
+      {
+        "SlotId": 410,
+        "VanillaItemId": 28,
+        "VanillaName": "Revivir",
+        "IsTm": false,
+        "IsHidden": true,
+        "Hint": "Oculto (Zahorí) al este tras mover la roca con Fuerza"
+      }
+    ],
+    "Ruta 4": [
+      {
+        "SlotId": 8,
+        "VanillaItemId": 3,
+        "VanillaName": "Super Ball",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En el laberinto de setos noreste"
+      },
+      {
+        "SlotId": 9,
+        "VanillaItemId": 18,
+        "VanillaName": "Antídoto",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En el laberinto de setos noroeste"
+      },
+      {
+        "SlotId": 10,
+        "VanillaItemId": 26,
+        "VanillaName": "Superpoción",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En el laberinto de setos sureste"
+      },
+      {
+        "SlotId": 11,
+        "VanillaItemId": 79,
+        "VanillaName": "Repelente",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En el laberinto de setos suroeste"
+      },
+      {
+        "SlotId": 12,
+        "VanillaItemId": 245,
+        "VanillaName": "Flecha Venenosa",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En el cantero de flores rojas"
+      },
+      {
+        "SlotId": 13,
+        "VanillaItemId": 6,
+        "VanillaName": "Malla Ball",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "Cerca del jardín este"
+      },
+      {
+        "SlotId": 14,
+        "VanillaItemId": 38,
+        "VanillaName": "Éter",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En el jardín central junto a la fuente"
+      },
+      {
+        "SlotId": 406,
+        "VanillaItemId": 38,
+        "VanillaName": "Éter",
+        "IsTm": false,
+        "IsHidden": true,
+        "Hint": "Oculto (Zahorí) en la esquina del seto noreste"
+      }
+    ],
+    "Ruta 5": [
+      {
+        "SlotId": 15,
+        "VanillaItemId": 26,
+        "VanillaName": "Superpoción",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "Al este del parque de patinaje por el raíl"
+      },
+      {
+        "SlotId": 16,
+        "VanillaItemId": 26,
+        "VanillaName": "Superpoción",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "Al oeste en la pendiente central"
+      },
+      {
+        "SlotId": 17,
+        "VanillaItemId": 3,
+        "VanillaName": "Super Ball",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "Al sur entre la hierba alta"
+      },
+      {
+        "SlotId": 18,
+        "VanillaItemId": 57,
+        "VanillaName": "Ataque X",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En las flores moradas al sur"
+      },
+      {
+        "SlotId": 19,
+        "VanillaItemId": 244,
+        "VanillaName": "Pico Afilado",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "Cerca de Pueblo Vánitas, requiere Corte"
+      }
+    ],
+    "Ruta 6": [
+      {
+        "SlotId": 20,
+        "VanillaItemId": 61,
+        "VanillaName": "Ataque Especial X",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En el sendero arbolado este"
+      },
+      {
+        "SlotId": 21,
+        "VanillaItemId": 18,
+        "VanillaName": "Antídoto",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "Entre la hierba alta lateral"
+      },
+      {
+        "SlotId": 22,
+        "VanillaItemId": 59,
+        "VanillaName": "Velocidad X",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En el sendero arbolado oeste"
+      },
+      {
+        "SlotId": 23,
+        "VanillaItemId": 22,
+        "VanillaName": "Antiparalizador",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "Entre los arbustos laterales"
+      },
+      {
+        "SlotId": 24,
+        "VanillaItemId": 21,
+        "VanillaName": "Despertar",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En el sendero lateral"
+      },
+      {
+        "SlotId": 25,
+        "VanillaItemId": 76,
+        "VanillaName": "Superrepelente",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En la hierba densa"
+      },
+      {
+        "SlotId": 26,
+        "VanillaItemId": 2,
+        "VanillaName": "Ultra Ball",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En el camino de entrada al palacio"
+      },
+      {
+        "SlotId": 27,
+        "VanillaItemId": 62,
+        "VanillaName": "Defensa Especial X",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En el rincón de hierba alta"
+      },
+      {
+        "SlotId": 28,
+        "VanillaItemId": 51,
+        "VanillaName": "Más PP",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "Al final del sendero oculto con árboles"
+      },
+      {
+        "SlotId": 29,
+        "VanillaItemId": 86,
+        "VanillaName": "Mini Seta",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En el suelo del bosque"
+      }
+    ],
+    "Ruta 7": [
+      {
+        "SlotId": 16,
+        "VanillaItemId": 28,
+        "VanillaName": "Revivir",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "Cerca del puente del río"
+      },
+      {
+        "SlotId": 17,
+        "VanillaItemId": 65,
+        "VanillaName": "Flauta Azul",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "Frente a la entrada del Bastión Batalla"
+      },
+      {
+        "SlotId": 415,
+        "VanillaItemId": 25,
+        "VanillaName": "Superpoción",
+        "IsTm": false,
+        "IsHidden": true,
+        "Hint": "Oculto en el banco de descanso"
+      }
+    ],
+    "Cueva Brillante": [
+      {
+        "SlotId": 18,
+        "VanillaItemId": 303,
+        "VanillaName": "Tabla Fuerte",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En el rincón oscuro del pasillo 2"
+      },
+      {
+        "SlotId": 19,
+        "VanillaItemId": 58,
+        "VanillaName": "Cuerda Huida",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En una bifurcación de la cueva"
+      },
+      {
+        "SlotId": 20,
+        "VanillaItemId": 331,
+        "VanillaName": "MT65 (Garra Umbría)",
+        "IsTm": true,
+        "IsHidden": false,
+        "Hint": "En la cámara más profunda"
+      },
+      {
+        "SlotId": 416,
+        "VanillaItemId": 95,
+        "VanillaName": "Piedra Noche",
+        "IsTm": false,
+        "IsHidden": true,
+        "Hint": "Oculto en un montón de rocas"
+      }
+    ],
+    "Ruta 8": [
+      {
+        "SlotId": 21,
+        "VanillaItemId": 25,
+        "VanillaName": "Superpoción",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En la orilla de la playa rocosa"
+      },
+      {
+        "SlotId": 22,
+        "VanillaItemId": 286,
+        "VanillaName": "Garra Garfio",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "Detrás de una formación rocosa"
+      },
+      {
+        "SlotId": 417,
+        "VanillaItemId": 101,
+        "VanillaName": "Perla",
+        "IsTm": false,
+        "IsHidden": true,
+        "Hint": "Oculto en la arena cerca del agua"
+      }
+    ],
+    "Ruta 9": [
+      {
+        "SlotId": 23,
+        "VanillaItemId": 30,
+        "VanillaName": "Cura Total",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En la ladera rocosa accesible con Mamoswine"
+      },
+      {
+        "SlotId": 24,
+        "VanillaItemId": 29,
+        "VanillaName": "Restaurar Todo",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "Al romper un bloque de piedra con Mamoswine"
+      }
+    ],
+    "Cueva Reflejos": [
+      {
+        "SlotId": 25,
+        "VanillaItemId": 538,
+        "VanillaName": "Mineral Evolutivo",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "Frente a un espejo gigante en la planta 1"
+      },
+      {
+        "SlotId": 26,
+        "VanillaItemId": 332,
+        "VanillaName": "MT74 (Giro Bola)",
+        "IsTm": true,
+        "IsHidden": false,
+        "Hint": "En el piso inferior detrás de una pared reflectante"
+      },
+      {
+        "SlotId": 418,
+        "VanillaItemId": 93,
+        "VanillaName": "Piedra Luna",
+        "IsTm": false,
+        "IsHidden": true,
+        "Hint": "Oculto en el reflejo de la pared sur"
+      }
+    ],
+    "Ruta 10": [
+      {
+        "SlotId": 27,
+        "VanillaItemId": 25,
+        "VanillaName": "Superpoción",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "Entre los menhires milenarios"
+      },
+      {
+        "SlotId": 28,
+        "VanillaItemId": 333,
+        "VanillaName": "MT73 (Onda Certera)",
+        "IsTm": true,
+        "IsHidden": false,
+        "Hint": "Al final del sendero de menhires con Fuerza"
+      }
+    ],
+    "Ruta 11": [
+      {
+        "SlotId": 29,
+        "VanillaItemId": 28,
+        "VanillaName": "Revivir",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En la pendiente con pendiente resbaladiza"
+      },
+      {
+        "SlotId": 30,
+        "VanillaItemId": 334,
+        "VanillaName": "MT69 (Pulso Umbrío)",
+        "IsTm": true,
+        "IsHidden": false,
+        "Hint": "Cruzando las rocas con Corte y Fuerza"
+      }
+    ],
+    "Ruta 12": [
+      {
+        "SlotId": 31,
+        "VanillaItemId": 254,
+        "VanillaName": "Incienso Marino",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En el prado accesible montando en Skiddo"
+      },
+      {
+        "SlotId": 32,
+        "VanillaItemId": 98,
+        "VanillaName": "Piedra Brillante",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En la pequeña isla al noreste surfeando"
+      }
+    ],
+    "Ruta 13": [
+      {
+        "SlotId": 33,
+        "VanillaItemId": 94,
+        "VanillaName": "Piedra Fuego",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En una zona de tierra firme del páramo"
+      },
+      {
+        "SlotId": 34,
+        "VanillaItemId": 96,
+        "VanillaName": "Piedra Solar",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "Al romper una roca con Golpe Roca"
+      }
+    ],
+    "Ruta 14": [
+      {
+        "SlotId": 35,
+        "VanillaItemId": 335,
+        "VanillaName": "MT06 (Tóxico)",
+        "IsTm": true,
+        "IsHidden": false,
+        "Hint": "En la ciénaga sombría hacia la casa encantada"
+      }
+    ],
+    "Ruta 15": [
+      {
+        "SlotId": 36,
+        "VanillaItemId": 336,
+        "VanillaName": "MT97 (Pulso Dragón)",
+        "IsTm": true,
+        "IsHidden": false,
+        "Hint": "En la orilla sur del río con Cascada"
+      },
+      {
+        "SlotId": 37,
+        "VanillaItemId": 25,
+        "VanillaName": "Superpoción",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "Entre las hojas caídas otoñales"
+      }
+    ],
+    "Ruta 16": [
+      {
+        "SlotId": 38,
+        "VanillaItemId": 337,
+        "VanillaName": "MT66 (Vendetta)",
+        "IsTm": true,
+        "IsHidden": false,
+        "Hint": "En el camino de pescadores detrás de un árbol"
+      }
+    ],
+    "Ruta 17": [
+      {
+        "SlotId": 39,
+        "VanillaItemId": 12,
+        "VanillaName": "Caramelo Raro",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En la cima nevada montando en Mamoswine"
+      }
+    ],
+    "Ruta 18": [
+      {
+        "SlotId": 40,
+        "VanillaItemId": 338,
+        "VanillaName": "MT19 (Respiro)",
+        "IsTm": true,
+        "IsHidden": false,
+        "Hint": "En los antiguos raíles de vagones mineros"
+      }
+    ],
+    "Ruta 19": [
+      {
+        "SlotId": 41,
+        "VanillaItemId": 339,
+        "VanillaName": "MT36 (Bomba Lodo)",
+        "IsTm": true,
+        "IsHidden": false,
+        "Hint": "En el valle de pantanos y puentes colgantes"
+      }
+    ],
+    "Ruta 20": [
+      {
+        "SlotId": 42,
+        "VanillaItemId": 340,
+        "VanillaName": "MT53 (Energibola)",
+        "IsTm": true,
+        "IsHidden": false,
+        "Hint": "En el claro laberíntico del Bosque de los Errantes"
+      }
+    ],
+    "Ruta 21": [
+      {
+        "SlotId": 43,
+        "VanillaItemId": 341,
+        "VanillaName": "MT22 (Rayo Solar)",
+        "IsTm": true,
+        "IsHidden": false,
+        "Hint": "En el camino floral hacia Calle Victoria"
+      }
+    ],
+    "Calle Victoria": [
+      {
+        "SlotId": 46,
+        "VanillaItemId": 343,
+        "VanillaName": "MT02 (Garra Dragón)",
+        "IsTm": true,
+        "IsHidden": false,
+        "Hint": "En la cueva superior atravesando el río"
+      },
+      {
+        "SlotId": 47,
+        "VanillaItemId": 26,
+        "VanillaName": "Poción Máx",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "Cerca del puente de piedra natural"
+      }
+    ]
+  },
+  "Hoenn_ORAS": {
+    "Ruta 101": [
+      {
+        "SlotId": 0,
+        "VanillaItemId": 17,
+        "VanillaName": "Poción",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En el sendero de tierra hacia Pueblo Escaso"
+      }
+    ],
+    "Ruta 102": [
+      {
+        "SlotId": 1,
+        "VanillaItemId": 17,
+        "VanillaName": "Poción",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "Cerca del estanque y los arbustos"
+      },
+      {
+        "SlotId": 2,
+        "VanillaItemId": 4,
+        "VanillaName": "Poké Ball",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "Al oeste junto al entrenador Joven"
+      }
+    ],
+    "Ruta 103": [
+      {
+        "SlotId": 3,
+        "VanillaItemId": 28,
+        "VanillaName": "Revivir",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En la colina donde esperas a tu Rival"
+      },
+      {
+        "SlotId": 4,
+        "VanillaItemId": 60,
+        "VanillaName": "Ataque X",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "Al este cruzando el agua surfeando"
+      }
+    ],
+    "Ruta 104": [
+      {
+        "SlotId": 5,
+        "VanillaItemId": 4,
+        "VanillaName": "Poké Ball",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En la playa cerca de la cabaña del Sr. Arenque"
+      },
+      {
+        "SlotId": 6,
+        "VanillaItemId": 17,
+        "VanillaName": "Poción",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "Cerca de la entrada al Bosque Petalia"
+      },
+      {
+        "SlotId": 7,
+        "VanillaItemId": 60,
+        "VanillaName": "Ataque X",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "Al norte de la Floristería Pitiminí"
+      }
+    ],
+    "Bosque Petalia": [
+      {
+        "SlotId": 8,
+        "VanillaItemId": 18,
+        "VanillaName": "Antídoto",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "Al este de la entrada sur"
+      },
+      {
+        "SlotId": 9,
+        "VanillaItemId": 19,
+        "VanillaName": "Antiparalizador",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En un rincón de hierba alta"
+      },
+      {
+        "SlotId": 10,
+        "VanillaItemId": 59,
+        "VanillaName": "Velocidad X",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "Cerca de la salida norte hacia Ciudad Férrica"
+      },
+      {
+        "SlotId": 11,
+        "VanillaItemId": 81,
+        "VanillaName": "Éter",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "Accesible usando Corte"
+      }
+    ],
+    "Ruta 116": [
+      {
+        "SlotId": 12,
+        "VanillaItemId": 77,
+        "VanillaName": "Repelente",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "Cerca de la entrada al Túnel Férrfico"
+      },
+      {
+        "SlotId": 13,
+        "VanillaItemId": 60,
+        "VanillaName": "Ataque X",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En una cornisa de la colina"
+      }
+    ],
+    "Túnel Férrfico": [
+      {
+        "SlotId": 14,
+        "VanillaItemId": 4,
+        "VanillaName": "Poké Ball",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "Cerca de donde el Recluta Aqua tiene a Peeko"
+      }
+    ],
+    "Cueva Granito": [
+      {
+        "SlotId": 15,
+        "VanillaItemId": 58,
+        "VanillaName": "Cuerda Huida",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En la planta baja cerca de la entrada"
+      },
+      {
+        "SlotId": 16,
+        "VanillaItemId": 4,
+        "VanillaName": "Poké Ball",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En el piso inferior"
+      }
+    ],
+    "Ruta 109": [
+      {
+        "SlotId": 17,
+        "VanillaItemId": 25,
+        "VanillaName": "Superpoción",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En la arena cerca de los bañistas"
+      }
+    ],
+    "Ruta 110": [
+      {
+        "SlotId": 18,
+        "VanillaItemId": 12,
+        "VanillaName": "Caramelo Raro",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "Cerca de la entrada del Camino de Bicis"
+      },
+      {
+        "SlotId": 19,
+        "VanillaItemId": 58,
+        "VanillaName": "Cuerda Huida",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "Detrás de la Casa Treta"
+      }
+    ]
+  },
+  "Unova_B2W2": {
+    "Ruta 19": [
+      {
+        "SlotId": 13,
+        "VanillaItemId": 17,
+        "VanillaName": "Poción",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En el camino principal hacia Pueblo Ocre"
+      },
+      {
+        "SlotId": 3,
+        "VanillaItemId": 4,
+        "VanillaName": "Poké Ball",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En la cornisa cerca de la hierba alta"
+      }
+    ],
+    "Ruta 20": [
+      {
+        "SlotId": 4,
+        "VanillaItemId": 18,
+        "VanillaName": "Antídoto",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "Cerca de las escaleras del camino"
+      },
+      {
+        "SlotId": 5,
+        "VanillaItemId": 56,
+        "VanillaName": "Directo",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "Cerca del puente de madera"
+      },
+      {
+        "SlotId": 1,
+        "VanillaItemId": 8,
+        "VanillaName": "Nido Ball",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En el nivel superior accesible desde el puente"
+      }
+    ],
+    "Rancho Ocre": [
+      {
+        "SlotId": 2,
+        "VanillaItemId": 22,
+        "VanillaName": "Antiparalizador",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "Cerca del cercado de los Mareep"
+      },
+      {
+        "SlotId": 25,
+        "VanillaItemId": 239,
+        "VanillaName": "Semilla Milagro",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "Al noroeste de la granja tras cruzar el bosque"
+      },
+      {
+        "SlotId": 3,
+        "VanillaItemId": 4,
+        "VanillaName": "Poké Ball",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En la esquina noreste del rancho"
+      }
+    ],
+    "Ciudad Hormigón": [
+      {
+        "SlotId": 4,
+        "VanillaItemId": 4,
+        "VanillaName": "Poké Ball",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "Cerca del gimnasio de Hiedra"
+      },
+      {
+        "SlotId": 5,
+        "VanillaItemId": 18,
+        "VanillaName": "Antídoto",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En la zona portuaria"
+      }
+    ],
+    "Polígono Hormigón": [
+      {
+        "SlotId": 8,
+        "VanillaItemId": 3,
+        "VanillaName": "Superball",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "Entre los conductos industriales"
+      },
+      {
+        "SlotId": 11,
+        "VanillaItemId": 4,
+        "VanillaName": "Poké Ball",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "Cerca de la chimenea este"
+      },
+      {
+        "SlotId": 12,
+        "VanillaItemId": 57,
+        "VanillaName": "Ataque X",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En el sendero entre tanques de combustible"
+      },
+      {
+        "SlotId": 15,
+        "VanillaItemId": 251,
+        "VanillaName": "Pañuelo Seda",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "Al final del camino de pasarelas superiores"
+      },
+      {
+        "SlotId": 6,
+        "VanillaItemId": 50,
+        "VanillaName": "Caramelo Raro",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En un callejón estrecho entre tuberías"
+      }
+    ],
+    "Cloacas Porcelana": [
+      {
+        "SlotId": 33,
+        "VanillaItemId": 375,
+        "VanillaName": "MT47 (Puntapié)",
+        "IsTm": true,
+        "IsHidden": false,
+        "Hint": "En la parte norte de las cloacas"
+      },
+      {
+        "SlotId": 2,
+        "VanillaItemId": 374,
+        "VanillaName": "MT46 (Ladrón)",
+        "IsTm": true,
+        "IsHidden": false,
+        "Hint": "Cerca de la entrada desde los muelles"
+      },
+      {
+        "SlotId": 28,
+        "VanillaItemId": 234,
+        "VanillaName": "Restos",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En una esquina de aguas residuales"
+      },
+      {
+        "SlotId": 9,
+        "VanillaItemId": 288,
+        "VanillaName": "Toxiestrella",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En una bifurcación del canal central"
+      },
+      {
+        "SlotId": 35,
+        "VanillaItemId": 281,
+        "VanillaName": "Lodo Negro",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "Cerca de la zona de aguas profundas"
+      }
+    ],
+    "Ciudad Porcelana": [
+      {
+        "SlotId": 16,
+        "VanillaItemId": 91,
+        "VanillaName": "Trozo Estrella",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En un callejón oscuro"
+      },
+      {
+        "SlotId": 6,
+        "VanillaItemId": 50,
+        "VanillaName": "Caramelo Raro",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En uno de los rascacielos de las compañías"
+      }
+    ],
+    "Ruta 4": [
+      {
+        "SlotId": 3,
+        "VanillaItemId": 369,
+        "VanillaName": "MT41 (Tormento)",
+        "IsTm": true,
+        "IsHidden": false,
+        "Hint": "En las ruinas de las casas abandonadas"
+      },
+      {
+        "SlotId": 4,
+        "VanillaItemId": 356,
+        "VanillaName": "MT28 (Excavar)",
+        "IsTm": true,
+        "IsHidden": false,
+        "Hint": "En el edificio en ruinas"
+      },
+      {
+        "SlotId": 18,
+        "VanillaItemId": 26,
+        "VanillaName": "Superpoción",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En la arena cerca de la carretera"
+      },
+      {
+        "SlotId": 19,
+        "VanillaItemId": 577,
+        "VanillaName": "Pokéseñuelo",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "Entre los escombros de la zona norte"
+      },
+      {
+        "SlotId": 21,
+        "VanillaItemId": 38,
+        "VanillaName": "Éter",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "Cerca del sendero de arena"
+      },
+      {
+        "SlotId": 26,
+        "VanillaItemId": 240,
+        "VanillaName": "Gafas de Sol",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En el campamento de obreros"
+      }
+    ],
+    "Zona Desierto": [
+      {
+        "SlotId": 27,
+        "VanillaItemId": 79,
+        "VanillaName": "Repelente",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En la arena blanda central"
+      },
+      {
+        "SlotId": 43,
+        "VanillaItemId": 90,
+        "VanillaName": "Polvoestelar",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "Cerca de la entrada al Castillo Ancestral"
+      },
+      {
+        "SlotId": 84,
+        "VanillaItemId": 82,
+        "VanillaName": "Piedra Fuego",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "Al suroeste entre las dunas profundas"
+      }
+    ],
+    "Castillo Ancestral": [
+      {
+        "SlotId": 20,
+        "VanillaItemId": 378,
+        "VanillaName": "MT50 (Sofoco)",
+        "IsTm": true,
+        "IsHidden": false,
+        "Hint": "En la cámara inferior tras vencer al Equipo Plasma"
+      },
+      {
+        "SlotId": 28,
+        "VanillaItemId": 354,
+        "VanillaName": "MT26 (Terremoto)",
+        "IsTm": true,
+        "IsHidden": false,
+        "Hint": "En el piso más profundo accesible tras la Liga"
+      },
+      {
+        "SlotId": 22,
+        "VanillaItemId": 28,
+        "VanillaName": "Revivir",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "Cerca de la trampa de arenas movedizas"
+      },
+      {
+        "SlotId": 25,
+        "VanillaItemId": 25,
+        "VanillaName": "Hiperpoción",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En una sala lateral del primer sótano"
+      }
+    ],
+    "Pasadizo Ancestral": [
+      {
+        "SlotId": 36,
+        "VanillaItemId": 367,
+        "VanillaName": "MT39 (Tumba Rocas)",
+        "IsTm": true,
+        "IsHidden": false,
+        "Hint": "En la bifurcación rocosa"
+      },
+      {
+        "SlotId": 22,
+        "VanillaItemId": 28,
+        "VanillaName": "Revivir",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En el camino hacia las Ruinas Subterráneas"
+      },
+      {
+        "SlotId": 23,
+        "VanillaItemId": 249,
+        "VanillaName": "Carbón",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En una cornisa de roca"
+      },
+      {
+        "SlotId": 29,
+        "VanillaItemId": 248,
+        "VanillaName": "Cuchara Torcida",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En el túnel que conecta con Ciudad Fayenza"
+      },
+      {
+        "SlotId": 30,
+        "VanillaItemId": 106,
+        "VanillaName": "Hueso Raro",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "Oculto en un montículo de tierra"
+      },
+      {
+        "SlotId": 36,
+        "VanillaItemId": 238,
+        "VanillaName": "Piedra Dura",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "Cerca de los obreros del túnel"
+      }
+    ],
+    "Ruta 5": [
+      {
+        "SlotId": 18,
+        "VanillaItemId": 26,
+        "VanillaName": "Superpoción",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "Junto al cercado de caravanas de artistas"
+      },
+      {
+        "SlotId": 8,
+        "VanillaItemId": 3,
+        "VanillaName": "Superball",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En la hierba densa cerca del Puente de Fayenza"
+      },
+      {
+        "SlotId": 42,
+        "VanillaItemId": 49,
+        "VanillaName": "Zinc",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "Al este de la ruta"
+      }
+    ],
+    "Puente de Fayenza": [
+      {
+        "SlotId": 8,
+        "VanillaItemId": 386,
+        "VanillaName": "MT58 (Caída Libre)",
+        "IsTm": true,
+        "IsHidden": false,
+        "Hint": "En el centro del puente"
+      },
+      {
+        "SlotId": 33,
+        "VanillaItemId": 579,
+        "VanillaName": "Pluma Ímpetu",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En el suelo del tablero del puente"
+      }
+    ],
+    "Ciudad Fayenza": [
+      {
+        "SlotId": 108,
+        "VanillaItemId": 92,
+        "VanillaName": "Pepita",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En el mercado de Fayenza"
+      },
+      {
+        "SlotId": 58,
+        "VanillaItemId": 58,
+        "VanillaName": "Cuerda Huida",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "Cerca de la entrada al PWT"
+      }
+    ],
+    "Túnel Yakón": [
+      {
+        "SlotId": 37,
+        "VanillaItemId": 391,
+        "VanillaName": "MT63 (Embargo)",
+        "IsTm": true,
+        "IsHidden": false,
+        "Hint": "En la sala de excavación norte"
+      },
+      {
+        "SlotId": 36,
+        "VanillaItemId": 238,
+        "VanillaName": "Piedra Dura",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "Cerca de las vagonetas de mineral"
+      },
+      {
+        "SlotId": 108,
+        "VanillaItemId": 92,
+        "VanillaName": "Pepita",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En un callejón sin salida del nivel 2"
+      }
+    ],
+    "Ruta 6": [
+      {
+        "SlotId": 6,
+        "VanillaItemId": 384,
+        "VanillaName": "MT56 (Lanzamiento)",
+        "IsTm": true,
+        "IsHidden": false,
+        "Hint": "Al norte cruzando el arroyo con Surf"
+      },
+      {
+        "SlotId": 25,
+        "VanillaItemId": 25,
+        "VanillaName": "Hiperpoción",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "Cerca del Instituto Meteorológico"
+      },
+      {
+        "SlotId": 101,
+        "VanillaItemId": 81,
+        "VanillaName": "Piedra Lunar",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "Cerca de la entrada a la Cueva Electrorroca"
+      },
+      {
+        "SlotId": 21,
+        "VanillaItemId": 38,
+        "VanillaName": "Éter",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En la hierba alta lateral"
+      }
+    ],
+    "Cueva Electrorroca": [
+      {
+        "SlotId": 7,
+        "VanillaItemId": 408,
+        "VanillaName": "MT80 (Avalancha)",
+        "IsTm": true,
+        "IsHidden": false,
+        "Hint": "En el nivel inferior entre los cristales cargados"
+      },
+      {
+        "SlotId": 38,
+        "VanillaItemId": 540,
+        "VanillaName": "Casco Dentado",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En una repisa accesible empujando roca flotante"
+      },
+      {
+        "SlotId": 45,
+        "VanillaItemId": 269,
+        "VanillaName": "Refleluz",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En la planta central cerca del puente de cristal"
+      },
+      {
+        "SlotId": 0,
+        "VanillaItemId": 83,
+        "VanillaName": "Piedra Trueno",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "Cerca del científico que estudia el campo magnético"
+      },
+      {
+        "SlotId": 22,
+        "VanillaItemId": 28,
+        "VanillaName": "Revivir",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En el piso subterráneo"
+      },
+      {
+        "SlotId": 42,
+        "VanillaItemId": 47,
+        "VanillaName": "Hierro",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En un recoveco de roca magnética"
+      }
+    ],
+    "Ruta 7": [
+      {
+        "SlotId": 1,
+        "VanillaItemId": 329,
+        "VanillaName": "MT01 (Afilagarras)",
+        "IsTm": true,
+        "IsHidden": false,
+        "Hint": "En el camino de pasarelas estrechas"
+      },
+      {
+        "SlotId": 9,
+        "VanillaItemId": 409,
+        "VanillaName": "MT81 (Tijera X)",
+        "IsTm": true,
+        "IsHidden": false,
+        "Hint": "Cerca de la Torre de los Cielos accesible por vigas"
+      },
+      {
+        "SlotId": 25,
+        "VanillaItemId": 25,
+        "VanillaName": "Hiperpoción",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "Entre la hierba alta"
+      },
+      {
+        "SlotId": 107,
+        "VanillaItemId": 51,
+        "VanillaName": "Más PP",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En un claro al norte"
+      }
+    ],
+    "Torre de los Cielos": [
+      {
+        "SlotId": 10,
+        "VanillaItemId": 389,
+        "VanillaName": "MT61 (Fuego Fatuo)",
+        "IsTm": true,
+        "IsHidden": false,
+        "Hint": "En el segundo piso cerca de las campanas"
+      },
+      {
+        "SlotId": 11,
+        "VanillaItemId": 393,
+        "VanillaName": "MT65 (Garra Umbría)",
+        "IsTm": true,
+        "IsHidden": false,
+        "Hint": "En el cuarto piso de la torre"
+      },
+      {
+        "SlotId": 22,
+        "VanillaItemId": 28,
+        "VanillaName": "Revivir",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En la primera planta junto a las tumbas"
+      },
+      {
+        "SlotId": 25,
+        "VanillaItemId": 25,
+        "VanillaName": "Hiperpoción",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En el tercer piso"
+      },
+      {
+        "SlotId": 15,
+        "VanillaItemId": 251,
+        "VanillaName": "Hechizo",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "Cerca de la cima de la torre"
+      }
+    ],
+    "Montaña Reversia": [
+      {
+        "SlotId": 12,
+        "VanillaItemId": 358,
+        "VanillaName": "MT30 (Bola Sombra)",
+        "IsTm": true,
+        "IsHidden": false,
+        "Hint": "En la cámara de magma/agua interior"
+      },
+      {
+        "SlotId": 13,
+        "VanillaItemId": 397,
+        "VanillaName": "MT69 (Pulimento)",
+        "IsTm": true,
+        "IsHidden": false,
+        "Hint": "En la cornisa rocosa de la ladera"
+      },
+      {
+        "SlotId": 25,
+        "VanillaItemId": 25,
+        "VanillaName": "Hiperpoción",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En una galería cavernosa"
+      },
+      {
+        "SlotId": 108,
+        "VanillaItemId": 92,
+        "VanillaName": "Pepita",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "Oculto entre las piedras volcánicas"
+      },
+      {
+        "SlotId": 22,
+        "VanillaItemId": 28,
+        "VanillaName": "Revivir",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En el camino hacia la salida a Pueblo Chamota"
+      },
+      {
+        "SlotId": 27,
+        "VanillaItemId": 27,
+        "VanillaName": "Cura Total",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En la cámara central"
+      }
+    ],
+    "Pueblo Arenisca": [
+      {
+        "SlotId": 48,
+        "VanillaItemId": 243,
+        "VanillaName": "Agua Mística",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En la orilla de la playa"
+      },
+      {
+        "SlotId": 33,
+        "VanillaItemId": 88,
+        "VanillaName": "Perla",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "Oculto en la arena de la playa"
+      }
+    ],
+    "Bahía Arenisca": [
+      {
+        "SlotId": 15,
+        "VanillaItemId": 334,
+        "VanillaName": "MT06 (Tóxico)",
+        "IsTm": true,
+        "IsHidden": false,
+        "Hint": "En una pequeña isla rocosa accesible con Surf"
+      },
+      {
+        "SlotId": 48,
+        "VanillaItemId": 243,
+        "VanillaName": "Agua Mística",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En las olas cerca de la orilla"
+      },
+      {
+        "SlotId": 113,
+        "VanillaItemId": 299,
+        "VanillaName": "Tabla Linfa",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En el fondo marino usando Buceo"
+      },
+      {
+        "SlotId": 24,
+        "VanillaItemId": 93,
+        "VanillaName": "Escama Corazón",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "Oculto en las conchas de la costa"
+      }
+    ],
+    "Gruta Marina": [
+      {
+        "SlotId": 0,
+        "VanillaItemId": 84,
+        "VanillaName": "Piedra Agua",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En el nivel inferior accesible con Surf"
+      },
+      {
+        "SlotId": 25,
+        "VanillaItemId": 25,
+        "VanillaName": "Hiperpoción",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "Cerca del Crustle bloqueando el paso"
+      },
+      {
+        "SlotId": 8,
+        "VanillaItemId": 6,
+        "VanillaName": "Buceo Ball",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En una cornisa de roca mojada"
+      }
+    ],
+    "Ruta 13": [
+      {
+        "SlotId": 14,
+        "VanillaItemId": 357,
+        "VanillaName": "MT29 (Psíquico)",
+        "IsTm": true,
+        "IsHidden": false,
+        "Hint": "En la meseta alta accesible usando Fuerza"
+      },
+      {
+        "SlotId": 46,
+        "VanillaItemId": 265,
+        "VanillaName": "Lupa",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En el sendero de la colina este"
+      },
+      {
+        "SlotId": 37,
+        "VanillaItemId": 77,
+        "VanillaName": "Máx. Repel",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "Entre los arbustos de la costa"
+      },
+      {
+        "SlotId": 40,
+        "VanillaItemId": 2,
+        "VanillaName": "Ultra Ball",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En la playa de arena fina"
+      },
+      {
+        "SlotId": 24,
+        "VanillaItemId": 93,
+        "VanillaName": "Escama Corazón",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "Oculto en las rocas de la orilla"
+      }
+    ],
+    "Ruta 12": [
+      {
+        "SlotId": 0,
+        "VanillaItemId": 381,
+        "VanillaName": "MT53 (Energibola)",
+        "IsTm": true,
+        "IsHidden": false,
+        "Hint": "En una elevación de hierba alta"
+      },
+      {
+        "SlotId": 107,
+        "VanillaItemId": 51,
+        "VanillaName": "Más PP",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "Cerca de los campos de cultivo"
+      },
+      {
+        "SlotId": 40,
+        "VanillaItemId": 2,
+        "VanillaName": "Ultra Ball",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En la salida este hacia Puente Villa"
+      }
+    ],
+    "Puente Villa": [
+      {
+        "SlotId": 6,
+        "VanillaItemId": 50,
+        "VanillaName": "Caramelo Raro",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "Al este debajo del arco del puente"
+      },
+      {
+        "SlotId": 43,
+        "VanillaItemId": 43,
+        "VanillaName": "Caramelo Furia",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "Regalo de una señora en las casas del puente"
+      }
+    ],
+    "Ruta 11": [
+      {
+        "SlotId": 25,
+        "VanillaItemId": 25,
+        "VanillaName": "Hiperpoción",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "Cerca del puente metálico"
+      },
+      {
+        "SlotId": 107,
+        "VanillaItemId": 51,
+        "VanillaName": "Más PP",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En la hierba espesa cerca de Virizion"
+      },
+      {
+        "SlotId": 42,
+        "VanillaItemId": 46,
+        "VanillaName": "Proteína",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "Al final del sendero del río con Surf"
+      }
+    ],
+    "Ruta 9": [
+      {
+        "SlotId": 26,
+        "VanillaItemId": 240,
+        "VanillaName": "Monedero Amuleto",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "Cerca de la entrada al Centro Comercial R9"
+      },
+      {
+        "SlotId": 25,
+        "VanillaItemId": 25,
+        "VanillaName": "Hiperpoción",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En el aparcamiento del centro comercial"
+      },
+      {
+        "SlotId": 42,
+        "VanillaItemId": 48,
+        "VanillaName": "Calcio",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En la hierba lateral"
+      }
+    ],
+    "Ruta 8": [
+      {
+        "SlotId": 22,
+        "VanillaItemId": 364,
+        "VanillaName": "MT36 (Bomba Lodo)",
+        "IsTm": true,
+        "IsHidden": false,
+        "Hint": "En la hierba alta húmeda cerca del puente"
+      },
+      {
+        "SlotId": 101,
+        "VanillaItemId": 108,
+        "VanillaName": "Piedra Noche",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "Oculto en la vegetación densa del pantano"
+      },
+      {
+        "SlotId": 40,
+        "VanillaItemId": 2,
+        "VanillaName": "Ultra Ball",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "Cerca del cartel de la ruta"
+      },
+      {
+        "SlotId": 27,
+        "VanillaItemId": 27,
+        "VanillaName": "Cura Total",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En el camino de madera sobre el agua"
+      }
+    ],
+    "Pantano Teja": [
+      {
+        "SlotId": 23,
+        "VanillaItemId": 412,
+        "VanillaName": "MT84 (Puya Nociva)",
+        "IsTm": true,
+        "IsHidden": false,
+        "Hint": "En la zona noroeste del pantano entre los charcos de barro"
+      },
+      {
+        "SlotId": 509,
+        "VanillaItemId": 86,
+        "VanillaName": "Mini Seta",
+        "IsTm": false,
+        "IsHidden": true,
+        "Hint": "Oculto (Zahorí) enterrado en el lodo del pantano"
+      },
+      {
+        "SlotId": 510,
+        "VanillaItemId": 87,
+        "VanillaName": "Seta Grande",
+        "IsTm": false,
+        "IsHidden": true,
+        "Hint": "Oculto (Zahorí) en un montículo fangoso"
+      },
+      {
+        "SlotId": 22,
+        "VanillaItemId": 28,
+        "VanillaName": "Revivir",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En una pequeña isleta seca"
+      },
+      {
+        "SlotId": 21,
+        "VanillaItemId": 38,
+        "VanillaName": "Éter",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "Cerca de la zona de aguas profundas accesible con Surf"
+      },
+      {
+        "SlotId": 40,
+        "VanillaItemId": 2,
+        "VanillaName": "Ultra Ball",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "Al noreste del pantano"
+      }
+    ],
+    "Ciudad Teja": [
+      {
+        "SlotId": 6,
+        "VanillaItemId": 50,
+        "VanillaName": "Caramelo Raro",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En el molino de viento durante el invierno"
+      },
+      {
+        "SlotId": 24,
+        "VanillaItemId": 93,
+        "VanillaName": "Escama Corazón",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "Oculto en el charco helado"
+      }
+    ],
+    "Monte Tuerca": [
+      {
+        "SlotId": 25,
+        "VanillaItemId": 418,
+        "VanillaName": "MT90 (Sustituto)",
+        "IsTm": true,
+        "IsHidden": false,
+        "Hint": "En la sala más profunda durante el invierno"
+      },
+      {
+        "SlotId": 26,
+        "VanillaItemId": 399,
+        "VanillaName": "MT71 (Roca Afilada)",
+        "IsTm": true,
+        "IsHidden": false,
+        "Hint": "En una repisa de la cantera principal"
+      },
+      {
+        "SlotId": 27,
+        "VanillaItemId": 419,
+        "VanillaName": "MT91 (Foco Resplandor)",
+        "IsTm": true,
+        "IsHidden": false,
+        "Hint": "En un túnel minero este"
+      },
+      {
+        "SlotId": 101,
+        "VanillaItemId": 108,
+        "VanillaName": "Piedra Noche",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En la cueva de hielo inferior"
+      },
+      {
+        "SlotId": 84,
+        "VanillaItemId": 109,
+        "VanillaName": "Piedra Alba",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En un recoveco de las vías mineras"
+      },
+      {
+        "SlotId": 21,
+        "VanillaItemId": 39,
+        "VanillaName": "Éter Máx",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En la excavación central"
+      },
+      {
+        "SlotId": 25,
+        "VanillaItemId": 23,
+        "VanillaName": "Restaurar Todo",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "Cerca de la entrada norte"
+      }
+    ],
+    "Ruta 21": [
+      {
+        "SlotId": 40,
+        "VanillaItemId": 2,
+        "VanillaName": "Ultra Ball",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En una plataforma marítima"
+      },
+      {
+        "SlotId": 8,
+        "VanillaItemId": 6,
+        "VanillaName": "Malla Ball",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "Cerca de la Cueva Marina"
+      },
+      {
+        "SlotId": 107,
+        "VanillaItemId": 51,
+        "VanillaName": "Más PP",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En un arrecife rocoso"
+      }
+    ],
+    "Ruta 22": [
+      {
+        "SlotId": 27,
+        "VanillaItemId": 27,
+        "VanillaName": "Cura Total",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "Cerca de donde Terrakion salta a la ruta"
+      },
+      {
+        "SlotId": 25,
+        "VanillaItemId": 25,
+        "VanillaName": "Hiperpoción",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "Entre la hierba densa"
+      },
+      {
+        "SlotId": 6,
+        "VanillaItemId": 50,
+        "VanillaName": "Caramelo Raro",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En una cornisa alta"
+      },
+      {
+        "SlotId": 42,
+        "VanillaItemId": 49,
+        "VanillaName": "Carburante",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "Cerca de la entrada al Boquete Gigante"
+      }
+    ],
+    "Ruta 23": [
+      {
+        "SlotId": 18,
+        "VanillaItemId": 333,
+        "VanillaName": "MT05 (Rugido)",
+        "IsTm": true,
+        "IsHidden": false,
+        "Hint": "En la meseta montañosa accesible con Corte"
+      },
+      {
+        "SlotId": 19,
+        "VanillaItemId": 340,
+        "VanillaName": "MT12 (Mofa)",
+        "IsTm": true,
+        "IsHidden": false,
+        "Hint": "En el sendero de árboles antes de Calle Victoria"
+      },
+      {
+        "SlotId": 25,
+        "VanillaItemId": 23,
+        "VanillaName": "Restaurar Todo",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "Cerca de la cascada del río"
+      },
+      {
+        "SlotId": 7,
+        "VanillaItemId": 29,
+        "VanillaName": "Máx. Revivir",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En una repisa sobre los riscos"
+      },
+      {
+        "SlotId": 107,
+        "VanillaItemId": 51,
+        "VanillaName": "Más PP",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En el laberinto de piedras y agua"
+      }
+    ],
+    "Calle Victoria": [
+      {
+        "SlotId": 21,
+        "VanillaItemId": 421,
+        "VanillaName": "MT93 (Voltio Cruel)",
+        "IsTm": true,
+        "IsHidden": false,
+        "Hint": "En la cima exterior de las ruinas"
+      },
+      {
+        "SlotId": 34,
+        "VanillaItemId": 413,
+        "VanillaName": "MT85 (Cometacomer)",
+        "IsTm": true,
+        "IsHidden": false,
+        "Hint": "En una cueva oscura lateral"
+      },
+      {
+        "SlotId": 25,
+        "VanillaItemId": 23,
+        "VanillaName": "Restaurar Todo",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En el interior de la caverna central"
+      },
+      {
+        "SlotId": 108,
+        "VanillaItemId": 92,
+        "VanillaName": "Pepita",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "Cerca del puente colgante roto"
+      },
+      {
+        "SlotId": 27,
+        "VanillaItemId": 27,
+        "VanillaName": "Cura Total",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En el camino de entrada al Palacio de N"
+      },
+      {
+        "SlotId": 40,
+        "VanillaItemId": 2,
+        "VanillaName": "Ultra Ball",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En la meseta superior antes de la Liga"
+      }
+    ],
+    "Boquete Gigante": [
+      {
+        "SlotId": 16,
+        "VanillaItemId": 341,
+        "VanillaName": "MT13 (Rayo Hielo)",
+        "IsTm": true,
+        "IsHidden": false,
+        "Hint": "En el claro congelado central"
+      },
+      {
+        "SlotId": 17,
+        "VanillaItemId": 331,
+        "VanillaName": "MT03 (Psicocarga)",
+        "IsTm": true,
+        "IsHidden": false,
+        "Hint": "En una elevación rocosa tras descongelar la zona"
+      },
+      {
+        "SlotId": 16,
+        "VanillaItemId": 91,
+        "VanillaName": "Trozo Estrella",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En la cueva helada exterior"
+      },
+      {
+        "SlotId": 25,
+        "VanillaItemId": 23,
+        "VanillaName": "Restaurar Todo",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En el sendero del bosque nevado"
+      },
+      {
+        "SlotId": 21,
+        "VanillaItemId": 41,
+        "VanillaName": "Máx. Elixir",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "Cerca del cráter donde reside Kyurem"
+      }
+    ],
+    "Torre Duodraco": [
+      {
+        "SlotId": 24,
+        "VanillaItemId": 330,
+        "VanillaName": "MT02 (Garra Dragón)",
+        "IsTm": true,
+        "IsHidden": false,
+        "Hint": "En el primer piso entre los pilares caídos"
+      },
+      {
+        "SlotId": 21,
+        "VanillaItemId": 39,
+        "VanillaName": "Elixir Máx",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En el tercer piso en la rampa derruida"
+      },
+      {
+        "SlotId": 6,
+        "VanillaItemId": 50,
+        "VanillaName": "Caramelo Raro",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En el quinto piso de la torre"
+      },
+      {
+        "SlotId": 22,
+        "VanillaItemId": 28,
+        "VanillaName": "Revivir",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En la base exterior de la torre cruzando el río"
+      }
+    ],
+    "Bosque Perdidos": [
+      {
+        "SlotId": 29,
+        "VanillaItemId": 420,
+        "VanillaName": "MT92 (Espacio Raro)",
+        "IsTm": true,
+        "IsHidden": false,
+        "Hint": "En lo profundo del bosque detrás de la cascada"
+      },
+      {
+        "SlotId": 30,
+        "VanillaItemId": 350,
+        "VanillaName": "MT22 (Rayo Solar)",
+        "IsTm": true,
+        "IsHidden": false,
+        "Hint": "Al noreste del claro tras cruzar el río"
+      },
+      {
+        "SlotId": 84,
+        "VanillaItemId": 85,
+        "VanillaName": "Piedra Hoja",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "Cerca del mochilero solitario"
+      },
+      {
+        "SlotId": 8,
+        "VanillaItemId": 6,
+        "VanillaName": "Malla Ball",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "Entre la maleza húmeda"
+      }
+    ],
+    "Bosque Azulejo": [
+      {
+        "SlotId": 31,
+        "VanillaItemId": 414,
+        "VanillaName": "MT86 (Hierba Lazo)",
+        "IsTm": true,
+        "IsHidden": false,
+        "Hint": "En la parte arbolada profunda cerca de la roca musgosa"
+      },
+      {
+        "SlotId": 32,
+        "VanillaItemId": 380,
+        "VanillaName": "MT52 (Onda Certera)",
+        "IsTm": true,
+        "IsHidden": false,
+        "Hint": "En el tocón de árbol hueco accesible con Surf"
+      },
+      {
+        "SlotId": 84,
+        "VanillaItemId": 80,
+        "VanillaName": "Piedra Solar",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "Cerca del lago interior"
+      },
+      {
+        "SlotId": 18,
+        "VanillaItemId": 26,
+        "VanillaName": "Superpoción",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En el camino de tierra principal"
+      },
+      {
+        "SlotId": 4,
+        "VanillaItemId": 18,
+        "VanillaName": "Antídoto",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En la entrada sur del bosque"
+      }
+    ],
+    "Solar de los Sueños": [
+      {
+        "SlotId": 108,
+        "VanillaItemId": 81,
+        "VanillaName": "Piedra Lunar",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En el sótano subterráneo accesible tras la Liga"
+      },
+      {
+        "SlotId": 101,
+        "VanillaItemId": 108,
+        "VanillaName": "Piedra Noche",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "Cerca de las máquinas oxidadas"
+      },
+      {
+        "SlotId": 25,
+        "VanillaItemId": 25,
+        "VanillaName": "Hiperpoción",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En la planta superior del edificio en ruinas"
+      }
+    ],
+    "Santuario Abundancia": [
+      {
+        "SlotId": 101,
+        "VanillaItemId": 108,
+        "VanillaName": "Piedra Noche",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "Cerca del pequeño altar campestre"
+      },
+      {
+        "SlotId": 25,
+        "VanillaItemId": 25,
+        "VanillaName": "Hiperpoción",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En la hierba espesa junto al estanque"
+      },
+      {
+        "SlotId": 22,
+        "VanillaItemId": 28,
+        "VanillaName": "Revivir",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "Al final del camino de colinas"
+      }
+    ],
+    "Reserva Natural": [
+      {
+        "SlotId": 25,
+        "VanillaItemId": 25,
+        "VanillaName": "Hiperpoción",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En la hierba alta cerca de Haxorus"
+      },
+      {
+        "SlotId": 6,
+        "VanillaItemId": 50,
+        "VanillaName": "Caramelo Raro",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En una pequeña península lacustre"
+      }
+    ],
+    "Ruinas Subterráneas": [
+      {
+        "SlotId": 36,
+        "VanillaItemId": 238,
+        "VanillaName": "Piedra Dura",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En la antesala de las salas de los Regis"
+      },
+      {
+        "SlotId": 25,
+        "VanillaItemId": 23,
+        "VanillaName": "Restaurar Todo",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En el pasillo con inscripciones en braille"
+      }
+    ],
+    "Ruta 1": [
+      {
+        "SlotId": 35,
+        "VanillaItemId": 347,
+        "VanillaName": "MT19 (Respiro)",
+        "IsTm": true,
+        "IsHidden": false,
+        "Hint": "En una isla marina accesible con Surf"
+      },
+      {
+        "SlotId": 33,
+        "VanillaItemId": 88,
+        "VanillaName": "Perla",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En la hierba alta junto a Pueblo Arcilla"
+      }
+    ],
+    "Ruta 2": [
+      {
+        "SlotId": 18,
+        "VanillaItemId": 26,
+        "VanillaName": "Superpoción",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En el sendero lateral de Pueblo Terracota"
+      },
+      {
+        "SlotId": 6,
+        "VanillaItemId": 50,
+        "VanillaName": "Caramelo Raro",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "Detrás de una valla accesible con Corte"
+      }
+    ],
+    "Ruta 3": [
+      {
+        "SlotId": 18,
+        "VanillaItemId": 26,
+        "VanillaName": "Superpoción",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "Cerca de la Guardería Pokémon"
+      },
+      {
+        "SlotId": 4,
+        "VanillaItemId": 18,
+        "VanillaName": "Antídoto",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "Junto al estanque infantil"
+      },
+      {
+        "SlotId": 27,
+        "VanillaItemId": 79,
+        "VanillaName": "Repelente",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En el sendero hacia la Cueva Manantial"
+      }
+    ],
+    "Ruta 14": [
+      {
+        "SlotId": 25,
+        "VanillaItemId": 25,
+        "VanillaName": "Hiperpoción",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En la cornisa con niebla cerca de la cascada"
+      },
+      {
+        "SlotId": 24,
+        "VanillaItemId": 93,
+        "VanillaName": "Escama Corazón",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "Oculto en las piedras del río"
+      }
+    ],
+    "Ruta 15": [
+      {
+        "SlotId": 25,
+        "VanillaItemId": 25,
+        "VanillaName": "Hiperpoción",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "Cerca del Poké Transfer"
+      },
+      {
+        "SlotId": 107,
+        "VanillaItemId": 51,
+        "VanillaName": "Más PP",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En el sendero de rocas movibles con Fuerza"
+      }
+    ],
+    "Ruta 16": [
+      {
+        "SlotId": 5,
+        "VanillaItemId": 394,
+        "VanillaName": "MT66 (Vendetta)",
+        "IsTm": true,
+        "IsHidden": false,
+        "Hint": "En la hierba densa accesible usando Fuerza"
+      },
+      {
+        "SlotId": 6,
+        "VanillaItemId": 50,
+        "VanillaName": "Caramelo Raro",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "Detrás de la valla de acceso a Ciudad Porcelana"
+      }
+    ],
+    "Ruta 17": [
+      {
+        "SlotId": 8,
+        "VanillaItemId": 6,
+        "VanillaName": "Buceo Ball",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En los rápidos marinos del canal"
+      },
+      {
+        "SlotId": 48,
+        "VanillaItemId": 243,
+        "VanillaName": "Agua Mística",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En una pequeña playa arenosa"
+      }
+    ],
+    "Ruta 18": [
+      {
+        "SlotId": 234,
+        "VanillaItemId": 231,
+        "VanillaName": "Huevo Suerte",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En la orilla de la playa de la isla"
+      },
+      {
+        "SlotId": 24,
+        "VanillaItemId": 93,
+        "VanillaName": "Escama Corazón",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "Oculto en las rocas batidas por las olas"
+      }
+    ],
+    "Laboratorio P+P": [
+      {
+        "SlotId": 38,
+        "VanillaItemId": 395,
+        "VanillaName": "MT67 (Represalia)",
+        "IsTm": true,
+        "IsHidden": false,
+        "Hint": "En la parte trasera del edificio del laboratorio"
+      },
+      {
+        "SlotId": 40,
+        "VanillaItemId": 2,
+        "VanillaName": "Ultra Ball",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En la maleza costera"
+      }
+    ],
+    "Ciudad Engobe": [
+      {
+        "SlotId": 13,
+        "VanillaItemId": 17,
+        "VanillaName": "Poción",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "Detrás de la casa del protagonista"
+      }
+    ],
+    "Ciudad Gres": [
+      {
+        "SlotId": 18,
+        "VanillaItemId": 26,
+        "VanillaName": "Superpoción",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En el parque municipal cerca del estanque"
+      }
+    ],
+    "Cueva Manantial": [
+      {
+        "SlotId": 22,
+        "VanillaItemId": 28,
+        "VanillaName": "Revivir",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En la caverna subterránea con cascadas"
+      },
+      {
+        "SlotId": 58,
+        "VanillaItemId": 58,
+        "VanillaName": "Cuerda Huida",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "Cerca de la entrada desde la Ruta 3"
+      }
+    ],
+    "Cueva Loza": [
+      {
+        "SlotId": 36,
+        "VanillaItemId": 238,
+        "VanillaName": "Piedra Dura",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En la cámara oscura accesible con Destello"
+      },
+      {
+        "SlotId": 25,
+        "VanillaItemId": 25,
+        "VanillaName": "Hiperpoción",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En el camino hacia la Sala Orientación de Cobalion"
+      }
+    ],
+    "Estancia Orientación": [
+      {
+        "SlotId": 25,
+        "VanillaItemId": 23,
+        "VanillaName": "Restaurar Todo",
+        "IsTm": false,
+        "IsHidden": false,
+        "Hint": "En el santuario de Cobalion"
+      }
+    ]
+  }
+}

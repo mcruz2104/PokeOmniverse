@@ -1,0 +1,157 @@
+<Window x:Class="PokeOmniverse.App.Views.AppearanceWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:PokeOmniverse.App.Controls"
+        Title="Personalizar PokeOmniverse"
+        Height="760" Width="880" MinHeight="520" MinWidth="840"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="CanResizeWithGrip"
+        Foreground="{DynamicResource BrushTextPrimary}"
+        TextElement.Foreground="{DynamicResource BrushTextPrimary}"
+        FontFamily="{DynamicResource AppFontFamily}"
+        FontSize="{DynamicResource FsBody}"
+        UseLayoutRounding="True"
+        TextOptions.TextFormattingMode="Display"
+        TextOptions.TextRenderingMode="{DynamicResource AppTextRendering}"
+        Background="{DynamicResource BrushBgBase}"
+        Closing="Window_Closing">
+
+    <Window.Resources>
+        <Style x:Key="SectionTitle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="{DynamicResource FsBody}" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Margin" Value="0,0,0,10" />
+        </Style>
+        <Style x:Key="Hint" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="{DynamicResource FsBody}" />
+            <Setter Property="Foreground" Value="{DynamicResource BrushTextSecondary}" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="18">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- ================= AJUSTES ================= -->
+        <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto" Padding="0,0,10,0">
+            <StackPanel>
+
+                <!-- Tema base -->
+                <Border Style="{StaticResource ModernCard}" Margin="0,0,0,14">
+                    <StackPanel>
+                        <TextBlock controls:PixelText.Text="{DynamicResource Loc_Ui_BaseTheme}" Style="{StaticResource SectionTitle}" />
+                        <TextBlock Text="{DynamicResource Loc_Ui_BackgroundCardsAndTextAccentColorsAreKep}" Style="{StaticResource Hint}" Margin="0,0,0,10" />
+                        <WrapPanel x:Name="ThemeCardsPanel" />
+                    </StackPanel>
+                </Border>
+
+                <!-- Colores -->
+                <Border Style="{StaticResource ModernCard}" Margin="0,0,0,14">
+                    <StackPanel>
+                        <TextBlock controls:PixelText.Text="{DynamicResource Loc_Ui_Colors}" Style="{StaticResource SectionTitle}" />
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                            <RadioButton x:Name="RbEditAccent" Style="{StaticResource SubtabRadioButton}" GroupName="ColorTarget" IsChecked="True" Checked="ColorTarget_Checked">
+                                <StackPanel Orientation="Horizontal">
+                                    <Ellipse x:Name="DotAccent" Width="12" Height="12" Margin="0,0,6,0" Stroke="{DynamicResource BrushCardBorder}" />
+                                    <TextBlock Text="{DynamicResource Loc_Ui_Main}" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" />
+                                </StackPanel>
+                            </RadioButton>
+                            <RadioButton x:Name="RbEditSecondary" Style="{StaticResource SubtabRadioButton}" GroupName="ColorTarget" Checked="ColorTarget_Checked">
+                                <StackPanel Orientation="Horizontal">
+                                    <Ellipse x:Name="DotSecondary" Width="12" Height="12" Margin="0,0,6,0" Stroke="{DynamicResource BrushCardBorder}" />
+                                    <TextBlock Text="{DynamicResource Loc_Ui_Secondary}" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" />
+                                </StackPanel>
+                            </RadioButton>
+                            <RadioButton x:Name="RbEditSuccess" Style="{StaticResource SubtabRadioButton}" GroupName="ColorTarget" Checked="ColorTarget_Checked">
+                                <StackPanel Orientation="Horizontal">
+                                    <Ellipse x:Name="DotSuccess" Width="12" Height="12" Margin="0,0,6,0" Stroke="{DynamicResource BrushCardBorder}" />
+                                    <TextBlock Text="{DynamicResource Loc_Ui_ConfirmGreen}" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" />
+                                </StackPanel>
+                            </RadioButton>
+                        </StackPanel>
+
+                        <TextBlock x:Name="TxtColorTargetHint" Style="{StaticResource Hint}" Margin="0,0,0,8" />
+                        <CheckBox x:Name="ChkSecondaryAuto" Style="{StaticResource ModernCheckBox}" Content="{DynamicResource Loc_Ui_WorkOutTheSecondaryColorAutomaticallyToM}" Margin="0,0,0,10"
+                                  Checked="ChkSecondaryAuto_Changed" Unchecked="ChkSecondaryAuto_Changed" />
+                        <CheckBox x:Name="ChkSuccessSecondary" Style="{StaticResource ModernCheckBox}" Content="{DynamicResource Loc_Ui_UseMySecondaryColorInsteadOfGreenSaveSet}" Margin="0,0,0,10"
+                                  Checked="ChkSuccessSecondary_Changed" Unchecked="ChkSuccessSecondary_Changed" />
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <controls:ColorPicker x:Name="Picker" Grid.Column="0" />
+                            <StackPanel Grid.Column="1" Margin="22,40,0,0">
+                                <TextBlock Text="{DynamicResource Loc_Ui_QuickColors}" FontWeight="SemiBold" FontSize="{DynamicResource FsBody}" Margin="0,0,0,8" />
+                                <WrapPanel x:Name="SwatchPanel" />
+                                <TextBlock Text="{DynamicResource Loc_Ui_HoverToSeeTheNameClickToApplyItToTheColo}" Style="{StaticResource Hint}" Margin="0,8,0,0" />
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- Ajustes finos -->
+                <Border Style="{StaticResource ModernCard}" Margin="0,0,0,4">
+                    <StackPanel>
+                        <TextBlock controls:PixelText.Text="{DynamicResource Loc_Ui_FineTuning}" Style="{StaticResource SectionTitle}" />
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="170" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="60" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="38" />
+                                <RowDefinition Height="38" />
+                                <RowDefinition Height="38" />
+                                <RowDefinition Height="38" />
+                                <RowDefinition Height="42" />
+                            </Grid.RowDefinitions>
+
+                            <TextBlock Grid.Row="0" Text="{DynamicResource Loc_Ui_BackgroundTint}" VerticalAlignment="Center" ToolTip="{DynamicResource Loc_Ui_TintsBackgroundsAndCardsWithTheMainColor}" />
+                            <Slider x:Name="SldTint" Grid.Row="0" Grid.Column="1" Style="{StaticResource ModernSlider}" Minimum="0" Maximum="35" VerticalAlignment="Center" ValueChanged="Slider_ValueChanged" IsMoveToPointEnabled="True" />
+                            <TextBlock x:Name="TxtTint" Grid.Row="0" Grid.Column="2" HorizontalAlignment="Right" VerticalAlignment="Center" Foreground="{DynamicResource BrushTextSecondary}" />
+
+                            <TextBlock Grid.Row="1" Text="{DynamicResource Loc_Ui_HeaderGlow}" VerticalAlignment="Center" ToolTip="{DynamicResource Loc_Ui_ColorGradientOfTheTopBar}" />
+                            <Slider x:Name="SldGlow" Grid.Row="1" Grid.Column="1" Style="{StaticResource ModernSlider}" Minimum="0" Maximum="100" VerticalAlignment="Center" ValueChanged="Slider_ValueChanged" IsMoveToPointEnabled="True" />
+                            <TextBlock x:Name="TxtGlow" Grid.Row="1" Grid.Column="2" HorizontalAlignment="Right" VerticalAlignment="Center" Foreground="{DynamicResource BrushTextSecondary}" />
+
+                            <TextBlock Grid.Row="2" Text="{DynamicResource Loc_Ui_InterfaceSize}" VerticalAlignment="Center" ToolTip="{DynamicResource Loc_Ui_EnlargesOrShrinksTheWholeMainWindow}" />
+                            <Slider x:Name="SldScale" Grid.Row="2" Grid.Column="1" Style="{StaticResource ModernSlider}" Minimum="80" Maximum="140" TickFrequency="5" IsSnapToTickEnabled="True" VerticalAlignment="Center" ValueChanged="Slider_ValueChanged" IsMoveToPointEnabled="True" />
+                            <TextBlock x:Name="TxtScale" Grid.Row="2" Grid.Column="2" HorizontalAlignment="Right" VerticalAlignment="Center" Foreground="{DynamicResource BrushTextSecondary}" />
+
+                            <TextBlock Grid.Row="3" Text="{DynamicResource Loc_Ui_CornerRounding}" VerticalAlignment="Center" ToolTip="{DynamicResource Loc_Ui_FromSquareCorners0ToVeryRounded200}" />
+                            <Slider x:Name="SldRound" Grid.Row="3" Grid.Column="1" Style="{StaticResource ModernSlider}" Minimum="0" Maximum="200" TickFrequency="10" IsSnapToTickEnabled="True" VerticalAlignment="Center" ValueChanged="Slider_ValueChanged" IsMoveToPointEnabled="True" />
+                            <TextBlock x:Name="TxtRound" Grid.Row="3" Grid.Column="2" HorizontalAlignment="Right" VerticalAlignment="Center" Foreground="{DynamicResource BrushTextSecondary}" />
+
+                            <TextBlock Grid.Row="4" Text="{DynamicResource Loc_Ui_Font}" VerticalAlignment="Center" />
+                            <ComboBox x:Name="CmbFont" Grid.Row="4" Grid.Column="1" Grid.ColumnSpan="2" Style="{StaticResource ModernComboBox}" Height="{DynamicResource CtlHeight}" VerticalAlignment="Center" SelectionChanged="CmbFont_SelectionChanged" />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- ================= BOTONES ================= -->
+        <Grid Grid.Row="1" Margin="0,14,0,0">
+            <StackPanel Orientation="Horizontal">
+                <Button Content="{DynamicResource Loc_Ui_CopyThemeCode}" Style="{StaticResource ModernButton}" Height="{DynamicResource CtlHeight}" Padding="12,0" Margin="0,0,8,0" Click="CopyCode_Click"
+                        ToolTip="{DynamicResource Loc_Ui_CopiesYourThemeToTheClipboardToShareOrKe}" />
+                <Button Content="{DynamicResource Loc_Ui_PasteCode}" Style="{StaticResource ModernButton}" Height="{DynamicResource CtlHeight}" Padding="12,0" Margin="0,0,8,0" Click="PasteCode_Click"
+                        ToolTip="{DynamicResource Loc_Ui_AppliesAThemeCopiedWithCopyThemeCode}" />
+                <Button Content="{DynamicResource Loc_Ui_SurpriseMe}" Style="{StaticResource ModernButton}" Height="{DynamicResource CtlHeight}" Padding="12,0" Margin="0,0,8,0" Click="Random_Click"
+                        ToolTip="{DynamicResource Loc_Ui_RandomAccentColors}" />
+                <Button Content="{DynamicResource Loc_Ui_Reset}" Style="{StaticResource ModernButton}" Height="{DynamicResource CtlHeight}" Padding="12,0" Click="Reset_Click"
+                        ToolTip="{DynamicResource Loc_Ui_GoesBackToTheOriginalPokeomniverseLook}" />
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="{DynamicResource Loc_Ui_Cancel}" Style="{StaticResource ModernButton}" Height="{DynamicResource CtlHeight}" Padding="16,0" Margin="0,0,8,0" Click="Cancel_Click" IsCancel="True" />
+                <Button Content="{DynamicResource Loc_Ui_Save}" Style="{StaticResource EmeraldButton}" Height="{DynamicResource CtlHeight}" Padding="18,0" Click="Save_Click" />
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>
