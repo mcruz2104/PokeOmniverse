@@ -122,29 +122,25 @@
         <StackPanel Grid.Row="0" Margin="0,0,0,16">
             <Border x:Name="TopSaveToolbarCard" Style="{StaticResource ModernCard}" Padding="16,12"
                     AllowDrop="True" Drop="TopSaveToolbar_Drop" DragOver="TopSaveToolbar_DragOver" DragLeave="TopSaveToolbar_DragLeave">
-                <Grid>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="Auto" />
-                    </Grid.ColumnDefinitions>
+                <controls:AdaptiveRow LineSpacing="10" Spacing="16">
 
-                    <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,16,0">
-                        <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="{DynamicResource Loc_PkTitle}" FontSize="{DynamicResource FsTitle}" FontFamily="{DynamicResource AppDisplayFont}" FontWeight="Bold" VerticalAlignment="Center" />
+                    <StackPanel VerticalAlignment="Center">
+                        <WrapPanel>
+                            <TextBlock Margin="0,0,12,0" TextWrapping="Wrap" Text="{DynamicResource Loc_PkTitle}" FontSize="{DynamicResource FsTitle}" FontFamily="{DynamicResource AppDisplayFont}" FontWeight="Bold" VerticalAlignment="Center" />
                             <Border Background="{DynamicResource BrushIconBoxBg}" BorderBrush="{DynamicResource BrushBrandPrimary}" BorderThickness="1"
-                                    CornerRadius="{DynamicResource RadiusSmall}" Padding="8,2" Margin="12,0,0,0" VerticalAlignment="Center">
+                                    CornerRadius="{DynamicResource RadiusSmall}" Padding="8,2" Margin="0,0,8,0" VerticalAlignment="Center">
                                 <TextBlock Text="{DynamicResource Loc_PkCoreVer}" FontWeight="Bold" Foreground="{DynamicResource BrushAccentText}" />
                             </Border>
                             <Border x:Name="SaveGameBadge" Background="{DynamicResource BrushBadgeSuccessBg}" BorderBrush="{DynamicResource BrushEmerald}" BorderThickness="1"
-                                    CornerRadius="{DynamicResource RadiusSmall}" Padding="8,2" Margin="8,0,0,0" VerticalAlignment="Center" Visibility="Collapsed">
+                                    CornerRadius="{DynamicResource RadiusSmall}" Padding="8,2" VerticalAlignment="Center" Visibility="Collapsed">
                                 <TextBlock x:Name="SaveGameText" Text="SAV" FontWeight="Bold" Foreground="{DynamicResource BrushEmerald}" />
                             </Border>
-                        </StackPanel>
-                        <TextBlock x:Name="SavePathText" Text="{DynamicResource Loc_DropSaveSub}" Foreground="{DynamicResource BrushTextSecondary}"
-                                   Margin="0,8,0,0" TextTrimming="CharacterEllipsis" />
+                        </WrapPanel>
+                        <controls:FitWidth><TextBlock x:Name="SavePathText" Text="{DynamicResource Loc_DropSaveSub}" Foreground="{DynamicResource BrushTextSecondary}"
+                                   Margin="0,8,0,0" TextTrimming="CharacterEllipsis" /></controls:FitWidth>
                     </StackPanel>
 
-                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                         <Button Style="{StaticResource PkButton}" Click="OpenSaveDialog_Click" Margin="0,0,8,0">
                             <StackPanel Orientation="Horizontal">
                                 <controls:PixelIcon Kind="folder" Margin="0,0,8,0" VerticalAlignment="Center" />
@@ -165,36 +161,36 @@
                             </StackPanel>
                         </Button>
                     </StackPanel>
-                </Grid>
+                </controls:AdaptiveRow>
             </Border>
 
             <!-- Zona para soltar la partida (se oculta al abrir una) -->
             <Border x:Name="SaveDropZoneBorder" Style="{StaticResource ModernCard}" BorderBrush="{DynamicResource BrushBrandPrimary}" BorderThickness="2"
-                    Height="88" Margin="0,16,0,0" Cursor="Hand"
+                    MinHeight="88" Margin="0,16,0,0" Cursor="Hand"
                     AllowDrop="True" Drop="SaveDropZone_Drop" DragOver="SaveDropZone_DragOver" DragLeave="SaveDropZone_DragLeave" MouseDown="SaveDropZone_MouseDown">
-                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
-                    <Border Width="48" Height="48" CornerRadius="{DynamicResource RadiusControl}" Background="{DynamicResource BrushIconBoxBg}"
-                            BorderBrush="{DynamicResource BrushBrandPrimary}" BorderThickness="1" Margin="0,0,16,0">
+                <DockPanel HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,8">
+                    <Border DockPanel.Dock="Left" Width="48" Height="48" CornerRadius="{DynamicResource RadiusControl}" Background="{DynamicResource BrushIconBoxBg}"
+                            BorderBrush="{DynamicResource BrushBrandPrimary}" BorderThickness="1" Margin="0,0,16,0" VerticalAlignment="Center">
                         <controls:PixelIcon Kind="bolt" FontSize="{DynamicResource FsHeader}" HorizontalAlignment="Center" VerticalAlignment="Center" />
                     </Border>
                     <StackPanel VerticalAlignment="Center">
-                        <TextBlock Text="{DynamicResource Loc_DropSaveTitle}" FontSize="{DynamicResource FsTitle}" FontFamily="{DynamicResource AppDisplayFont}" FontWeight="Bold" />
-                        <TextBlock Text="{DynamicResource Loc_DropSaveSub}" Foreground="{DynamicResource BrushTextSecondary}" Margin="0,8,0,0" />
+                        <TextBlock Text="{DynamicResource Loc_DropSaveTitle}" FontSize="{DynamicResource FsTitle}" FontFamily="{DynamicResource AppDisplayFont}" FontWeight="Bold" TextWrapping="Wrap" />
+                        <TextBlock Text="{DynamicResource Loc_DropSaveSub}" Foreground="{DynamicResource BrushTextSecondary}" Margin="0,8,0,0" TextWrapping="Wrap" />
                     </StackPanel>
-                </StackPanel>
+                </DockPanel>
             </Border>
         </StackPanel>
 
         <!-- ═════════════════════ ZONA DE TRABAJO: editor | partida (mitad y mitad) ═════════════════════ -->
         <Grid Grid.Row="1">
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*" MinWidth="500" />
+                <ColumnDefinition Width="*" MinWidth="420" />
                 <ColumnDefinition Width="16" />
-                <ColumnDefinition Width="*" MinWidth="460" />
+                <ColumnDefinition Width="*" MinWidth="340" />
             </Grid.ColumnDefinitions>
 
             <!-- ───────────── EDITOR DEL POKÉMON ───────────── -->
-            <Border Grid.Column="0" Style="{StaticResource ModernCard}" Padding="16">
+            <Border Grid.Column="0" Style="{StaticResource ModernCard}" Padding="16" SizeChanged="EditorCard_SizeChanged">
                 <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto" MinWidth="160" />
@@ -202,13 +198,14 @@
                         <ColumnDefinition Width="*" />
                     </Grid.ColumnDefinitions>
                     <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
                         <RowDefinition Height="*" />
                         <RowDefinition Height="Auto" />
                     </Grid.RowDefinitions>
 
-                    <!-- Columna izquierda: icono grande + pestañas -->
-                    <StackPanel Grid.Column="0" Grid.Row="0">
-                        <Border Width="160" Height="160" Background="{DynamicResource BrushBgDarkest}" BorderBrush="{DynamicResource BrushCardBorder}" BorderThickness="1"
+                    <!-- Columna izquierda: icono grande + pestañas (si el editor es estrecho, van encima del formulario) -->
+                    <DockPanel x:Name="EditorRail" Grid.Column="0" Grid.Row="1">
+                        <Border x:Name="EditorSpriteBox" DockPanel.Dock="Top" Width="160" Height="160" Background="{DynamicResource BrushBgDarkest}" BorderBrush="{DynamicResource BrushCardBorder}" BorderThickness="1"
                                 CornerRadius="{DynamicResource RadiusControl}" Margin="0,0,0,16">
                             <Grid>
                                 <Image x:Name="ImgEditorPokemonSprite" RenderOptions.BitmapScalingMode="NearestNeighbor"
@@ -222,16 +219,19 @@
                             </Grid>
                         </Border>
 
-                        <RadioButton x:Name="TabEditorInicio" Content="{DynamicResource Loc_PkTabMain}" Style="{StaticResource PkRailTab}" IsChecked="True" Checked="EditorTab_Checked" />
-                        <RadioButton x:Name="TabEditorEncuentro" Content="{DynamicResource Loc_PkTabMet}" Style="{StaticResource PkRailTab}" Checked="EditorTab_Checked" />
-                        <RadioButton x:Name="TabEditorEstadisticas" Content="{DynamicResource Loc_PkTabStats}" Style="{StaticResource PkRailTab}" Checked="EditorTab_Checked" />
-                        <RadioButton x:Name="TabEditorMovimiento" Content="{DynamicResource Loc_PkTabMoves}" Style="{StaticResource PkRailTab}" Checked="EditorTab_Checked" />
-                        <RadioButton x:Name="TabEditorCosmetica" Visibility="Collapsed" Content="{DynamicResource Loc_PkTabCosmetics}" Style="{StaticResource PkRailTab}" Checked="EditorTab_Checked" />
-                        <RadioButton x:Name="TabEditorEoVarios" Visibility="Collapsed" Content="{DynamicResource Loc_PkTabOtMisc}" Style="{StaticResource PkRailTab}" Checked="EditorTab_Checked" />
-                    </StackPanel>
+                        <StackPanel x:Name="EditorRailTabs" DockPanel.Dock="Top">
+                            <RadioButton x:Name="TabEditorInicio" Content="{DynamicResource Loc_PkTabMain}" Style="{StaticResource PkRailTab}" IsChecked="True" Checked="EditorTab_Checked" />
+                            <RadioButton x:Name="TabEditorEncuentro" Content="{DynamicResource Loc_PkTabMet}" Style="{StaticResource PkRailTab}" Checked="EditorTab_Checked" />
+                            <RadioButton x:Name="TabEditorEstadisticas" Content="{DynamicResource Loc_PkTabStats}" Style="{StaticResource PkRailTab}" Checked="EditorTab_Checked" />
+                            <RadioButton x:Name="TabEditorMovimiento" Content="{DynamicResource Loc_PkTabMoves}" Style="{StaticResource PkRailTab}" Checked="EditorTab_Checked" />
+                            <RadioButton x:Name="TabEditorCosmetica" Visibility="Collapsed" Content="{DynamicResource Loc_PkTabCosmetics}" Style="{StaticResource PkRailTab}" Checked="EditorTab_Checked" />
+                            <RadioButton x:Name="TabEditorEoVarios" Visibility="Collapsed" Content="{DynamicResource Loc_PkTabOtMisc}" Style="{StaticResource PkRailTab}" Checked="EditorTab_Checked" />
+                        </StackPanel>
+                        <WrapPanel x:Name="EditorTopTabs" VerticalAlignment="Center" />
+                    </DockPanel>
 
                     <!-- Columna derecha: contenido de la pestaña -->
-                    <ScrollViewer Grid.Column="2" Grid.Row="0" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="0,0,8,0">
+                    <ScrollViewer x:Name="EditorFormScroll" Grid.Column="2" Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="0,0,8,0">
                         <StackPanel Grid.IsSharedSizeScope="True">
 
                             <!-- ── INICIO ── -->
@@ -343,11 +343,11 @@
 
                                 <Border Background="{DynamicResource BrushBgDarkest}" BorderBrush="{DynamicResource BrushCardBorder}" BorderThickness="1"
                                         CornerRadius="{DynamicResource RadiusSmall}" Padding="12,8">
-                                    <UniformGrid Rows="1" Columns="3">
-                                        <CheckBox x:Name="ChkIsEgg" Content="{DynamicResource Loc_PkCheckEgg}" VerticalAlignment="Center" />
-                                        <CheckBox x:Name="ChkPokerusInfected" Content="{DynamicResource Loc_PkCheckInfected}" VerticalAlignment="Center" />
-                                        <CheckBox x:Name="ChkPokerusCured" Content="{DynamicResource Loc_PkCheckCured}" VerticalAlignment="Center" />
-                                    </UniformGrid>
+                                    <WrapPanel>
+                                        <CheckBox x:Name="ChkIsEgg" Content="{DynamicResource Loc_PkCheckEgg}" VerticalAlignment="Center" Margin="0,2,20,2" />
+                                        <CheckBox x:Name="ChkPokerusInfected" Content="{DynamicResource Loc_PkCheckInfected}" VerticalAlignment="Center" Margin="0,2,20,2" />
+                                        <CheckBox x:Name="ChkPokerusCured" Content="{DynamicResource Loc_PkCheckCured}" VerticalAlignment="Center" Margin="0,2,0,2" />
+                                    </WrapPanel>
                                 </Border>
                             </StackPanel>
 
@@ -481,37 +481,28 @@
 
                                 <Border Background="{DynamicResource BrushBgDarkest}" BorderBrush="{DynamicResource BrushCardBorder}" BorderThickness="1"
                                         CornerRadius="{DynamicResource RadiusSmall}" Padding="12,8" Margin="0,8,0,0">
-                                    <Grid>
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="*" />
-                                            <ColumnDefinition Width="Auto" />
-                                            <ColumnDefinition Width="Auto" />
-                                        </Grid.ColumnDefinitions>
+                                    <controls:AdaptiveRow MainMinWidth="200" LineSpacing="10" Spacing="16">
                                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                             <TextBlock Text="{DynamicResource Loc_PkTotalEvsPrefix}" Foreground="{DynamicResource BrushTextSecondary}" Margin="0,0,8,0" />
                                             <TextBlock x:Name="TxtTotalEvsDisplay" Text="0 / 510" FontWeight="Bold" Foreground="{DynamicResource BrushEmerald}" />
                                         </StackPanel>
-                                        <Button Grid.Column="1" Content="{DynamicResource Loc_PkBtnMaxIvs}" Style="{StaticResource PkButton}" Margin="8,0,0,0" Click="MaxIVs_Click" />
-                                        <Button Grid.Column="2" Content="{DynamicResource Loc_PkBtnClearEvs}" Style="{StaticResource PkButton}" Margin="8,0,0,0" Click="ClearEVs_Click" />
-                                    </Grid>
+                                        <Button Content="{DynamicResource Loc_PkBtnMaxIvs}" Style="{StaticResource PkButton}" Click="MaxIVs_Click" />
+                                        <Button Content="{DynamicResource Loc_PkBtnClearEvs}" Style="{StaticResource PkButton}" Click="ClearEVs_Click" />
+                                    </controls:AdaptiveRow>
                                 </Border>
                             </StackPanel>
 
                             <!-- ── MOVIMIENTOS ── -->
                             <StackPanel x:Name="PanelEditorMovimiento" Visibility="Collapsed">
-                                <Grid Margin="0,0,0,8">
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*" />
-                                        <ColumnDefinition Width="Auto" />
-                                    </Grid.ColumnDefinitions>
+                                <controls:AdaptiveRow LineSpacing="10" Spacing="16" Margin="0,0,0,8">
                                     <TextBlock Text="{DynamicResource Loc_Ui_Moves2}" Style="{StaticResource PkSection}" VerticalAlignment="Center" Margin="0" />
-                                    <Button Grid.Column="1" Style="{StaticResource PkButton}" Click="ClearMoves_Click" ToolTip="{DynamicResource Loc_PkBtnClearMovesTip}">
+                                    <Button Style="{StaticResource PkButton}" Click="ClearMoves_Click" ToolTip="{DynamicResource Loc_PkBtnClearMovesTip}">
                                         <StackPanel Orientation="Horizontal">
                                             <controls:PixelIcon Kind="broom" Margin="0,0,8,0" VerticalAlignment="Center" />
                                             <TextBlock Text="{DynamicResource Loc_PkBtnClearMoves}" VerticalAlignment="Center" />
                                         </StackPanel>
                                     </Button>
-                                </Grid>
+                                </controls:AdaptiveRow>
 
                                 <Grid Margin="0,0,0,8">
                                     <Grid.ColumnDefinitions>
@@ -642,17 +633,21 @@
                         </StackPanel>
                     </ScrollViewer>
 
-                    <!-- Acciones del editor: siempre a la vista, cuatro botones iguales -->
-                    <UniformGrid Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="3" Rows="1" Columns="4" Margin="0,16,0,0">
-                        <Button x:Name="BtnSetPokemon" Style="{StaticResource EmeraldButton}" Height="{DynamicResource CtlHeight}" Padding="8,0" Margin="0,0,4,0"
-                                Content="{DynamicResource Loc_PkBtnSet}" Click="SetPokemon_Click" IsEnabled="False" />
-                        <Button x:Name="BtnCopyPokemon" Style="{StaticResource PkButton}" Margin="4,0,4,0"
-                                Content="{DynamicResource Loc_PkBtnCopy}" ToolTip="{DynamicResource Loc_PkBtnCopyTip}" Click="CopyPokemon_Click" IsEnabled="False" />
-                        <Button x:Name="BtnPastePokemon" Style="{StaticResource PkButton}" Margin="4,0,4,0"
-                                Content="{DynamicResource Loc_PkBtnPaste}" ToolTip="{DynamicResource Loc_PkBtnPasteTip}" Click="PastePokemon_Click" IsEnabled="False" />
-                        <Button x:Name="BtnDeletePokemon" Style="{StaticResource PkButton}" Margin="4,0,0,0"
-                                Content="{DynamicResource Loc_PkBtnDelete}" Click="DeletePokemon_Click" IsEnabled="False" />
-                    </UniformGrid>
+                    <!-- Acciones del editor: siempre a la vista; cuatro en fila si caben, si no dos filas de dos -->
+                    <controls:FlowColumns Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="3" Margin="0,16,0,0" MinColumnWidth="250" ColumnSpacing="8" RowSpacing="8">
+                        <UniformGrid Rows="1" Columns="2">
+                            <Button x:Name="BtnSetPokemon" Style="{StaticResource EmeraldButton}" Height="{DynamicResource CtlHeight}" Padding="8,0" Margin="0,0,4,0"
+                                    Content="{DynamicResource Loc_PkBtnSet}" Click="SetPokemon_Click" IsEnabled="False" />
+                            <Button x:Name="BtnCopyPokemon" Style="{StaticResource PkButton}" Margin="4,0,0,0"
+                                    Content="{DynamicResource Loc_PkBtnCopy}" ToolTip="{DynamicResource Loc_PkBtnCopyTip}" Click="CopyPokemon_Click" IsEnabled="False" />
+                        </UniformGrid>
+                        <UniformGrid Rows="1" Columns="2">
+                            <Button x:Name="BtnPastePokemon" Style="{StaticResource PkButton}" Margin="0,0,4,0"
+                                    Content="{DynamicResource Loc_PkBtnPaste}" ToolTip="{DynamicResource Loc_PkBtnPasteTip}" Click="PastePokemon_Click" IsEnabled="False" />
+                            <Button x:Name="BtnDeletePokemon" Style="{StaticResource PkButton}" Margin="4,0,0,0"
+                                    Content="{DynamicResource Loc_PkBtnDelete}" Click="DeletePokemon_Click" IsEnabled="False" />
+                        </UniformGrid>
+                    </controls:FlowColumns>
                 </Grid>
             </Border>
 
@@ -682,16 +677,8 @@
                                 <RowDefinition Height="Auto" />
                             </Grid.RowDefinitions>
 
-                            <Grid Grid.Row="0" Margin="0,0,0,8">
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="Auto" />
-                                    <ColumnDefinition Width="Auto" />
-                                    <ColumnDefinition Width="*" />
-                                    <ColumnDefinition Width="Auto" />
-                                    <ColumnDefinition Width="Auto" />
-                                    <ColumnDefinition Width="Auto" />
-                                </Grid.ColumnDefinitions>
-                                <Button Grid.Column="0" Style="{StaticResource PkIconButton}" Margin="0,0,8,0" ToolTip="{DynamicResource Loc_Ui_ReloadBox}" Click="ReloadBox_Click">
+                            <controls:AdaptiveRow MainMinWidth="240" WrappedAlignment="Right" LineSpacing="8" Spacing="12" Grid.Row="0" Margin="0,0,0,8">
+                                <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions><Button Grid.Column="0" Style="{StaticResource PkIconButton}" Margin="0,0,8,0" ToolTip="{DynamicResource Loc_Ui_ReloadBox}" Click="ReloadBox_Click">
                                     <TextBlock Text="⟳" FontFamily="Segoe UI Symbol" HorizontalAlignment="Center" VerticalAlignment="Center" />
                                 </Button>
                                 <Button Grid.Column="1" Style="{StaticResource PkIconButton}" Margin="0,0,8,0" Click="PrevBox_Click"
@@ -704,16 +691,16 @@
                                         ToolTip="{DynamicResource Loc_Ui_NextBoxWhileDraggingAPokMonHoverHereToSw}"
                                         AllowDrop="True" DragEnter="NextBox_DragEnter" DragOver="BoxNavButton_DragOver">
                                     <controls:PixelIcon Kind="right" HorizontalAlignment="Center" VerticalAlignment="Center" />
-                                </Button>
-                                <Button Grid.Column="4" Style="{StaticResource PkIconButton}" Margin="8,0,0,0" ToolTip="{DynamicResource Loc_Ui_SearchPokMon}" Click="SearchPokemon_Click">
+                                </Button></Grid>
+                                <Button Style="{StaticResource PkIconButton}" ToolTip="{DynamicResource Loc_Ui_SearchPokMon}" Click="SearchPokemon_Click">
                                     <controls:PixelIcon Kind="search" HorizontalAlignment="Center" VerticalAlignment="Center" />
                                 </Button>
-                                <Button Grid.Column="5" Style="{StaticResource PkButton}" Margin="8,0,0,0" ToolTip="{DynamicResource Loc_EggLockeTooltip}" Click="OpenEggLocke_Click">
+                                <Button Style="{StaticResource PkButton}" ToolTip="{DynamicResource Loc_EggLockeTooltip}" Click="OpenEggLocke_Click">
                                     <StackPanel Orientation="Horizontal">
                                         <TextBlock controls:PixelText.Text="{DynamicResource Loc_EggLockeBtn}" VerticalAlignment="Center" />
                                     </StackPanel>
                                 </Button>
-                            </Grid>
+                            </controls:AdaptiveRow>
 
                             <!-- 30 huecos (6×5) sobre césped; cada casilla mide los mismos píxeles -->
                             <Border Grid.Row="1" Background="{StaticResource BrushBoxGrassBg}" BorderBrush="{StaticResource BrushBoxSlotBorder}" BorderThickness="2"
@@ -723,18 +710,14 @@
 
                             <Border Grid.Row="2" Background="{DynamicResource BrushBgDarkest}" BorderBrush="{DynamicResource BrushCardBorder}" BorderThickness="1"
                                     CornerRadius="{DynamicResource RadiusSmall}" Padding="12,8" Margin="0,8,0,0">
-                                <Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*" />
-                                        <ColumnDefinition Width="Auto" />
-                                    </Grid.ColumnDefinitions>
+                                <controls:AdaptiveRow MainMinWidth="180" LineSpacing="10" Spacing="16">
                                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                         <TextBlock Text="{DynamicResource Loc_PkSlotPrefix}" Foreground="{DynamicResource BrushTextSecondary}" />
                                         <TextBlock x:Name="TxtSelectedBoxSlotNumber" Text="1" FontWeight="Bold" Foreground="{DynamicResource BrushAccentText}" Margin="0,0,8,0" />
                                         <TextBlock x:Name="TxtSelectedBoxSlotName" Text="{DynamicResource Loc_Ui_Empty}" TextTrimming="CharacterEllipsis" />
                                     </StackPanel>
-                                    <TextBlock Grid.Column="1" Text="{DynamicResource Loc_PkDragHint}" Foreground="{DynamicResource BrushTextMuted}" VerticalAlignment="Center" Margin="16,0,0,0" />
-                                </Grid>
+                                    <TextBlock Text="{DynamicResource Loc_PkDragHint}" Foreground="{DynamicResource BrushTextMuted}" VerticalAlignment="Center" />
+                                </controls:AdaptiveRow>
                             </Border>
                         </Grid>
 

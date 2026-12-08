@@ -3,7 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:controls="clr-namespace:PokeOmniverse.App.Controls"
         Title="Personalizar PokeOmniverse"
-        Height="760" Width="880" MinHeight="520" MinWidth="840"
+        Height="760" Width="880" MinHeight="460" MinWidth="560"
         WindowStartupLocation="CenterOwner"
         ResizeMode="CanResizeWithGrip"
         Foreground="{DynamicResource BrushTextPrimary}"
@@ -52,7 +52,7 @@
                 <Border Style="{StaticResource ModernCard}" Margin="0,0,0,14">
                     <StackPanel>
                         <TextBlock controls:PixelText.Text="{DynamicResource Loc_Ui_Colors}" Style="{StaticResource SectionTitle}" />
-                        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                        <WrapPanel Margin="0,0,0,10">
                             <RadioButton x:Name="RbEditAccent" Style="{StaticResource SubtabRadioButton}" GroupName="ColorTarget" IsChecked="True" Checked="ColorTarget_Checked">
                                 <StackPanel Orientation="Horizontal">
                                     <Ellipse x:Name="DotAccent" Width="12" Height="12" Margin="0,0,6,0" Stroke="{DynamicResource BrushCardBorder}" />
@@ -71,7 +71,7 @@
                                     <TextBlock Text="{DynamicResource Loc_Ui_ConfirmGreen}" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" />
                                 </StackPanel>
                             </RadioButton>
-                        </StackPanel>
+                        </WrapPanel>
 
                         <TextBlock x:Name="TxtColorTargetHint" Style="{StaticResource Hint}" Margin="0,0,0,8" />
                         <CheckBox x:Name="ChkSecondaryAuto" Style="{StaticResource ModernCheckBox}" Content="{DynamicResource Loc_Ui_WorkOutTheSecondaryColorAutomaticallyToM}" Margin="0,0,0,10"
@@ -79,18 +79,15 @@
                         <CheckBox x:Name="ChkSuccessSecondary" Style="{StaticResource ModernCheckBox}" Content="{DynamicResource Loc_Ui_UseMySecondaryColorInsteadOfGreenSaveSet}" Margin="0,0,0,10"
                                   Checked="ChkSuccessSecondary_Changed" Unchecked="ChkSuccessSecondary_Changed" />
 
-                        <Grid>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="Auto" />
-                                <ColumnDefinition Width="*" />
-                            </Grid.ColumnDefinitions>
-                            <controls:ColorPicker x:Name="Picker" Grid.Column="0" />
-                            <StackPanel Grid.Column="1" Margin="22,40,0,0">
+                        <!-- Selector y colores rápidos: uno al lado del otro si caben; si no, uno debajo del otro -->
+                        <controls:AdaptiveRow Spacing="22" LineSpacing="14" MainMinWidth="300">
+                            <StackPanel Margin="0,8,0,0">
                                 <TextBlock Text="{DynamicResource Loc_Ui_QuickColors}" FontWeight="SemiBold" FontSize="{DynamicResource FsBody}" Margin="0,0,0,8" />
                                 <WrapPanel x:Name="SwatchPanel" />
                                 <TextBlock Text="{DynamicResource Loc_Ui_HoverToSeeTheNameClickToApplyItToTheColo}" Style="{StaticResource Hint}" Margin="0,8,0,0" />
                             </StackPanel>
-                        </Grid>
+                            <controls:ColorPicker x:Name="Picker" VerticalAlignment="Top" />
+                        </controls:AdaptiveRow>
                     </StackPanel>
                 </Border>
 
@@ -98,38 +95,62 @@
                 <Border Style="{StaticResource ModernCard}" Margin="0,0,0,4">
                     <StackPanel>
                         <TextBlock controls:PixelText.Text="{DynamicResource Loc_Ui_FineTuning}" Style="{StaticResource SectionTitle}" />
-                        <Grid>
+                        <!-- Etiqueta | barra | valor. Las filas crecen con la letra y las etiquetas largas
+                             pasan a dos líneas en vez de pisar la barra. -->
+                        <Grid x:Name="FineGrid">
+                            <Grid.Resources>
+                                <Style x:Key="FineLabel" TargetType="TextBlock">
+                                    <Setter Property="VerticalAlignment" Value="Center" />
+                                    <Setter Property="TextWrapping" Value="Wrap" />
+                                    <Setter Property="MaxWidth" Value="220" />
+                                    <Setter Property="Margin" Value="0,6,16,6" />
+                                </Style>
+                                <Style x:Key="FineValue" TargetType="TextBlock">
+                                    <Setter Property="HorizontalAlignment" Value="Right" />
+                                    <Setter Property="VerticalAlignment" Value="Center" />
+                                    <Setter Property="Margin" Value="12,0,0,0" />
+                                    <Setter Property="Foreground" Value="{DynamicResource BrushTextSecondary}" />
+                                </Style>
+                            </Grid.Resources>
                             <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="170" />
-                                <ColumnDefinition Width="*" />
-                                <ColumnDefinition Width="60" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" MinWidth="120" />
+                                <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
                             <Grid.RowDefinitions>
-                                <RowDefinition Height="38" />
-                                <RowDefinition Height="38" />
-                                <RowDefinition Height="38" />
-                                <RowDefinition Height="38" />
-                                <RowDefinition Height="42" />
+                                <RowDefinition Height="Auto" MinHeight="38" />
+                                <RowDefinition Height="Auto" MinHeight="38" />
+                                <RowDefinition Height="Auto" MinHeight="38" />
+                                <RowDefinition Height="Auto" MinHeight="38" />
+                                <RowDefinition Height="Auto" MinHeight="44" />
+                                <RowDefinition Height="Auto" MinHeight="38" />
+                                <RowDefinition Height="Auto" />
                             </Grid.RowDefinitions>
 
-                            <TextBlock Grid.Row="0" Text="{DynamicResource Loc_Ui_BackgroundTint}" VerticalAlignment="Center" ToolTip="{DynamicResource Loc_Ui_TintsBackgroundsAndCardsWithTheMainColor}" />
+                            <TextBlock Grid.Row="0" Text="{DynamicResource Loc_Ui_BackgroundTint}" Style="{StaticResource FineLabel}" ToolTip="{DynamicResource Loc_Ui_TintsBackgroundsAndCardsWithTheMainColor}" />
                             <Slider x:Name="SldTint" Grid.Row="0" Grid.Column="1" Style="{StaticResource ModernSlider}" Minimum="0" Maximum="35" VerticalAlignment="Center" ValueChanged="Slider_ValueChanged" IsMoveToPointEnabled="True" />
-                            <TextBlock x:Name="TxtTint" Grid.Row="0" Grid.Column="2" HorizontalAlignment="Right" VerticalAlignment="Center" Foreground="{DynamicResource BrushTextSecondary}" />
+                            <TextBlock x:Name="TxtTint" Grid.Row="0" Grid.Column="2" Style="{StaticResource FineValue}" />
 
-                            <TextBlock Grid.Row="1" Text="{DynamicResource Loc_Ui_HeaderGlow}" VerticalAlignment="Center" ToolTip="{DynamicResource Loc_Ui_ColorGradientOfTheTopBar}" />
+                            <TextBlock Grid.Row="1" Text="{DynamicResource Loc_Ui_HeaderGlow}" Style="{StaticResource FineLabel}" ToolTip="{DynamicResource Loc_Ui_ColorGradientOfTheTopBar}" />
                             <Slider x:Name="SldGlow" Grid.Row="1" Grid.Column="1" Style="{StaticResource ModernSlider}" Minimum="0" Maximum="100" VerticalAlignment="Center" ValueChanged="Slider_ValueChanged" IsMoveToPointEnabled="True" />
-                            <TextBlock x:Name="TxtGlow" Grid.Row="1" Grid.Column="2" HorizontalAlignment="Right" VerticalAlignment="Center" Foreground="{DynamicResource BrushTextSecondary}" />
+                            <TextBlock x:Name="TxtGlow" Grid.Row="1" Grid.Column="2" Style="{StaticResource FineValue}" />
 
-                            <TextBlock Grid.Row="2" Text="{DynamicResource Loc_Ui_InterfaceSize}" VerticalAlignment="Center" ToolTip="{DynamicResource Loc_Ui_EnlargesOrShrinksTheWholeMainWindow}" />
+                            <TextBlock Grid.Row="2" Text="{DynamicResource Loc_Ui_InterfaceSize}" Style="{StaticResource FineLabel}" ToolTip="{DynamicResource Loc_Ui_EnlargesOrShrinksTheWholeMainWindow}" />
                             <Slider x:Name="SldScale" Grid.Row="2" Grid.Column="1" Style="{StaticResource ModernSlider}" Minimum="80" Maximum="140" TickFrequency="5" IsSnapToTickEnabled="True" VerticalAlignment="Center" ValueChanged="Slider_ValueChanged" IsMoveToPointEnabled="True" />
-                            <TextBlock x:Name="TxtScale" Grid.Row="2" Grid.Column="2" HorizontalAlignment="Right" VerticalAlignment="Center" Foreground="{DynamicResource BrushTextSecondary}" />
+                            <TextBlock x:Name="TxtScale" Grid.Row="2" Grid.Column="2" Style="{StaticResource FineValue}" />
 
-                            <TextBlock Grid.Row="3" Text="{DynamicResource Loc_Ui_CornerRounding}" VerticalAlignment="Center" ToolTip="{DynamicResource Loc_Ui_FromSquareCorners0ToVeryRounded200}" />
+                            <TextBlock Grid.Row="3" Text="{DynamicResource Loc_Ui_CornerRounding}" Style="{StaticResource FineLabel}" ToolTip="{DynamicResource Loc_Ui_FromSquareCorners0ToVeryRounded200}" />
                             <Slider x:Name="SldRound" Grid.Row="3" Grid.Column="1" Style="{StaticResource ModernSlider}" Minimum="0" Maximum="200" TickFrequency="10" IsSnapToTickEnabled="True" VerticalAlignment="Center" ValueChanged="Slider_ValueChanged" IsMoveToPointEnabled="True" />
-                            <TextBlock x:Name="TxtRound" Grid.Row="3" Grid.Column="2" HorizontalAlignment="Right" VerticalAlignment="Center" Foreground="{DynamicResource BrushTextSecondary}" />
+                            <TextBlock x:Name="TxtRound" Grid.Row="3" Grid.Column="2" Style="{StaticResource FineValue}" />
 
-                            <TextBlock Grid.Row="4" Text="{DynamicResource Loc_Ui_Font}" VerticalAlignment="Center" />
+                            <TextBlock Grid.Row="4" Text="{DynamicResource Loc_Ui_Font}" Style="{StaticResource FineLabel}" />
                             <ComboBox x:Name="CmbFont" Grid.Row="4" Grid.Column="1" Grid.ColumnSpan="2" Style="{StaticResource ModernComboBox}" Height="{DynamicResource CtlHeight}" VerticalAlignment="Center" SelectionChanged="CmbFont_SelectionChanged" />
+
+                            <TextBlock Grid.Row="5" Text="{DynamicResource Loc_Ui_TextSize}" Style="{StaticResource FineLabel}" ToolTip="{DynamicResource Loc_Ui_TextSizeTip}" />
+                            <Slider x:Name="SldFontSize" Grid.Row="5" Grid.Column="1" Style="{StaticResource ModernSlider}" Minimum="70" Maximum="160" TickFrequency="5" IsSnapToTickEnabled="True" VerticalAlignment="Center" ValueChanged="Slider_ValueChanged" IsMoveToPointEnabled="True"
+                                    ToolTip="{DynamicResource Loc_Ui_TextSizeTip}" />
+                            <TextBlock x:Name="TxtFontSize" Grid.Row="5" Grid.Column="2" Style="{StaticResource FineValue}" />
+                            <TextBlock x:Name="TxtFontInfo" Grid.Row="6" Grid.Column="1" Grid.ColumnSpan="2" Style="{StaticResource Hint}" Margin="0,0,0,4" />
                         </Grid>
                     </StackPanel>
                 </Border>
@@ -137,21 +158,20 @@
         </ScrollViewer>
 
         <!-- ================= BOTONES ================= -->
-        <Grid Grid.Row="1" Margin="0,14,0,0">
-            <StackPanel Orientation="Horizontal">
-                <Button Content="{DynamicResource Loc_Ui_CopyThemeCode}" Style="{StaticResource ModernButton}" Height="{DynamicResource CtlHeight}" Padding="12,0" Margin="0,0,8,0" Click="CopyCode_Click"
+        <!-- Si no cabe todo en una línea, Cancelar y Guardar bajan a la derecha y el resto se reparte en líneas. -->
+        <controls:AdaptiveRow Grid.Row="1" Margin="0,11,0,0" Spacing="8" LineSpacing="2" WrappedAlignment="Right">
+            <WrapPanel>
+                <Button Content="{DynamicResource Loc_Ui_CopyThemeCode}" Style="{StaticResource ModernButton}" Height="{DynamicResource CtlHeight}" Padding="12,0" Margin="0,3,8,3" Click="CopyCode_Click"
                         ToolTip="{DynamicResource Loc_Ui_CopiesYourThemeToTheClipboardToShareOrKe}" />
-                <Button Content="{DynamicResource Loc_Ui_PasteCode}" Style="{StaticResource ModernButton}" Height="{DynamicResource CtlHeight}" Padding="12,0" Margin="0,0,8,0" Click="PasteCode_Click"
+                <Button Content="{DynamicResource Loc_Ui_PasteCode}" Style="{StaticResource ModernButton}" Height="{DynamicResource CtlHeight}" Padding="12,0" Margin="0,3,8,3" Click="PasteCode_Click"
                         ToolTip="{DynamicResource Loc_Ui_AppliesAThemeCopiedWithCopyThemeCode}" />
-                <Button Content="{DynamicResource Loc_Ui_SurpriseMe}" Style="{StaticResource ModernButton}" Height="{DynamicResource CtlHeight}" Padding="12,0" Margin="0,0,8,0" Click="Random_Click"
+                <Button Content="{DynamicResource Loc_Ui_SurpriseMe}" Style="{StaticResource ModernButton}" Height="{DynamicResource CtlHeight}" Padding="12,0" Margin="0,3,8,3" Click="Random_Click"
                         ToolTip="{DynamicResource Loc_Ui_RandomAccentColors}" />
-                <Button Content="{DynamicResource Loc_Ui_Reset}" Style="{StaticResource ModernButton}" Height="{DynamicResource CtlHeight}" Padding="12,0" Click="Reset_Click"
+                <Button Content="{DynamicResource Loc_Ui_Reset}" Style="{StaticResource ModernButton}" Height="{DynamicResource CtlHeight}" Padding="12,0" Margin="0,3,0,3" Click="Reset_Click"
                         ToolTip="{DynamicResource Loc_Ui_GoesBackToTheOriginalPokeomniverseLook}" />
-            </StackPanel>
-            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                <Button Content="{DynamicResource Loc_Ui_Cancel}" Style="{StaticResource ModernButton}" Height="{DynamicResource CtlHeight}" Padding="16,0" Margin="0,0,8,0" Click="Cancel_Click" IsCancel="True" />
-                <Button Content="{DynamicResource Loc_Ui_Save}" Style="{StaticResource EmeraldButton}" Height="{DynamicResource CtlHeight}" Padding="18,0" Click="Save_Click" />
-            </StackPanel>
-        </Grid>
+            </WrapPanel>
+            <Button Content="{DynamicResource Loc_Ui_Cancel}" Style="{StaticResource ModernButton}" Height="{DynamicResource CtlHeight}" Padding="16,0" Margin="0,3" Click="Cancel_Click" IsCancel="True" />
+            <Button Content="{DynamicResource Loc_Ui_Save}" Style="{StaticResource EmeraldButton}" Height="{DynamicResource CtlHeight}" Padding="18,0" Margin="0,3" Click="Save_Click" />
+        </controls:AdaptiveRow>
     </Grid>
 </Window>

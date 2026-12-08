@@ -615,6 +615,11 @@ public class LocalizationService
         Add("Loc_Ui_BaseTotal", "TOTAL BASE", "BASE TOTAL");
         Add("Loc_Ui_BaseTotalBst", "TOTAL BASE (BST)", "BASE TOTAL (BST)");
         Add("Loc_Ui_InterfaceSize", "Tamaño de la interfaz", "Interface size");
+        Add("Loc_Ui_TextSize", "Tamaño de la letra", "Text size");
+        Add("Loc_Ui_TextSizeTip", "Agranda o achica solo el texto. Con las fuentes pixel, los tamaños marcados como «nítida» se ven sin bordes irregulares.", "Makes only the text bigger or smaller. With pixel fonts, sizes marked “sharp” have no uneven edges.");
+        Add("Loc_Ui_Sharp", "nítida", "sharp");
+        Add("Loc_Ui_PixelFonts", "Fuentes pixel", "Pixel fonts");
+        Add("Loc_Ui_WindowsFonts", "Fuentes de Windows", "Windows fonts");
         Add("Loc_Ui_BackgroundTint", "Tinte del fondo", "Background tint");
         Add("Loc_Ui_Type", "Tipo", "Type");
         Add("Loc_Ui_TintsBackgroundsAndCardsWithTheMainColor", "Tiñe fondos y tarjetas con el color principal", "Tints backgrounds and cards with the main color");

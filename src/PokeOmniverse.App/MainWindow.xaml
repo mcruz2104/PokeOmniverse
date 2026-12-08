@@ -28,21 +28,17 @@
         Background="{DynamicResource BrushBgMain}">
     <Grid x:Name="RootGrid" LayoutTransform="{DynamicResource AppUiScale}">
         <Grid.RowDefinitions>
-            <RowDefinition Height="64" />
+            <RowDefinition Height="Auto" MinHeight="64" />
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
         <!-- Top Header Bar -->
-        <Border x:Name="HeaderBar" Grid.Row="0" Background="{DynamicResource BrushHeaderGradient}" BorderBrush="{DynamicResource BrushCardBorder}" BorderThickness="0,0,0,1" Padding="24,0">
-            <Grid VerticalAlignment="Center">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="Auto" />
-                    <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="Auto" />
-                </Grid.ColumnDefinitions>
+        <Border x:Name="HeaderBar" Grid.Row="0" Background="{DynamicResource BrushHeaderGradient}" BorderBrush="{DynamicResource BrushCardBorder}" BorderThickness="0,0,0,1" Padding="24,8">
+            <!-- Logo y título a la izquierda, botones a la derecha; si no caben, los botones bajan de línea -->
+            <controls:AdaptiveRow VerticalAlignment="Center" Spacing="16" LineSpacing="8" WrappedAlignment="Right">
 
                 <!-- Brand Logo & Title -->
-                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                     <Border x:Name="AppLogoContainer" Width="38" Height="38" CornerRadius="19" Background="Transparent" BorderBrush="{DynamicResource BrushCardBorder}" BorderThickness="1" Margin="0,0,14,0" VerticalAlignment="Center" MouseLeftButtonDown="AppLogoContainer_MouseLeftButtonDown">
                         <Image Source="/Assets/logo.png" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality" />
                     </Border>
@@ -56,7 +52,7 @@
                 </StackPanel>
 
                 <!-- Header Right Controls -->
-                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                     <!-- Language Toggle Button -->
                     <Button x:Name="BtnToggleLanguage" Click="BtnToggleLanguage_Click" Style="{StaticResource ModernButton}" Margin="0,0,10,0" Padding="12,6">
                         <StackPanel Orientation="Horizontal">
@@ -79,13 +75,13 @@
                         </StackPanel>
                     </Border>
                 </StackPanel>
-            </Grid>
+            </controls:AdaptiveRow>
         </Border>
 
         <!-- Main Workspace Area -->
         <Grid Grid.Row="1">
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="Auto" MinWidth="232" />
+                <ColumnDefinition x:Name="SidebarColumn" Width="Auto" MinWidth="232" />
                 <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
 
@@ -98,80 +94,81 @@
                         <RowDefinition Height="Auto" />
                     </Grid.RowDefinitions>
 
-                    <TextBlock Grid.Row="0" Text="POKEOMNIVERSE" FontSize="{DynamicResource FsSmall}" FontWeight="Bold" Foreground="{DynamicResource BrushTextMuted}" Margin="12,0,0,10" />
+                    <TextBlock Grid.Row="0" Text="POKEOMNIVERSE" TextTrimming="CharacterEllipsis" FontSize="{DynamicResource FsSmall}" FontWeight="Bold" Foreground="{DynamicResource BrushTextMuted}" Margin="12,0,0,10" />
 
                     <!-- Tab RadioButtons -->
                     <StackPanel Grid.Row="1">
                         <RadioButton x:Name="NavDashboard" Style="{StaticResource NavRadioButton}" IsChecked="True" Checked="NavDashboard_Checked">
-                            <StackPanel Orientation="Horizontal">
+                            <DockPanel>
                                 <controls:PixelIcon Kind="home" FontSize="{DynamicResource FsBody}" Foreground="{DynamicResource BrushBrandPrimary}" Margin="0,0,8,0" VerticalAlignment="Center" />
-                                <TextBlock Text="{DynamicResource Loc_NavDashboard}" />
-                            </StackPanel>
+                                <TextBlock Text="{DynamicResource Loc_NavDashboard}" TextTrimming="CharacterEllipsis" />
+                            </DockPanel>
                         </RadioButton>
 
                         <RadioButton x:Name="NavExplorer" Style="{StaticResource NavRadioButton}" Checked="NavExplorer_Checked">
-                            <StackPanel Orientation="Horizontal">
+                            <DockPanel>
                                 <controls:PixelIcon Kind="route" FontSize="{DynamicResource FsBody}" Foreground="{DynamicResource BrushBrandPrimary}" Margin="0,0,8,0" VerticalAlignment="Center" />
-                                <TextBlock Text="{DynamicResource Loc_NavExplorer}" />
-                            </StackPanel>
+                                <TextBlock Text="{DynamicResource Loc_NavExplorer}" TextTrimming="CharacterEllipsis" />
+                            </DockPanel>
                         </RadioButton>
 
                         <RadioButton x:Name="NavPokedex" Style="{StaticResource NavRadioButton}" Checked="NavPokedex_Checked">
-                            <StackPanel Orientation="Horizontal">
+                            <DockPanel>
                                 <controls:PixelIcon Kind="book" FontSize="{DynamicResource FsBody}" Foreground="{DynamicResource BrushBrandPrimary}" Margin="0,0,8,0" VerticalAlignment="Center" />
-                                <TextBlock Text="{DynamicResource Loc_NavPokedex}" />
-                            </StackPanel>
+                                <TextBlock Text="{DynamicResource Loc_NavPokedex}" TextTrimming="CharacterEllipsis" />
+                            </DockPanel>
                         </RadioButton>
 
                         <RadioButton x:Name="NavShopExplorer" Style="{StaticResource NavRadioButton}" Checked="NavShopExplorer_Checked">
-                            <StackPanel Orientation="Horizontal">
+                            <DockPanel>
                                 <controls:PixelIcon Kind="shop" FontSize="{DynamicResource FsBody}" Foreground="{DynamicResource BrushBrandPrimary}" Margin="0,0,8,0" VerticalAlignment="Center" />
-                                <TextBlock Text="{DynamicResource Loc_NavShopExplorer}" />
-                            </StackPanel>
+                                <TextBlock Text="{DynamicResource Loc_NavShopExplorer}" TextTrimming="CharacterEllipsis" />
+                            </DockPanel>
                         </RadioButton>
 
                         <RadioButton x:Name="NavWikidex" Style="{StaticResource NavRadioButton}" Checked="NavWikidex_Checked">
-                            <StackPanel Orientation="Horizontal">
+                            <DockPanel>
                                 <controls:PixelIcon Kind="books" FontSize="{DynamicResource FsBody}" Foreground="{DynamicResource BrushBrandPrimary}" Margin="0,0,8,0" VerticalAlignment="Center" />
-                                <TextBlock Text="{DynamicResource Loc_NavWikidex}" />
-                            </StackPanel>
+                                <TextBlock Text="{DynamicResource Loc_NavWikidex}" TextTrimming="CharacterEllipsis" />
+                            </DockPanel>
                         </RadioButton>
 
                         <RadioButton x:Name="NavRandomizer" Style="{StaticResource NavRadioButton}" Checked="NavRandomizer_Checked">
-                            <StackPanel Orientation="Horizontal">
+                            <DockPanel>
                                 <controls:PixelIcon Kind="dice" FontSize="{DynamicResource FsBody}" Foreground="{DynamicResource BrushBrandPrimary}" Margin="0,0,8,0" VerticalAlignment="Center" />
-                                <TextBlock Text="{DynamicResource Loc_NavRandomizer}" />
-                            </StackPanel>
+                                <TextBlock Text="{DynamicResource Loc_NavRandomizer}" TextTrimming="CharacterEllipsis" />
+                            </DockPanel>
                         </RadioButton>
 
                         <RadioButton x:Name="NavPkHax" Style="{StaticResource NavRadioButton}" Checked="NavPkHax_Checked">
-                            <StackPanel Orientation="Horizontal">
+                            <DockPanel>
                                 <controls:PixelIcon Kind="save" FontSize="{DynamicResource FsBody}" Foreground="{DynamicResource BrushBrandPrimary}" Margin="0,0,8,0" VerticalAlignment="Center" />
-                                <TextBlock Text="{DynamicResource Loc_NavPkHax}" />
-                            </StackPanel>
+                                <TextBlock Text="{DynamicResource Loc_NavPkHax}" TextTrimming="CharacterEllipsis" />
+                            </DockPanel>
                         </RadioButton>
 
                         <RadioButton x:Name="NavLogs" Style="{StaticResource NavRadioButton}" Checked="NavLogs_Checked">
-                            <StackPanel Orientation="Horizontal">
+                            <DockPanel>
                                 <controls:PixelIcon Kind="terminal" FontSize="{DynamicResource FsBody}" Foreground="{DynamicResource BrushBrandPrimary}" Margin="0,0,8,0" VerticalAlignment="Center" />
-                                <TextBlock Text="{DynamicResource Loc_NavLogs}" />
-                            </StackPanel>
+                                <TextBlock Text="{DynamicResource Loc_NavLogs}" TextTrimming="CharacterEllipsis" />
+                            </DockPanel>
                         </RadioButton>
                     </StackPanel>
 
                     <!-- Bottom Quick Info Card -->
                     <Border x:Name="SidebarInfoCard" Grid.Row="2" Background="{DynamicResource BrushCardBg}" BorderBrush="{DynamicResource BrushCardBorder}" BorderThickness="1" CornerRadius="10" Padding="12">
                         <StackPanel>
-                            <TextBlock Text="{DynamicResource Loc_EngineOnline}" FontSize="{DynamicResource FsSmall}" FontWeight="Bold" Foreground="{DynamicResource BrushBrandSecondary}" />
-                            <TextBlock Text="{DynamicResource Loc_EngineSub}" FontSize="{DynamicResource FsBody}" Foreground="{DynamicResource BrushTextSecondary}" Margin="0,2,0,0" />
-                            <TextBlock Text="100% .NET 10" FontSize="{DynamicResource FsBody}" Foreground="{DynamicResource BrushEmerald}" />
+                            <TextBlock Text="{DynamicResource Loc_EngineOnline}" TextTrimming="CharacterEllipsis" FontSize="{DynamicResource FsSmall}" FontWeight="Bold" Foreground="{DynamicResource BrushBrandSecondary}" />
+                            <TextBlock Text="{DynamicResource Loc_EngineSub}" TextTrimming="CharacterEllipsis" FontSize="{DynamicResource FsBody}" Foreground="{DynamicResource BrushTextSecondary}" Margin="0,2,0,0" />
+                            <TextBlock Text="100% .NET 10" TextTrimming="CharacterEllipsis" FontSize="{DynamicResource FsBody}" Foreground="{DynamicResource BrushEmerald}" />
                         </StackPanel>
                     </Border>
                 </Grid>
             </Border>
 
             <!-- Right Dynamic View Host -->
-            <Grid Grid.Column="1" Background="{DynamicResource BrushBgMain}">
+            <controls:MinWidthScrollViewer Grid.Column="1" MinContentWidth="600" Focusable="False">
+            <Grid Background="{DynamicResource BrushBgMain}">
                 <views:DashboardView x:Name="ViewDashboard" Visibility="Visible" />
                 <views:ExplorerView x:Name="ViewExplorer" Visibility="Collapsed" />
                 <views:RomPokedexView x:Name="ViewPokedex" Visibility="Collapsed" />
@@ -192,6 +189,7 @@
                     </StackPanel>
                 </Border>
             </Grid>
+            </controls:MinWidthScrollViewer>
         </Grid>
     </Grid>
 </Window>

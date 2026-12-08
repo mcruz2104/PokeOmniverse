@@ -2,7 +2,7 @@
 
 Aplicación de escritorio para Windows que junta en un solo sitio todo lo necesario para preparar una partida
 de Pokémon: explorar la ROM, randomizarla, editarla y retocar la partida guardada.
-Interfaz en español e inglés, con estética pixel y temas de color personalizables.
+Interfaz en español e inglés, con estética pixel, temas de color personalizables, varias fuentes pixeladas y tamaño de letra ajustable. Se adapta a ventanas pequeñas.
 
 ## Qué hace
 
@@ -74,6 +74,7 @@ La configuración (carpetas de ROMs, ruta de Java, idioma y aspecto) se guarda s
 - [LibHac](https://github.com/Thealexbarney/LibHac)
 - Iconos de Pokémon y tipos de [Pokémon Showdown](https://pokemonshowdown.com/) y [PokéSprite](https://github.com/msikma/pokesprite)
 - Fuente Pixel Operator de Jayvee Enaguas (CC0)
+- Fuentes Press Start 2P, VT323, Pixelify Sans y Silkscreen (SIL Open Font License 1.1; las licencias están en `src/PokeOmniverse.App/Assets/Fonts`)
 
 ## Licencia
 

@@ -13,10 +13,10 @@
         </Grid.RowDefinitions>
 
         <!-- Header -->
-        <Grid Grid.Row="0" Margin="0,0,0,16">
+        <controls:AdaptiveRow WrappedAlignment="Right" LineSpacing="8" Spacing="12" Grid.Row="0" Margin="0,0,0,16">
             <StackPanel VerticalAlignment="Center">
-                <TextBlock Text="{DynamicResource Loc_LogsTitle}" FontSize="{DynamicResource FsHeader}" FontFamily="{DynamicResource AppDisplayFont}" FontWeight="Bold" Foreground="{DynamicResource BrushTextPrimary}" />
-                <TextBlock Text="{DynamicResource Loc_Ui_LiveLogOfRomDetectionCitraSavesAndRandom}" FontSize="{DynamicResource FsBody}" Foreground="{DynamicResource BrushTextSecondary}" Margin="0,4,0,0" />
+                <TextBlock TextWrapping="Wrap" Text="{DynamicResource Loc_LogsTitle}" FontSize="{DynamicResource FsHeader}" FontFamily="{DynamicResource AppDisplayFont}" FontWeight="Bold" Foreground="{DynamicResource BrushTextPrimary}" />
+                <controls:FitWidth><TextBlock TextWrapping="Wrap" Text="{DynamicResource Loc_Ui_LiveLogOfRomDetectionCitraSavesAndRandom}" FontSize="{DynamicResource FsBody}" Foreground="{DynamicResource BrushTextSecondary}" Margin="0,4,0,0" /></controls:FitWidth>
             </StackPanel>
 
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
@@ -33,7 +33,7 @@
                     </StackPanel>
                 </Button>
             </StackPanel>
-        </Grid>
+        </controls:AdaptiveRow>
 
         <!-- Console Log Terminal -->
         <Border Grid.Row="1" Style="{StaticResource ModernCard}" Background="{DynamicResource BrushCardBg}" Padding="14">

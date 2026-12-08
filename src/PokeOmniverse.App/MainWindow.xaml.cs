@@ -125,12 +125,14 @@ public partial class MainWindow : Window
         // RootGrid ya está escalado por AppUiScale: su tamaño sin escalar es el de la ventana.
         double s = ThemeService.Instance.Current.UiScale;
         ThemeService.Instance.SetViewport(RootGrid.ActualWidth * s, RootGrid.ActualHeight * s);
+        // Con letra muy grande el menú lateral no puede comerse la ventana: como mucho un 28 %.
+        SidebarBorder.MaxWidth = Math.Max(SidebarColumn.MinWidth, RootGrid.ActualWidth * 0.28);
     }
 
     /// <summary>En ventana pequeña: menos márgenes y fuera lo que no aporta.</summary>
     private void ApplyCompactLayout(bool compact)
     {
-        HeaderBar.Padding = new Thickness(compact ? 14 : 24, 0, compact ? 14 : 24, 0);
+        HeaderBar.Padding = new Thickness(compact ? 14 : 24, 8, compact ? 14 : 24, 8);
         HeaderTechBadge.Visibility = compact ? Visibility.Collapsed : Visibility.Visible;
         HeaderSubtitle.Visibility = compact ? Visibility.Collapsed : Visibility.Visible;
         SidebarBorder.Padding = compact ? new Thickness(10, 12, 10, 12) : new Thickness(14, 18, 14, 18);

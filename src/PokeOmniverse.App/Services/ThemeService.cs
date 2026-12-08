@@ -151,19 +151,31 @@ public class ThemeService
     // En ventana, el texto normal (Pixel Operator, rejilla de 16) va un 25 % más grande: a 1:1 se quedaba pequeño.
     private const double BodyBoost = 1.25;
 
+    /// <summary>Tamaño del texto normal ahora mismo, en píxeles de pantalla.</summary>
+    public double BodyPixels { get; private set; }
+
+    /// <summary>True si el texto normal es una fuente pixel a un tamaño en el que se ve nítida.</summary>
+    public bool BodyIsCrisp { get; private set; }
+
+    /// <summary>Valores de "Tamaño de la letra" (en %, de 5 en 5) con los que el texto normal se ve nítido.</summary>
+    public IReadOnlyList<int> CrispTextPercents { get; private set; } = Array.Empty<int>();
+
     private void ApplyTypeScale(ResourceDictionary res)
     {
-        bool pixel = Array.Exists(AppFonts.Bundled, f => string.Equals(f, Current.FontFamily, StringComparison.OrdinalIgnoreCase));
+        var bundled = AppFonts.Find(Current.FontFamily);
+        bool grid = bundled is { IsGrid: true };
         double device = _dpi * Current.UiScale;
-        string key = $"{pixel}|{device:F3}|{_compact}|{Current.FontFamily}";
+        double scale = Current.FontScale;
+        string key = $"{Current.FontFamily}|{device:F3}|{_compact}|{scale:F2}";
         if (_typeKey == key) return;
         _typeKey = key;
 
         double body, title, header, hero;
         FontFamily bodyFont = AppFonts.Create(Current.FontFamily);
         FontFamily displayFont = bodyFont;
+        var bodyBundled = bundled;
         bool wide = string.Equals(Current.FontFamily, AppFonts.Pixel8, StringComparison.OrdinalIgnoreCase);
-        if (pixel && _compact && wide)
+        if (grid && _compact && wide)
         {
             // Texto: Pixel Operator (rejilla de 16 unidades) a m píxeles de pantalla por píxel.
             // Títulos: Pixel Operator 8 (rejilla de 8) a 2m, 2m+1 y 2m+2.
@@ -174,17 +186,25 @@ public class ThemeService
             header = (2 * m + 1) * unit;
             hero = (2 * m + 2) * unit;
             bodyFont = AppFonts.Create(AppFonts.Pixel);
+            bodyBundled = AppFonts.Find(AppFonts.Pixel);
         }
-        else if (pixel)
+        else if (grid)
         {
-            // Las Pixel Operator están dibujadas en una rejilla de 8 unidades por em.
-            // k = píxeles de pantalla por píxel de la letra para el texto normal (~13 px lógicos).
-            int k = Math.Max(1, (int)Math.Round(13 * device / 8, MidpointRounding.AwayFromZero));
-            double unit = 8 / device;
+            // k = píxeles de pantalla por escalón para el texto normal (el de la Pixel Operator
+            // es de ~13 px lógicos); los títulos van uno, dos y tres escalones más arriba.
+            double step = bundled!.Step;
+            int k = Math.Max(1, (int)Math.Round(bundled.BodyTarget * device / step, MidpointRounding.AwayFromZero));
+            double unit = step / device;
             body = k * unit;
             title = (k + 1) * unit;
             header = (k + 2) * unit;
             hero = (k + 3) * unit;
+        }
+        else if (bundled != null)
+        {
+            // Fuente pixel sin rejilla exacta (VT323, Pixelify Sans): mismas proporciones que las normales.
+            body = bundled.BodyTarget * (_compact ? 12.0 / 13 : 1);
+            title = body * 17 / 13; header = body * 21 / 13; hero = body * 28 / 13;
         }
         else if (_compact)
         {
@@ -195,12 +215,30 @@ public class ThemeService
             body = 13; title = 17; header = 21; hero = 28;
         }
 
+        // "Tamaño de la letra" de Personalizar: multiplica todo, redondeado a píxeles enteros
+        // de pantalla. Al 100 % no se toca nada (los tamaños de arriba ya son los nítidos).
+        static double ScaledPixels(double size, double s, double dev) => Math.Max(1, Math.Round(size * s * dev));
+        double Scaled(double size) => scale == 1 ? size : ScaledPixels(size, scale, device) / device;
+        double pixelGrid = bodyBundled?.PixelGrid ?? 0;
+        bool IsCrisp(double px) => pixelGrid > 0 && Math.Abs(px / pixelGrid - Math.Round(px / pixelGrid)) < 0.01;
+
+        var crisp = new List<int>();
+        for (int pct = (int)Math.Round(AppearanceSettings.MinFontScale * 100); pct <= (int)Math.Round(AppearanceSettings.MaxFontScale * 100); pct += 5)
+            if (IsCrisp(pct == 100 ? body * device : ScaledPixels(body, pct / 100.0, device))) crisp.Add(pct);
+        CrispTextPercents = crisp;
+
+        double small = grid ? body : bundled != null ? body * 0.85 : 10.0;
+        body = Scaled(body); title = Scaled(title); header = Scaled(header); hero = Scaled(hero); small = Scaled(small);
+
+        BodyPixels = Math.Round(body * device, 2);
+        BodyIsCrisp = IsCrisp(BodyPixels);
+
         // Separación entre opciones (casillas y botones de opción): más aire con sitio de sobra.
         res["OptionMargin"] = new Thickness(0, _compact ? 4 : 7, 0, _compact ? 4 : 7);
         res["AppFontFamily"] = bodyFont;
         res["AppDisplayFont"] = displayFont;
 
-        res["FsSmall"] = pixel ? body : 10.0;
+        res["FsSmall"] = small;
         res["FsBody"] = body;
         res["FsTitle"] = title;
         res["FsHeader"] = header;
@@ -209,8 +247,8 @@ public class ThemeService
         res["FsLine"] = Math.Ceiling(body * 1.5);
         // Alto normal de botones, cajas de texto y desplegables: proporcional al texto.
         res["CtlHeight"] = Math.Max(32, Math.Round(body * 2.8));
-        // La fuente pixel se dibuja sin suavizar para que se vea nítida; las normales, con ClearType.
-        res["AppTextRendering"] = pixel ? TextRenderingMode.Aliased : TextRenderingMode.ClearType;
+        // Las fuentes pixel de rejilla se dibujan sin suavizar para que se vean nítidas; el resto, con ClearType.
+        res["AppTextRendering"] = grid ? TextRenderingMode.Aliased : TextRenderingMode.ClearType;
     }
 
     private readonly Dictionary<string, SolidColorBrush> _solids = new();

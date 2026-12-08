@@ -803,17 +803,25 @@ public sealed class SwshRandomizer
     }
 
     /// <summary>
-    /// Los modelos de la alfombra de elegir inicial (y los demás sitios del campo que enseñan
-    /// "el inicial del jugador / del rival") salen de scripts que pasan las tres especies juntas
-    /// a una función que escoge una: push 816, push 813, push 810 (en cualquier orden) y push 24
-    /// (3 argumentos). Se cambian por los iniciales randomizados. Las cinemáticas (demo
-    /// sd9050_3select) tienen sus propios modelos y siguen enseñando los originales.
+    /// Que los iniciales randomizados se vean en todas partes:
+    /// <list type="bullet">
+    /// <item>La alfombra de Pueblo Par: los tres Pokémon son "criaturas" del campo (placement.gfpak)
+    /// con su número de especie (<see cref="UpdateStarterCritters"/>).</item>
+    /// <item>El script de elegir: el nombre del diálogo y qué inicial cuenta como elegido
+    /// (<see cref="UpdateStarterChoiceScript"/>).</item>
+    /// <item>Los sitios que enseñan "el inicial del jugador / del rival": scripts que pasan las tres
+    /// especies juntas a una función que escoge una (push 816, push 813, push 810 en cualquier
+    /// orden y push 24, 3 argumentos).</item>
+    /// <item>La escena en la que Lionel suelta las Poké Balls (<see cref="UpdateStarterDemo"/>).</item>
+    /// </list>
     /// </summary>
     private void UpdateStarterModels()
     {
         if (_starterMap.Count == 0) return;
+        UpdateStarterCritters();
         var scripts = Scripts("Modelos de los iniciales en la alfombra");
         if (scripts == null) return;
+        UpdateStarterChoiceScript(scripts);
         int triples = 0, files = 0;
         foreach (var s in scripts)
         {
@@ -834,9 +842,144 @@ public sealed class SwshRandomizer
             if (triples > before) files++;
         }
         if (triples == 0)
-            Warnings.Add("Modelos de los iniciales: no se encontraron en los scripts; en la alfombra se verán los originales.");
+            Warnings.Add("Modelos de los iniciales: no se encontraron en los scripts; en el campo se verán los originales.");
         else
-            _log.AppendLine($"• En la alfombra de elegir inicial se ven los iniciales randomizados ({triples} sitios en {files} scripts); las cinemáticas siguen con los originales.");
+            _log.AppendLine($"• En el campo se ven los iniciales randomizados ({triples} sitios en {files} scripts).");
+        UpdateStarterDemo();
+    }
+
+    /// <summary>
+    /// Los tres iniciales que esperan en la alfombra son "criaturas" del campo (las mismas que los
+    /// Wooloo de Pueblo Par): cada una lleva su número de especie. Se cambian en las zonas donde
+    /// salen los tres juntos (810, 813 y 816); las evoluciones sueltas que hay por ahí no se tocan.
+    /// </summary>
+    private void UpdateStarterCritters()
+    {
+        var container = _rom.GetFile(GameFile.Placement);
+        var pack = new GFPack(container[0]);
+        int zones = 0;
+        for (int i = 0; i < pack.Count; i++)
+        {
+            PlacementZoneArchive archive;
+            try { archive = FlatBufferConverter.DeserializeFrom<PlacementZoneArchive>(pack[i]); }
+            catch { continue; /* no es un archivo de zona */ }
+            bool changed = false;
+            foreach (var zone in archive.Table)
+            {
+                var trio = zone.Critters.Where(c => Array.IndexOf(StarterSpecies, (int)c.Species) >= 0).ToList();
+                if (!trio.Select(c => (int)c.Species).OrderBy(s => s).SequenceEqual(StarterSpecies)) continue;
+                foreach (var critter in trio)
+                    if (_starterMap.TryGetValue((int)critter.Species, out int species))
+                    {
+                        critter.Species = (uint)species;
+                        critter.Form = 0;
+                    }
+                changed = true;
+                zones++;
+            }
+            if (changed) pack[i] = FlatBufferConverter.SerializeFrom(archive);
+        }
+        if (zones == 0)
+        {
+            Warnings.Add("Alfombra de elegir inicial: no se encontraron los tres iniciales en el campo; se verán los originales.");
+            return;
+        }
+        container[0] = pack.Write();
+        _log.AppendLine("• En la alfombra de elegir inicial esperan los iniciales randomizados.");
+    }
+
+    private const int OpConstS = 157;   // const.s <desplazamiento> <valor>: guarda una constante en una variable local
+    private const int OpCaseTbl = 130;  // casetbl <n> <salto por defecto> (<valor> <salto>)×n
+
+    /// <summary>
+    /// El script de elegir inicial guarda la especie del Pokémon que miras (const.s … 813/816/810)
+    /// para el nombre del diálogo, y luego la convierte en "qué inicial has elegido" con un switch
+    /// (casetbl con 810, 813 y 816). Se cambian las dos cosas a la vez para que el diálogo diga el
+    /// nombre nuevo y el juego siga sabiendo cuál has elegido. Si dos iniciales randomizados
+    /// coinciden, el switch no podría distinguirlos y se deja el script como está.
+    /// </summary>
+    private void UpdateStarterChoiceScript(List<AmxScript> scripts)
+    {
+        var mapped = StarterSpecies.Select(s => _starterMap.TryGetValue(s, out int r) ? r : s).ToArray();
+        if (mapped.Distinct().Count() != mapped.Length) return;
+        int patched = 0;
+        foreach (var s in scripts)
+        {
+            var consts = new List<int>();
+            var tables = new List<int>();
+            for (int i = 0; i + 2 < s.CodeCells; i++)
+            {
+                if (s.Cells[i] == OpConstS && s.Cells[i + 1] < 0 && Array.IndexOf(StarterSpecies, (int)s.Cells[i + 2]) >= 0)
+                    consts.Add(i + 2);
+                if (s.Cells[i] == OpCaseTbl && s.Cells[i + 1] == 3 && i + 8 < s.CodeCells
+                    && new[] { s.Cells[i + 3], s.Cells[i + 5], s.Cells[i + 7] }.Select(v => (int)v).OrderBy(v => v).SequenceEqual(StarterSpecies))
+                    tables.Add(i);
+            }
+            if (tables.Count != 1 || consts.Count != 3
+                || !consts.Select(c => (int)s.Cells[c]).OrderBy(v => v).SequenceEqual(StarterSpecies)) continue;
+
+            foreach (int c in consts) s.SetCell(c, _starterMap.TryGetValue((int)s.Cells[c], out int r) ? r : s.Cells[c]);
+
+            // Cada salto es relativo a la celda anterior a la suya: se guarda el destino absoluto
+            // y se reescribe la tabla ordenada por el nuevo valor (como la deja el compilador).
+            int t = tables[0];
+            var cases = Enumerable.Range(0, 3).Select(k =>
+            {
+                int valueCell = t + 3 + 2 * k;
+                long target = valueCell * 8L + s.Cells[valueCell + 1];
+                long value = s.Cells[valueCell];
+                return (Value: _starterMap.TryGetValue((int)value, out int r) ? r : value, Target: target);
+            }).OrderBy(x => x.Value).ToArray();
+            for (int k = 0; k < 3; k++)
+            {
+                int valueCell = t + 3 + 2 * k;
+                s.SetCell(valueCell, cases[k].Value);
+                s.SetCell(valueCell + 1, cases[k].Target - valueCell * 8L);
+            }
+            patched++;
+        }
+        if (patched > 0)
+            _log.AppendLine("• Al elegir inicial, el diálogo dice el nombre del Pokémon randomizado.");
+    }
+
+    public const string StarterDemoFile = "bin/demo/sequence/sd9050_3select.bseq";
+    /// <summary>Hash del parámetro "especie" de cada Pokémon de la escena (va justo antes del número).</summary>
+    private static readonly byte[] DemoSpeciesKey = { 0x23, 0xC8, 0xEA, 0xA7, 0x9D, 0x56, 0x19, 0x1E };
+
+    /// <summary>
+    /// La escena de elegir inicial (Lionel suelta las tres Poké Balls) no usa los scripts: su
+    /// secuencia carga cada modelo por número de especie (810, 813 y 816, cada uno justo detrás
+    /// de <see cref="DemoSpeciesKey"/>). El modelo sale del archivo de cada Pokémon, así que basta
+    /// con cambiar esos tres números.
+    /// </summary>
+    private void UpdateStarterDemo()
+    {
+        string? path = RomfsDir == null ? null : Path.Combine(RomfsDir, StarterDemoFile.Replace('/', Path.DirectorySeparatorChar));
+        if (path == null || !File.Exists(path))
+        {
+            Warnings.Add("Escena de elegir inicial: falta en la extracción (vuelve a cargar el juego en la app); se verán los iniciales originales.");
+            return;
+        }
+        byte[] data = File.ReadAllBytes(path);
+        var found = new List<int>();
+        for (int i = 0; i + DemoSpeciesKey.Length + 4 <= data.Length; i++)
+        {
+            if (!data.AsSpan(i, DemoSpeciesKey.Length).SequenceEqual(DemoSpeciesKey)) continue;
+            int at = i + DemoSpeciesKey.Length;
+            if (Array.IndexOf(StarterSpecies, BitConverter.ToInt32(data, at)) >= 0) found.Add(at);
+        }
+        // Una vez cada inicial: si el archivo no es el esperado, mejor no tocarlo.
+        var species = found.Select(at => BitConverter.ToInt32(data, at)).OrderBy(s => s).ToArray();
+        if (!species.SequenceEqual(StarterSpecies))
+        {
+            Warnings.Add("Escena de elegir inicial: no tiene el formato esperado; se verán los iniciales originales.");
+            return;
+        }
+        foreach (int at in found)
+            if (_starterMap.TryGetValue(BitConverter.ToInt32(data, at), out int replacement))
+                BitConverter.TryWriteBytes(data.AsSpan(at, 4), replacement);
+        ExtraFiles[StarterDemoFile] = data;
+        _log.AppendLine("• En la escena de elegir inicial salen los iniciales randomizados.");
     }
 
     private int PickStarter(string mode, int index, int[] custom)

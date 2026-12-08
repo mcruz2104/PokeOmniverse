@@ -99,7 +99,9 @@ static void Extract(string nsp, string? update, string keys, string outDir, Brid
     if (update is null)
         throw new InvalidOperationException("Espada/Escudo necesita la actualización 1.3.2: ponla en la misma carpeta que el juego (o en una subcarpeta UPD).");
     // Además de lo que usa pkNX, los scripts: ahí están los objetos que regalan los personajes.
-    var paths = GameFileMapping.GetMapping(GameVersion.SWSH).Select(r => r.RelativePath).Append(AmxScript.RomfsFolder);
+    // Y la escena de elegir inicial, para que enseñe los iniciales randomizados.
+    var paths = GameFileMapping.GetMapping(GameVersion.SWSH).Select(r => r.RelativePath)
+        .Append(AmxScript.RomfsFolder).Append(SwshRandomizer.StarterDemoFile);
 
     if (Directory.Exists(outDir)) Directory.Delete(outDir, recursive: true);
     Log($"Extrayendo los archivos de {game} ({titleId}) con la actualización...");

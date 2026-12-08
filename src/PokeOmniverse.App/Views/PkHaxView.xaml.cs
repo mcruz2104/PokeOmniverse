@@ -61,6 +61,42 @@ public partial class PkHaxView : UserControl
         InitializePartyGrid();
         PopulateDropdowns();
         LocalizationService.Instance.LanguageChanged += OnLanguageChanged;
+        // El icono del editor se reajusta cuando su marco cambia de tamaño (editor ancho o estrecho).
+        if (ImgEditorPokemonSprite.Parent is FrameworkElement spriteHost)
+            spriteHost.SizeChanged += (_, _) => FitIcon(ImgEditorPokemonSprite);
+    }
+
+    // Por debajo de este ancho, el icono y las pestañas del editor van encima del formulario
+    // en vez de a su izquierda, para que los campos no se queden sin sitio.
+    private const double EditorNarrowWidth = 560;
+    private bool? _editorNarrow;
+
+    private void EditorCard_SizeChanged(object sender, SizeChangedEventArgs e)
+    {
+        bool narrow = e.NewSize.Width < EditorNarrowWidth;
+        if (_editorNarrow == narrow) return;
+        _editorNarrow = narrow;
+
+        Panel from = narrow ? EditorRailTabs : EditorTopTabs;
+        Panel to = narrow ? EditorTopTabs : EditorRailTabs;
+        var tabs = from.Children.OfType<RadioButton>().ToList();
+        from.Children.Clear();
+        foreach (var tab in tabs)
+        {
+            tab.Margin = narrow ? new Thickness(0, 0, 4, 4) : new Thickness(0, 0, 0, 4);
+            to.Children.Add(tab);
+        }
+        EditorRailTabs.Visibility = narrow ? Visibility.Collapsed : Visibility.Visible;
+
+        DockPanel.SetDock(EditorSpriteBox, narrow ? Dock.Left : Dock.Top);
+        EditorSpriteBox.Width = EditorSpriteBox.Height = narrow ? 88 : 160;
+        EditorSpriteBox.Margin = narrow ? new Thickness(0, 0, 12, 0) : new Thickness(0, 0, 0, 16);
+
+        Grid.SetRow(EditorRail, narrow ? 0 : 1);
+        Grid.SetColumnSpan(EditorRail, narrow ? 3 : 1);
+        EditorRail.Margin = narrow ? new Thickness(0, 0, 0, 12) : new Thickness(0);
+        Grid.SetColumn(EditorFormScroll, narrow ? 0 : 2);
+        Grid.SetColumnSpan(EditorFormScroll, narrow ? 3 : 1);
     }
 
     private void OnLanguageChanged(AppLanguage lang)

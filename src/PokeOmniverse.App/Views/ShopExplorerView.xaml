@@ -20,23 +20,19 @@
 
         <!-- 1. Header Card -->
         <Border Grid.Row="0" Background="{DynamicResource BrushCardBg}" BorderBrush="{DynamicResource BrushCardBorder}" BorderThickness="1" CornerRadius="16" Padding="20,16" Margin="0,0,0,14">
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="Auto" />
-                </Grid.ColumnDefinitions>
+            <controls:AdaptiveRow LineSpacing="10" Spacing="16">
 
-                <StackPanel Grid.Column="0" VerticalAlignment="Center">
-                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                        <TextBlock Text="{DynamicResource Loc_ShopExplorerTitle}" FontSize="{DynamicResource FsTitle}" FontFamily="{DynamicResource AppDisplayFont}" FontWeight="ExtraBold" Foreground="{DynamicResource BrushTextPrimary}" />
-                        <Border Background="{DynamicResource BrushBadgeSuccessBg}" BorderBrush="{DynamicResource BrushEmerald}" BorderThickness="1" CornerRadius="6" Padding="8,2" Margin="12,0,0,0">
+                <StackPanel VerticalAlignment="Center">
+                    <WrapPanel VerticalAlignment="Center">
+                        <TextBlock Margin="0,0,12,0" TextWrapping="Wrap" Text="{DynamicResource Loc_ShopExplorerTitle}" FontSize="{DynamicResource FsTitle}" FontFamily="{DynamicResource AppDisplayFont}" FontWeight="ExtraBold" Foreground="{DynamicResource BrushTextPrimary}" />
+                        <Border Background="{DynamicResource BrushBadgeSuccessBg}" BorderBrush="{DynamicResource BrushEmerald}" BorderThickness="1" CornerRadius="6" Padding="8,2">
                             <TextBlock Text="{DynamicResource Loc_RealRomDataBadge}" FontSize="{DynamicResource FsSmall}" FontWeight="Bold" Foreground="{DynamicResource BrushEmerald}" />
                         </Border>
-                    </StackPanel>
-                    <TextBlock x:Name="ShopSubtitleText" Text="{DynamicResource Loc_ShopExplorerSub}" FontSize="{DynamicResource FsBody}" Foreground="{DynamicResource BrushTextSecondary}" Margin="0,4,0,0" />
+                    </WrapPanel>
+                    <controls:FitWidth><TextBlock TextWrapping="Wrap" x:Name="ShopSubtitleText" Text="{DynamicResource Loc_ShopExplorerSub}" FontSize="{DynamicResource FsBody}" Foreground="{DynamicResource BrushTextSecondary}" Margin="0,4,0,0" /></controls:FitWidth>
                 </StackPanel>
 
-                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                     <!-- Pending edits indicator -->
                     <Border x:Name="PendingEditsBadge" Background="#33f59e0b" BorderBrush="#f59e0b" BorderThickness="1" CornerRadius="10" Padding="12,6" Margin="0,0,10,0" VerticalAlignment="Center" Visibility="Collapsed">
                         <TextBlock x:Name="PendingEditsText" controls:PixelText.Text="{DynamicResource Loc_Ui_0PendingChanges}" FontSize="{DynamicResource FsBody}" FontWeight="Bold" Foreground="#f59e0b" VerticalAlignment="Center" />
@@ -53,7 +49,7 @@
                         <TextBlock x:Name="TotalShopsBadgeText" Text="{DynamicResource Loc_Ui_0Shops0Items}" FontSize="{DynamicResource FsBody}" FontWeight="Bold" Foreground="{DynamicResource BrushEmerald}" />
                     </Border>
                 </StackPanel>
-            </Grid>
+            </controls:AdaptiveRow>
         </Border>
 
         <!-- 2. Sub-Tabs Bar -->
@@ -80,8 +76,8 @@
             <!-- TAB 1: SHOPS & INVENTORIES -->
             <Grid x:Name="PanelShops" Visibility="Visible">
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="480" />
-                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" MinWidth="280" MaxWidth="480" />
+                    <ColumnDefinition Width="2*" />
                 </Grid.ColumnDefinitions>
 
                 <!-- Left Column: Shop List -->
@@ -93,10 +89,10 @@
                             <RowDefinition Height="*" />
                         </Grid.RowDefinitions>
 
-                        <Grid Grid.Row="0" Margin="0,0,0,10">
+                        <DockPanel Grid.Row="0" Margin="0,0,0,10">
+                            <TextBlock DockPanel.Dock="Right" x:Name="FilteredShopCountText" Text="0 / 0" FontSize="{DynamicResource FsBody}" FontWeight="Bold" Foreground="{DynamicResource BrushEmerald}" HorizontalAlignment="Right" VerticalAlignment="Center" />
                             <TextBlock Text="{DynamicResource Loc_ShopListHeader}" FontSize="{DynamicResource FsBody}" FontWeight="Bold" Foreground="{DynamicResource BrushTextMuted}" VerticalAlignment="Center" />
-                            <TextBlock x:Name="FilteredShopCountText" Text="0 / 0" FontSize="{DynamicResource FsBody}" FontWeight="Bold" Foreground="{DynamicResource BrushEmerald}" HorizontalAlignment="Right" VerticalAlignment="Center" />
-                        </Grid>
+                        </DockPanel>
 
                         <TextBox x:Name="SearchShopTextBox" Grid.Row="1" Style="{StaticResource ModernTextBox}" Tag="Buscar tienda..." TextChanged="SearchShopTextBox_TextChanged" Margin="0,0,0,12" />
 
@@ -143,7 +139,7 @@
 
                                         <StackPanel Grid.Column="1" VerticalAlignment="Center">
                                             <TextBlock Text="{Binding DisplayTitle}" FontWeight="Bold" FontSize="{DynamicResource FsBody}" Foreground="{DynamicResource BrushTextPrimary}" TextTrimming="CharacterEllipsis" />
-                                            <TextBlock Text="{Binding Subtitle}" FontSize="{DynamicResource FsBody}" Foreground="{DynamicResource BrushTextSecondary}" Margin="0,2,0,0" />
+                                            <TextBlock Text="{Binding Subtitle}" FontSize="{DynamicResource FsBody}" Foreground="{DynamicResource BrushTextSecondary}" Margin="0,2,0,0" TextTrimming="CharacterEllipsis" />
                                         </StackPanel>
 
                                         <Border Grid.Column="2" Background="{DynamicResource BrushBgDarkest}" BorderBrush="{DynamicResource BrushCardBorder}" BorderThickness="1" CornerRadius="6" Padding="6,3" VerticalAlignment="Center">
@@ -166,7 +162,7 @@
                         </Grid.RowDefinitions>
 
                         <!-- Shop Header -->
-                        <Grid Grid.Row="0" Margin="0,0,0,16">
+                        <controls:AdaptiveRow WrappedAlignment="Right" LineSpacing="8" Spacing="12" Grid.Row="0" Margin="0,0,0,16">
                             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                 <TextBlock x:Name="ActiveShopTitleText" Text="{DynamicResource Loc_Ui_SelectAShop}" FontSize="{DynamicResource FsTitle}" FontFamily="{DynamicResource AppDisplayFont}" FontWeight="ExtraBold" Foreground="{DynamicResource BrushTextPrimary}" />
                                 <Border x:Name="ShopEditedBadge" Background="#33f59e0b" BorderBrush="#f59e0b" BorderThickness="1" CornerRadius="6" Padding="8,2" Margin="12,0,0,0" VerticalAlignment="Center" Visibility="Collapsed">
@@ -178,7 +174,7 @@
                                 <Button x:Name="BtnToggleAddPanel" Content="{DynamicResource Loc_Ui_AddItem}" Click="BtnToggleAddPanel_Click" Style="{StaticResource EmeraldButton}" Padding="12,6" Margin="0,0,8,0" />
                                 <Button x:Name="BtnResetShop" Content="{DynamicResource Loc_Ui_RestoreShop}" Click="BtnResetShop_Click" Style="{StaticResource ModernButton}" Padding="10,6" />
                             </StackPanel>
-                        </Grid>
+                        </controls:AdaptiveRow>
 
                         <!-- Inline Add Item Panel (Collapsible) -->
                         <Border x:Name="AddItemPanel" Grid.Row="1" Background="{DynamicResource BrushBgDarkest}" BorderBrush="{DynamicResource BrushBrandPrimary}" BorderThickness="1" CornerRadius="12" Padding="14" Margin="0,0,0,16" Visibility="Collapsed">
@@ -188,10 +184,10 @@
                                     <RowDefinition Height="Auto" />
                                 </Grid.RowDefinitions>
 
-                                <Grid Grid.Row="0" Margin="0,0,0,8">
+                                <DockPanel Grid.Row="0" Margin="0,0,0,8">
+                                    <Button DockPanel.Dock="Right" Content="✕" Click="BtnCloseAddPanel_Click" Background="Transparent" Foreground="{DynamicResource BrushTextMuted}" BorderThickness="0" FontSize="{DynamicResource FsBody}" Cursor="Hand" HorizontalAlignment="Right" />
                                     <TextBlock Text="{DynamicResource Loc_Ui_FullItemCatalog}" FontSize="{DynamicResource FsBody}" FontWeight="Bold" Foreground="{DynamicResource BrushBrandSecondary}" />
-                                    <Button Content="✕" Click="BtnCloseAddPanel_Click" Background="Transparent" Foreground="{DynamicResource BrushTextMuted}" BorderThickness="0" FontSize="{DynamicResource FsBody}" Cursor="Hand" HorizontalAlignment="Right" />
-                                </Grid>
+                                </DockPanel>
 
                                 <Grid Grid.Row="1">
                                     <Grid.ColumnDefinitions>
@@ -217,7 +213,7 @@
 
                         <!-- Shop Items Table -->
                         <Border Grid.Row="2" Background="{DynamicResource BrushBgDarkest}" BorderBrush="{DynamicResource BrushCardBorder}" BorderThickness="1" CornerRadius="12" Padding="10">
-                            <Grid>
+                            <Grid Grid.IsSharedSizeScope="True">
                                 <Grid.RowDefinitions>
                                     <RowDefinition Height="Auto" />
                                     <RowDefinition Height="*" />
@@ -227,19 +223,17 @@
                                 <Border Grid.Row="0" Background="{DynamicResource BrushCardBg}" BorderBrush="{DynamicResource BrushCardBorder}" BorderThickness="0,0,0,1" Padding="12,8" Margin="0,0,0,6">
                                     <Grid>
                                         <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="50" />
-                                            <ColumnDefinition Width="84" />
-                                            <ColumnDefinition Width="*" />
-                                            <ColumnDefinition Width="180" />
-                                            <ColumnDefinition Width="180" />
-                                            <ColumnDefinition Width="190" />
+                                            <ColumnDefinition Width="44" />
+                                            <ColumnDefinition Width="2*" MinWidth="60" />
+                                            <ColumnDefinition Width="1.2*" MinWidth="60" MaxWidth="180" />
+                                            <ColumnDefinition Width="1.2*" MinWidth="60" MaxWidth="180" />
+                                            <ColumnDefinition Width="Auto" SharedSizeGroup="ShopActions" />
                                         </Grid.ColumnDefinitions>
                                         <TextBlock Grid.Column="0" Text="ICON" FontSize="{DynamicResource FsBody}" FontWeight="Bold" Foreground="{DynamicResource BrushTextMuted}" />
-                                        <TextBlock Grid.Column="1" Text="ID" FontSize="{DynamicResource FsBody}" FontWeight="Bold" Foreground="{DynamicResource BrushTextMuted}" />
-                                        <TextBlock Grid.Column="2" Text="{DynamicResource Loc_Ui_Item}" FontSize="{DynamicResource FsBody}" FontWeight="Bold" Foreground="{DynamicResource BrushTextMuted}" />
-                                        <TextBlock Grid.Column="3" Text="{DynamicResource Loc_Ui_BuyPrice}" FontSize="{DynamicResource FsBody}" FontWeight="Bold" Foreground="{DynamicResource BrushTextMuted}" TextAlignment="Right" />
-                                        <TextBlock Grid.Column="4" Text="{DynamicResource Loc_Ui_SellPrice}" FontSize="{DynamicResource FsBody}" FontWeight="Bold" Foreground="{DynamicResource BrushTextMuted}" TextAlignment="Right" />
-                                        <TextBlock Grid.Column="5" Text="{DynamicResource Loc_Ui_Actions}" FontSize="{DynamicResource FsBody}" FontWeight="Bold" Foreground="{DynamicResource BrushTextMuted}" TextAlignment="Center" />
+                                        <TextBlock Grid.Column="1" Text="{DynamicResource Loc_Ui_Item}" FontSize="{DynamicResource FsBody}" FontWeight="Bold" Foreground="{DynamicResource BrushTextMuted}" />
+                                        <TextBlock TextWrapping="Wrap" Grid.Column="2" Text="{DynamicResource Loc_Ui_BuyPrice}" FontSize="{DynamicResource FsBody}" FontWeight="Bold" Foreground="{DynamicResource BrushTextMuted}" TextAlignment="Right" />
+                                        <TextBlock TextWrapping="Wrap" Grid.Column="3" Text="{DynamicResource Loc_Ui_SellPrice}" FontSize="{DynamicResource FsBody}" FontWeight="Bold" Foreground="{DynamicResource BrushTextMuted}" TextAlignment="Right" />
+                                        <TextBlock TextWrapping="Wrap" Grid.Column="4" Text="{DynamicResource Loc_Ui_Actions}" FontSize="{DynamicResource FsBody}" FontWeight="Bold" Foreground="{DynamicResource BrushTextMuted}" TextAlignment="Center" />
                                     </Grid>
                                 </Border>
 
@@ -266,12 +260,11 @@
                                         <DataTemplate>
                                             <Grid>
                                                 <Grid.ColumnDefinitions>
-                                                    <ColumnDefinition Width="50" />
-                                                    <ColumnDefinition Width="84" />
-                                                    <ColumnDefinition Width="*" />
-                                                    <ColumnDefinition Width="180" />
-                                                    <ColumnDefinition Width="180" />
-                                                    <ColumnDefinition Width="190" />
+                                                    <ColumnDefinition Width="44" />
+                                                    <ColumnDefinition Width="2*" MinWidth="60" />
+                                                    <ColumnDefinition Width="1.2*" MinWidth="60" MaxWidth="180" />
+                                                    <ColumnDefinition Width="1.2*" MinWidth="60" MaxWidth="180" />
+                                                    <ColumnDefinition Width="Auto" SharedSizeGroup="ShopActions" />
                                                 </Grid.ColumnDefinitions>
 
                                                 <!-- Sprite / Icon -->
@@ -280,19 +273,18 @@
                                                 </Border>
 
                                                 <!-- ID -->
-                                                <TextBlock Grid.Column="1" Text="{Binding Id, StringFormat='#{0:D3}'}" FontWeight="Bold" FontSize="{DynamicResource FsBody}" Foreground="{DynamicResource BrushTextMuted}" VerticalAlignment="Center" Margin="0,0,10,0" />
 
                                                 <!-- Name -->
-                                                <TextBlock Grid.Column="2" Text="{Binding Name}" FontWeight="Bold" FontSize="{DynamicResource FsBody}" Foreground="{DynamicResource BrushTextPrimary}" VerticalAlignment="Center" />
+                                                <StackPanel Grid.Column="1" VerticalAlignment="Center"><TextBlock TextTrimming="CharacterEllipsis" Text="{Binding Name}" FontWeight="Bold" FontSize="{DynamicResource FsBody}" Foreground="{DynamicResource BrushTextPrimary}" /><TextBlock Text="{Binding Id, StringFormat='#{0:D3}'}" FontSize="{DynamicResource FsSmall}" FontWeight="Bold" Foreground="{DynamicResource BrushTextMuted}" Margin="0,1,0,0" /></StackPanel>
 
                                                 <!-- Buy Price -->
-                                                <TextBlock Grid.Column="3" Text="{Binding DisplayPrice}" FontWeight="ExtraBold" FontSize="{DynamicResource FsBody}" Foreground="{DynamicResource BrushEmerald}" TextAlignment="Right" VerticalAlignment="Center" />
+                                                <TextBlock Grid.Column="2" Text="{Binding DisplayPrice}" FontWeight="ExtraBold" FontSize="{DynamicResource FsBody}" Foreground="{DynamicResource BrushEmerald}" TextAlignment="Right" VerticalAlignment="Center" />
 
                                                 <!-- Sell Price -->
-                                                <TextBlock Grid.Column="4" Text="{Binding DisplaySellPrice}" FontWeight="Bold" FontSize="{DynamicResource FsBody}" Foreground="{DynamicResource BrushTextSecondary}" TextAlignment="Right" VerticalAlignment="Center" />
+                                                <TextBlock Grid.Column="3" Text="{Binding DisplaySellPrice}" FontWeight="Bold" FontSize="{DynamicResource FsBody}" Foreground="{DynamicResource BrushTextSecondary}" TextAlignment="Right" VerticalAlignment="Center" />
 
                                                 <!-- Actions -->
-                                                <StackPanel Grid.Column="5" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                                <StackPanel Grid.Column="4" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="8,0,0,0">
                                                     <Button Content="▲" Tag="{Binding}" Click="BtnMoveItemUp_Click" ToolTip="{DynamicResource Loc_Ui_MoveUp}" Style="{StaticResource ModernButton}" Width="{DynamicResource CtlHeight}" Height="{DynamicResource CtlHeight}" Padding="0" Margin="0,0,4,0" FontSize="{DynamicResource FsSmall}" />
                                                     <Button Content="▼" Tag="{Binding}" Click="BtnMoveItemDown_Click" ToolTip="{DynamicResource Loc_Ui_MoveDown}" Style="{StaticResource ModernButton}" Width="{DynamicResource CtlHeight}" Height="{DynamicResource CtlHeight}" Padding="0" Margin="0,0,6,0" FontSize="{DynamicResource FsSmall}" />
                                                     <Button Content="🗑️" Tag="{Binding}" Click="BtnDeleteItem_Click" ToolTip="{DynamicResource Loc_Ui_RemoveFromShop}" Style="{StaticResource ModernButton}" Width="{DynamicResource CtlHeight}" Height="{DynamicResource CtlHeight}" Padding="0" />
@@ -332,7 +324,7 @@
                             <Button Content="{DynamicResource Loc_PriceBatchReset}" Click="BtnBatchReset_Click" Style="{StaticResource ModernButton}" Padding="12,8" Margin="0,0,14,6" />
 
                             <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
-                                <TextBox x:Name="CustomMultiplierTextBox" Width="60" Text="1.5" Style="{StaticResource ModernTextBox}" Height="{DynamicResource CtlHeight}" Margin="0,0,6,0" TextAlignment="Center" />
+                                <TextBox x:Name="CustomMultiplierTextBox" MinWidth="72" Text="1.5" Style="{StaticResource ModernTextBox}" Height="{DynamicResource CtlHeight}" Margin="0,0,6,0" TextAlignment="Center" />
                                 <Button Content="{DynamicResource Loc_PriceBatchApplyCustom}" Click="BtnBatchApplyCustom_Click" Style="{StaticResource ModernButton}" Padding="12,8" Height="{DynamicResource CtlHeight}" />
                             </StackPanel>
                         </WrapPanel>
@@ -364,21 +356,19 @@
                         <Border Grid.Row="0" Background="{DynamicResource BrushBgDarkest}" BorderBrush="{DynamicResource BrushCardBorder}" BorderThickness="0,0,0,1" Padding="14,10" Margin="0,0,0,6">
                             <Grid>
                                 <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="50" />
-                                    <ColumnDefinition Width="84" />
-                                    <ColumnDefinition Width="*" />
-                                    <ColumnDefinition Width="220" />
-                                    <ColumnDefinition Width="180" />
-                                    <ColumnDefinition Width="180" />
-                                    <ColumnDefinition Width="150" />
+                                    <ColumnDefinition Width="44" />
+                                    <ColumnDefinition Width="2*" MinWidth="90" />
+                                    <ColumnDefinition Width="1.4*" MinWidth="118" MaxWidth="220" />
+                                    <ColumnDefinition Width="1.2*" MinWidth="70" MaxWidth="180" />
+                                    <ColumnDefinition Width="1.2*" MinWidth="70" MaxWidth="180" />
+                                    <ColumnDefinition Width="1*" MinWidth="76" MaxWidth="150" />
                                 </Grid.ColumnDefinitions>
                                 <TextBlock Grid.Column="0" Text="ICON" FontSize="{DynamicResource FsBody}" FontWeight="Bold" Foreground="{DynamicResource BrushTextMuted}" />
-                                <TextBlock Grid.Column="1" Text="ID" FontSize="{DynamicResource FsBody}" FontWeight="Bold" Foreground="{DynamicResource BrushTextMuted}" />
-                                <TextBlock Grid.Column="2" Text="{DynamicResource Loc_Ui_Item}" FontSize="{DynamicResource FsBody}" FontWeight="Bold" Foreground="{DynamicResource BrushTextMuted}" />
-                                <TextBlock Grid.Column="3" Text="{DynamicResource Loc_Ui_BuyPriceEditable}" FontSize="{DynamicResource FsBody}" FontWeight="Bold" Foreground="{DynamicResource BrushTextMuted}" TextAlignment="Right" />
-                                <TextBlock Grid.Column="4" Text="{DynamicResource Loc_Ui_SellPrice}" FontSize="{DynamicResource FsBody}" FontWeight="Bold" Foreground="{DynamicResource BrushTextMuted}" TextAlignment="Right" />
-                                <TextBlock Grid.Column="5" Text="{DynamicResource Loc_Ui_Original2}" FontSize="{DynamicResource FsBody}" FontWeight="Bold" Foreground="{DynamicResource BrushTextMuted}" TextAlignment="Right" />
-                                <TextBlock Grid.Column="6" Text="{DynamicResource Loc_Ui_Status}" FontSize="{DynamicResource FsBody}" FontWeight="Bold" Foreground="{DynamicResource BrushTextMuted}" TextAlignment="Center" />
+                                <TextBlock Grid.Column="1" Text="{DynamicResource Loc_Ui_Item}" FontSize="{DynamicResource FsBody}" FontWeight="Bold" Foreground="{DynamicResource BrushTextMuted}" />
+                                <TextBlock TextWrapping="Wrap" Grid.Column="2" Text="{DynamicResource Loc_Ui_BuyPriceEditable}" FontSize="{DynamicResource FsBody}" FontWeight="Bold" Foreground="{DynamicResource BrushTextMuted}" TextAlignment="Right" />
+                                <TextBlock TextWrapping="Wrap" Grid.Column="3" Text="{DynamicResource Loc_Ui_SellPrice}" FontSize="{DynamicResource FsBody}" FontWeight="Bold" Foreground="{DynamicResource BrushTextMuted}" TextAlignment="Right" />
+                                <TextBlock TextWrapping="Wrap" Grid.Column="4" Text="{DynamicResource Loc_Ui_Original2}" FontSize="{DynamicResource FsBody}" FontWeight="Bold" Foreground="{DynamicResource BrushTextMuted}" TextAlignment="Right" />
+                                <TextBlock TextWrapping="Wrap" Grid.Column="5" Text="{DynamicResource Loc_Ui_Status}" FontSize="{DynamicResource FsBody}" FontWeight="Bold" Foreground="{DynamicResource BrushTextMuted}" TextAlignment="Center" />
                             </Grid>
                         </Border>
 
@@ -405,13 +395,12 @@
                                 <DataTemplate>
                                     <Grid>
                                         <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="50" />
-                                            <ColumnDefinition Width="84" />
-                                            <ColumnDefinition Width="*" />
-                                            <ColumnDefinition Width="220" />
-                                            <ColumnDefinition Width="180" />
-                                            <ColumnDefinition Width="180" />
-                                            <ColumnDefinition Width="150" />
+                                            <ColumnDefinition Width="44" />
+                                            <ColumnDefinition Width="2*" MinWidth="90" />
+                                            <ColumnDefinition Width="1.4*" MinWidth="118" MaxWidth="220" />
+                                            <ColumnDefinition Width="1.2*" MinWidth="70" MaxWidth="180" />
+                                            <ColumnDefinition Width="1.2*" MinWidth="70" MaxWidth="180" />
+                                            <ColumnDefinition Width="1*" MinWidth="76" MaxWidth="150" />
                                         </Grid.ColumnDefinitions>
 
                                         <!-- Sprite / Icon -->
@@ -420,26 +409,25 @@
                                         </Border>
 
                                         <!-- ID -->
-                                        <TextBlock Grid.Column="1" Text="{Binding Id, StringFormat='#{0:D3}'}" FontWeight="Bold" FontSize="{DynamicResource FsBody}" Foreground="{DynamicResource BrushTextMuted}" VerticalAlignment="Center" Margin="0,0,10,0" />
 
                                         <!-- Name -->
-                                        <TextBlock Grid.Column="2" Text="{Binding Name}" FontWeight="Bold" FontSize="{DynamicResource FsBody}" Foreground="{DynamicResource BrushTextPrimary}" VerticalAlignment="Center" />
+                                        <StackPanel Grid.Column="1" VerticalAlignment="Center"><TextBlock TextTrimming="CharacterEllipsis" Text="{Binding Name}" FontWeight="Bold" FontSize="{DynamicResource FsBody}" Foreground="{DynamicResource BrushTextPrimary}" /><TextBlock Text="{Binding Id, StringFormat='#{0:D3}'}" FontSize="{DynamicResource FsSmall}" FontWeight="Bold" Foreground="{DynamicResource BrushTextMuted}" Margin="0,1,0,0" /></StackPanel>
 
                                         <!-- Editable Buy Price -->
-                                        <StackPanel Grid.Column="3" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
-                                            <TextBox Text="{Binding BuyPrice, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Tag="{Binding}" LostFocus="TxtItemBuyPrice_LostFocus" Width="90" Height="{DynamicResource CtlHeight}" Style="{StaticResource ModernTextBox}" TextAlignment="Right" FontWeight="ExtraBold" Foreground="{DynamicResource BrushEmerald}" Margin="0,0,6,0" />
+                                        <StackPanel Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                                            <TextBox Text="{Binding BuyPrice, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" LostFocus="TxtItemBuyPrice_LostFocus" Width="90" Height="{DynamicResource CtlHeight}" Style="{StaticResource ModernTextBox}" TextAlignment="Right" FontWeight="ExtraBold" Foreground="{DynamicResource BrushEmerald}" Margin="0,0,6,0" />
                                             <TextBlock Text="₽" FontWeight="Bold" Foreground="{DynamicResource BrushTextMuted}" VerticalAlignment="Center" />
                                         </StackPanel>
 
                                         <!-- Sell Price -->
-                                        <TextBlock Grid.Column="4" Text="{Binding DisplaySellPrice}" FontWeight="Bold" FontSize="{DynamicResource FsBody}" Foreground="{DynamicResource BrushTextSecondary}" TextAlignment="Right" VerticalAlignment="Center" />
+                                        <TextBlock Grid.Column="3" Text="{Binding DisplaySellPrice}" FontWeight="Bold" FontSize="{DynamicResource FsBody}" Foreground="{DynamicResource BrushTextSecondary}" TextAlignment="Right" VerticalAlignment="Center" />
 
                                         <!-- Original Price -->
-                                        <TextBlock Grid.Column="5" Text="{Binding OriginalBuyPrice, StringFormat='{}{0:N0} ₽'}" FontSize="{DynamicResource FsBody}" Foreground="{DynamicResource BrushTextMuted}" TextAlignment="Right" VerticalAlignment="Center" />
+                                        <TextBlock Grid.Column="4" Text="{Binding OriginalBuyPrice, StringFormat='{}{0:N0} ₽'}" FontSize="{DynamicResource FsBody}" Foreground="{DynamicResource BrushTextMuted}" TextAlignment="Right" VerticalAlignment="Center" />
 
                                         <!-- Status Badge -->
-                                        <Border Grid.Column="6" HorizontalAlignment="Center" VerticalAlignment="Center" CornerRadius="6" Padding="6,2"
-                                                Background="{Binding IsModified, Converter={StaticResource BoolToVis}}">
+                                        <Border Grid.Column="5" HorizontalAlignment="Center" VerticalAlignment="Center" CornerRadius="6" Padding="6,2"
+                                                Visibility="{Binding IsModified, Converter={StaticResource BoolToVis}}">
                                             <TextBlock Text="{DynamicResource Loc_Ui_Modified}" FontSize="{DynamicResource FsSmall}" FontWeight="Bold" Foreground="#f59e0b" />
                                         </Border>
                                     </Grid>

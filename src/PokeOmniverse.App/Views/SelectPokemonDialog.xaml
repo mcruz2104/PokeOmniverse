@@ -23,13 +23,13 @@
             </Grid.RowDefinitions>
 
             <!-- Header -->
-            <Grid Grid.Row="0" Margin="0,0,0,14">
+            <DockPanel Grid.Row="0" Margin="0,0,0,14">
+                <Button DockPanel.Dock="Right" Content="✕" Click="Cancel_Click" Style="{StaticResource ModernButton}" HorizontalAlignment="Right" VerticalAlignment="Top" Padding="8,4" FontSize="{DynamicResource FsBody}" />
                 <StackPanel>
                     <TextBlock Text="{DynamicResource Loc_Ui_SelectPokMonSpecies}" FontSize="{DynamicResource FsTitle}" FontFamily="{DynamicResource AppDisplayFont}" FontWeight="ExtraBold" Foreground="{DynamicResource BrushTextPrimary}" />
                     <TextBlock Text="{DynamicResource Loc_Ui_ChooseWhichPokMonGoesInThisEncounterOrSt}" FontSize="{DynamicResource FsBody}" Foreground="{DynamicResource BrushTextSecondary}" Margin="0,2,0,0" />
                 </StackPanel>
-                <Button Content="✕" Click="Cancel_Click" Style="{StaticResource ModernButton}" HorizontalAlignment="Right" VerticalAlignment="Top" Padding="8,4" FontSize="{DynamicResource FsBody}" />
-            </Grid>
+            </DockPanel>
 
             <!-- Search box -->
             <TextBox x:Name="SearchTextBox" Grid.Row="1" Style="{StaticResource ModernTextBox}" Tag="Buscar especie (#ID o nombre)..." TextChanged="SearchTextBox_TextChanged" Margin="0,0,0,12" />
@@ -89,13 +89,13 @@
             </Border>
 
             <!-- Bottom Buttons -->
-            <Grid Grid.Row="3">
+            <controls:AdaptiveRow WrappedAlignment="Right" LineSpacing="8" Spacing="12" Grid.Row="3">
                 <TextBlock x:Name="ResultsCountText" Text="{DynamicResource Loc_Ui_0Species}" FontSize="{DynamicResource FsBody}" Foreground="{DynamicResource BrushTextMuted}" VerticalAlignment="Center" />
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
                     <Button Content="{DynamicResource Loc_Ui_Cancel}" Click="Cancel_Click" Style="{StaticResource ModernButton}" Padding="14,6" Margin="0,0,8,0" />
                     <Button Content="{DynamicResource Loc_Ui_Select}" Click="Select_Click" Style="{StaticResource EmeraldButton}" Padding="16,6" FontWeight="Bold" />
                 </StackPanel>
-            </Grid>
+            </controls:AdaptiveRow>
         </Grid>
     </Border>
 </Window>

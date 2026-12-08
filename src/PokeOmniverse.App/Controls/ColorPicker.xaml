@@ -79,7 +79,7 @@
             <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center">
                 <StackPanel Orientation="Horizontal">
                     <TextBlock Text="HEX" FontSize="{DynamicResource FsBody}" FontWeight="Bold" Foreground="{DynamicResource BrushTextSecondary}" VerticalAlignment="Center" Margin="0,0,6,0" />
-                    <TextBox x:Name="TxtHex" Width="86" Height="{DynamicResource CtlHeight}" Style="{StaticResource ModernTextBox}" FontSize="{DynamicResource FsBody}" VerticalContentAlignment="Center"
+                    <TextBox x:Name="TxtHex" MinWidth="86" Height="{DynamicResource CtlHeight}" Style="{StaticResource ModernTextBox}" FontSize="{DynamicResource FsBody}" VerticalContentAlignment="Center"
                              KeyDown="TxtHex_KeyDown" LostFocus="TxtHex_LostFocus" />
                 </StackPanel>
                 <TextBlock x:Name="TxtRgb" FontSize="{DynamicResource FsBody}" Foreground="{DynamicResource BrushTextMuted}" Margin="0,4,0,0" />

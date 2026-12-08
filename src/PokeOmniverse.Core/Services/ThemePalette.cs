@@ -141,6 +141,7 @@ public class AppearanceSettings
     public const string DefaultSecondary = "#8B5CF6";
     public const string DefaultSuccess = "#10B981";
     public const string DefaultFont = "Pixel Operator 8";
+    public const double MinFontScale = 0.7, MaxFontScale = 1.6;
 
     /// <summary>Id del tema base (ver <see cref="ThemePresets.Bases"/>).</summary>
     public string BaseTheme { get; set; } = "dark";
@@ -176,6 +177,9 @@ public class AppearanceSettings
     public int FontVersion { get; set; }
     public string FontFamily { get; set; } = DefaultFont;
 
+    /// <summary>Tamaño de la letra sobre el que toca por pantalla y fuente (0.7 - 1.6; 1 = automático).</summary>
+    public double FontScale { get; set; } = 1.0;
+
     public AppearanceSettings Clone() => (AppearanceSettings)MemberwiseClone();
 
     /// <summary>Corrige valores fuera de rango o colores no válidos (p. ej. tras editar el JSON a mano).</summary>
@@ -189,6 +193,7 @@ public class AppearanceSettings
         HeaderGlow = Clamp(HeaderGlow, 0, 1, 1);
         UiScale = Clamp(UiScale, 0.8, 1.4, 1);
         Roundness = Clamp(Roundness, 0, 2, 1);
+        FontScale = Clamp(FontScale, MinFontScale, MaxFontScale, 1);
         if (FontVersion < 1) { if (string.IsNullOrWhiteSpace(FontFamily) || FontFamily == "Segoe UI") FontFamily = DefaultFont; FontVersion = 1; }
         if (string.IsNullOrWhiteSpace(FontFamily)) FontFamily = DefaultFont;
         return this;

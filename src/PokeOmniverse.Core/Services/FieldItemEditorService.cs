@@ -141,12 +141,13 @@ public class FieldItemEditorService
             var psi = new ProcessStartInfo
             {
                 FileName = javaExe,
-                Arguments = $"{JavaRuntimeHelper.HeapArgs} -cp \"{JavaRuntimeHelper.Classpath(pokeRandoJar, toolsDir)}\" PokeOmniRomEditor patch-field-items \"{romPath}\" \"{tempRom}\" \"{tempJson}\"",
+                Arguments = $"{JavaRuntimeHelper.JvmArgs} -cp \"{JavaRuntimeHelper.Classpath(pokeRandoJar, toolsDir)}\" PokeOmniRomEditor patch-field-items \"{romPath}\" \"{tempRom}\" \"{tempJson}\"",
                 UseShellExecute = false,
                 RedirectStandardOutput = true,
                 RedirectStandardError = true,
                 CreateNoWindow = true,
-                StandardOutputEncoding = Encoding.UTF8
+                StandardOutputEncoding = Encoding.UTF8,
+                StandardErrorEncoding = Encoding.UTF8
             };
 
             progress?.Report(("Modificando objetos del suelo y reconstruyendo ROM...", 60));

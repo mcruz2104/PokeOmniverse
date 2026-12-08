@@ -36,12 +36,13 @@ public class RandomizerService
         var psi = new ProcessStartInfo
         {
             FileName = javaExe,
-            Arguments = $"{JavaRuntimeHelper.HeapArgs} -cp \"{JavaRuntimeHelper.Classpath(pokeRandoJar, toolsDir)}\" PokeOmniRandomizerBridge dump-settings AAgEBQT///////8EAAEeRAIBFAAAFABABAABGAAAAAAAAAAAMgQyAQAICTIAAAAyAAIAAADrg9jjwziK",
+            Arguments = $"{JavaRuntimeHelper.JvmArgs} -cp \"{JavaRuntimeHelper.Classpath(pokeRandoJar, toolsDir)}\" PokeOmniRandomizerBridge dump-settings AAgEBQT///////8EAAEeRAIBFAAAFABABAABGAAAAAAAAAAAMgQyAQAICTIAAAAyAAIAAADrg9jjwziK",
             UseShellExecute = false,
             RedirectStandardOutput = true,
             RedirectStandardError = true,
             CreateNoWindow = true,
-            StandardOutputEncoding = Encoding.UTF8
+            StandardOutputEncoding = Encoding.UTF8,
+            StandardErrorEncoding = Encoding.UTF8
         };
 
         try
@@ -84,12 +85,13 @@ public class RandomizerService
         var psi = new ProcessStartInfo
         {
             FileName = javaExe,
-            Arguments = $"{JavaRuntimeHelper.HeapArgs} -cp \"{JavaRuntimeHelper.Classpath(pokeRandoJar, toolsDir)}\" PokeOmniRandomizerBridge dump-settings \"{settingsStringOrFile}\"",
+            Arguments = $"{JavaRuntimeHelper.JvmArgs} -cp \"{JavaRuntimeHelper.Classpath(pokeRandoJar, toolsDir)}\" PokeOmniRandomizerBridge dump-settings \"{settingsStringOrFile}\"",
             UseShellExecute = false,
             RedirectStandardOutput = true,
             RedirectStandardError = true,
             CreateNoWindow = true,
-            StandardOutputEncoding = Encoding.UTF8
+            StandardOutputEncoding = Encoding.UTF8,
+            StandardErrorEncoding = Encoding.UTF8
         };
 
         try
@@ -136,7 +138,7 @@ public class RandomizerService
         }
         await File.WriteAllTextAsync(tempProps, sb.ToString(), new UTF8Encoding(false));
 
-        string args = $"{JavaRuntimeHelper.HeapArgs} -cp \"{JavaRuntimeHelper.Classpath(pokeRandoJar, toolsDir)}\" PokeOmniRandomizerBridge build-settings \"{tempProps}\"";
+        string args = $"{JavaRuntimeHelper.JvmArgs} -cp \"{JavaRuntimeHelper.Classpath(pokeRandoJar, toolsDir)}\" PokeOmniRandomizerBridge build-settings \"{tempProps}\"";
         if (!string.IsNullOrEmpty(exportRnqsPath))
         {
             args += $" \"{exportRnqsPath}\"";
@@ -150,7 +152,8 @@ public class RandomizerService
             RedirectStandardOutput = true,
             RedirectStandardError = true,
             CreateNoWindow = true,
-            StandardOutputEncoding = Encoding.UTF8
+            StandardOutputEncoding = Encoding.UTF8,
+            StandardErrorEncoding = Encoding.UTF8
         };
 
         try
@@ -217,7 +220,7 @@ public class RandomizerService
         progress?.Report("Iniciando motor de randomización PokeRandoZX...");
         SystemLogger.Instance.Info("RANDOMIZER", $"Randomizando ROM '{sourceRom}' -> '{targetRom}' con semilla {actualSeed}");
 
-        string args = $"{JavaRuntimeHelper.HeapArgs} -cp \"{JavaRuntimeHelper.Classpath(pokeRandoJar, toolsDir)}\" PokeOmniRandomizerBridge randomize \"{sourceRom}\" \"{targetRom}\" \"{tempProps}\" {actualSeed} {makeLog.ToString().ToLowerInvariant()} {makeNuzlockeGuide.ToString().ToLowerInvariant()} {makeEvoGuide.ToString().ToLowerInvariant()}";
+        string args = $"{JavaRuntimeHelper.JvmArgs} -cp \"{JavaRuntimeHelper.Classpath(pokeRandoJar, toolsDir)}\" PokeOmniRandomizerBridge randomize \"{sourceRom}\" \"{targetRom}\" \"{tempProps}\" {actualSeed} {makeLog.ToString().ToLowerInvariant()} {makeNuzlockeGuide.ToString().ToLowerInvariant()} {makeEvoGuide.ToString().ToLowerInvariant()}";
 
         var psi = new ProcessStartInfo
         {
@@ -227,7 +230,8 @@ public class RandomizerService
             RedirectStandardOutput = true,
             RedirectStandardError = true,
             CreateNoWindow = true,
-            StandardOutputEncoding = Encoding.UTF8
+            StandardOutputEncoding = Encoding.UTF8,
+            StandardErrorEncoding = Encoding.UTF8
         };
 
         try

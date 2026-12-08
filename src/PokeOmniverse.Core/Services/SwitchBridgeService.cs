@@ -167,8 +167,8 @@ public static class SwitchBridgeService
 
         string cache = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
             "PokeOmniverse", "switch", titleId);
-        // "formato 2": la extracción incluye también los scripts (bin/script/amx).
-        string stamp = "formato 2|" + Stamp(romPath) + "|" + (update != null ? Stamp(update) : "sin actualización");
+        // "formato 3": la extracción incluye también los scripts (bin/script/amx) y la escena de elegir inicial.
+        string stamp = "formato 3|" + Stamp(romPath) + "|" + (update != null ? Stamp(update) : "sin actualización");
         string stampFile = Path.Combine(cache, "origen.txt");
 
         if (File.Exists(stampFile) && File.ReadAllText(stampFile) == stamp && File.Exists(Path.Combine(cache, "titleid.txt")))

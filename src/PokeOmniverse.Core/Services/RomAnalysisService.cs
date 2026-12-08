@@ -387,12 +387,13 @@ public class RomAnalysisService
                 var psi = new ProcessStartInfo
                 {
                     FileName = javaExe,
-                    Arguments = $"{JavaRuntimeHelper.HeapArgs} -cp \"{JavaRuntimeHelper.Classpath(pokeRandoJar, toolsDir)}\" PokeOmniInspector \"{romPath}\" all",
+                    Arguments = $"{JavaRuntimeHelper.JvmArgs} -cp \"{JavaRuntimeHelper.Classpath(pokeRandoJar, toolsDir)}\" PokeOmniInspector \"{romPath}\" all",
                     UseShellExecute = false,
                     RedirectStandardOutput = true,
                     RedirectStandardError = true,
                     CreateNoWindow = true,
-                    StandardOutputEncoding = Encoding.UTF8
+                    StandardOutputEncoding = Encoding.UTF8,
+                    StandardErrorEncoding = Encoding.UTF8
                 };
 
                 using var proc = Process.Start(psi);

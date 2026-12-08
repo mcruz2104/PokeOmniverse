@@ -277,7 +277,7 @@ public partial class ShopExplorerView : UserControl
 
     private void TxtItemBuyPrice_LostFocus(object sender, RoutedEventArgs e)
     {
-        if (sender is TextBox tb && tb.Tag is RomItemPrice item)
+        if (sender is TextBox tb && tb.DataContext is RomItemPrice item)
         {
             if (int.TryParse(tb.Text, out int newPrice))
             {

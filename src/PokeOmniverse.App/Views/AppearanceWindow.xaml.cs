@@ -21,9 +21,9 @@ public partial class AppearanceWindow : Window
 {
     private enum ColorTarget { Accent, Secondary, Success }
 
-    private static readonly string[] Fonts =
+    private static readonly string[] WindowsFonts =
     {
-        AppFonts.Pixel8, AppFonts.Pixel, "Segoe UI", "Segoe UI Variable Display", "Bahnschrift", "Calibri", "Candara", "Corbel",
+        "Segoe UI", "Segoe UI Variable Display", "Bahnschrift", "Calibri", "Candara", "Corbel",
         "Trebuchet MS", "Verdana", "Tahoma", "Georgia", "Cascadia Code", "Consolas", "Comic Sans MS"
     };
 
@@ -41,12 +41,33 @@ public partial class AppearanceWindow : Window
         _snapshot = ThemeService.Instance.Current.Clone();
         _work = _snapshot.Clone();
 
-        foreach (var font in Fonts)
-            CmbFont.Items.Add(new ComboBoxItem { Content = font, FontFamily = AppFonts.Create(font), Tag = font, Style = (Style)FindResource("ModernComboBoxItem") });
+        // Primero las fuentes pixel que lleva la app (cada una escrita con su propia letra) y
+        // después las de Windows; los dos títulos no se pueden elegir.
+        AddFontHeader("Loc_Ui_PixelFonts");
+        foreach (var font in AppFonts.Bundled)
+            AddFont(font.Name);
+        AddFontHeader("Loc_Ui_WindowsFonts");
+        foreach (var font in WindowsFonts)
+            AddFont(font);
 
         BuildSwatches();
         Picker.ColorChanged += Picker_ColorChanged;
         LoadFromWork();
+
+        ThemeService.Instance.ThemeChanged += UpdateFontInfo;
+        Closed += (_, _) => ThemeService.Instance.ThemeChanged -= UpdateFontInfo;
+        UpdateFontInfo();
+    }
+
+    private void AddFont(string font) =>
+        CmbFont.Items.Add(new ComboBoxItem { Content = font, FontFamily = AppFonts.Create(font), Tag = font, Style = (Style)FindResource("ModernComboBoxItem") });
+
+    private void AddFontHeader(string key)
+    {
+        var header = new ComboBoxItem { IsEnabled = false, Focusable = false, FontWeight = FontWeights.Bold, Style = (Style)FindResource("ModernComboBoxItem") };
+        header.SetResourceReference(ContentControl.ContentProperty, key);
+        header.SetResourceReference(ForegroundProperty, "BrushTextSecondary");
+        CmbFont.Items.Add(header);
     }
 
     // ---------- Carga de controles ----------
@@ -61,8 +82,9 @@ public partial class AppearanceWindow : Window
         SldGlow.Value = Math.Round(_work.HeaderGlow * 100);
         SldScale.Value = Math.Round(_work.UiScale * 100);
         SldRound.Value = Math.Round(_work.Roundness * 100);
-        CmbFont.SelectedItem = CmbFont.Items.OfType<ComboBoxItem>().FirstOrDefault(i => (string)i.Tag == _work.FontFamily)
-                               ?? CmbFont.Items[0];
+        SldFontSize.Value = Math.Round(_work.FontScale * 100);
+        CmbFont.SelectedItem = CmbFont.Items.OfType<ComboBoxItem>().FirstOrDefault(i => i.Tag is string tag && string.Equals(tag, _work.FontFamily, StringComparison.OrdinalIgnoreCase))
+                               ?? CmbFont.Items.OfType<ComboBoxItem>().First(i => i.Tag is string);
         UpdateSliderLabels();
         LoadPickerForTarget();
         _loading = false;
@@ -271,13 +293,14 @@ public partial class AppearanceWindow : Window
 
     private void Slider_ValueChanged(object sender, RoutedPropertyChangedEventArgs<double> e)
     {
-        if (TxtRound == null || CmbFont == null) return; // todavía construyendo la ventana
+        if (TxtRound == null || CmbFont == null || TxtFontInfo == null) return; // todavía construyendo la ventana
         UpdateSliderLabels();
         if (_loading) return;
         _work.BackgroundTint = SldTint.Value / 100;
         _work.HeaderGlow = SldGlow.Value / 100;
         _work.UiScale = SldScale.Value / 100;
         _work.Roundness = SldRound.Value / 100;
+        _work.FontScale = SldFontSize.Value / 100;
         ApplyLive();
     }
 
@@ -287,6 +310,29 @@ public partial class AppearanceWindow : Window
         TxtGlow.Text = $"{Math.Round(SldGlow.Value)} %";
         TxtScale.Text = $"{Math.Round(SldScale.Value)} %";
         TxtRound.Text = $"{Math.Round(SldRound.Value)} %";
+        TxtFontSize.Text = $"{Math.Round(SldFontSize.Value)} %";
+    }
+
+    /// <summary>
+    /// Debajo de "Tamaño de la letra": a cuántos píxeles queda el texto y, con las fuentes pixel,
+    /// si se ve nítida o con qué valores de la barra se vería nítida.
+    /// </summary>
+    private void UpdateFontInfo()
+    {
+        var theme = ThemeService.Instance;
+        bool english = LocalizationService.Instance.CurrentLanguage == AppLanguage.English;
+        string px = theme.BodyPixels.ToString("0.#", System.Globalization.CultureInfo.InvariantCulture);
+        string text = english ? $"Body text: {px} px" : $"Texto normal: {px} px";
+        if (theme.BodyIsCrisp)
+            text += " · " + LocalizationService.Instance.GetString("Loc_Ui_Sharp");
+        else if (theme.CrispTextPercents.Count > 0)
+        {
+            var values = theme.CrispTextPercents.Select(p => $"{p} %").ToList();
+            string list = values.Count == 1 ? values[0]
+                : string.Join(", ", values.Take(values.Count - 1)) + (english ? " or " : " o ") + values[^1];
+            text += english ? $" · sharp at {list}" : $" · nítida al {list}";
+        }
+        TxtFontInfo.Text = text;
     }
 
     private void CmbFont_SelectionChanged(object sender, SelectionChangedEventArgs e)

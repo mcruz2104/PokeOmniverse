@@ -19,10 +19,12 @@ public static class JavaRuntimeHelper
     private static bool _verifiedJarMatches;
 
     /// <summary>
-    /// Memoria máxima para Java. Las ROMs de 3DS necesitan bastante (con el valor por defecto de Java el
-    /// inspector puede quedarse sin memoria en equipos con poca RAM). Es el mismo valor que ya usaba el randomizer.
+    /// Opciones de Java para todas las herramientas. Memoria máxima: las ROMs de 3DS necesitan bastante (con el
+    /// valor por defecto de Java el inspector puede quedarse sin memoria en equipos con poca RAM). Salida en UTF-8:
+    /// sin ello Java escribe en la codificación de Windows y los textos con tildes de las ROMs en español
+    /// ("Líder", "Estándar") llegaban como "L�der" al leerlos aquí como UTF-8.
     /// </summary>
-    public const string HeapArgs = "-Xmx3584M";
+    public const string JvmArgs = "-Xmx3584M -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8 -Dsun.stdout.encoding=UTF-8 -Dsun.stderr.encoding=UTF-8";
 
     private static string JavaExeName => OperatingSystem.IsWindows() ? "java.exe" : "java";
 

@@ -8,7 +8,6 @@
              d:DesignHeight="1050" d:DesignWidth="1180">
     <Grid Margin="20">
         <Grid.RowDefinitions>
-            <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
@@ -16,7 +15,11 @@
         <!-- ================================================================= -->
         <!-- HEADER: Title, ROM Badge, Presets & Seed                         -->
         <!-- ================================================================= -->
-        <Border Grid.Row="0" Background="{DynamicResource BrushCardBg}" BorderBrush="{DynamicResource BrushCardBorder}" BorderThickness="1" CornerRadius="14" Padding="18,14" Margin="0,0,0,14">
+        <!-- Cabecera, pestañas y opciones se desplazan juntas: en una ventana baja las opciones no se quedan
+             en una franja mínima. Solo la barra de acciones de abajo queda siempre a la vista. -->
+        <ScrollViewer x:Name="RandomizerScroll" Grid.Row="0" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel>
+        <Border Background="{DynamicResource BrushCardBg}" BorderBrush="{DynamicResource BrushCardBorder}" BorderThickness="1" CornerRadius="14" Padding="18,14" Margin="0,0,0,14">
             <Grid>
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto" />
@@ -25,23 +28,19 @@
                 </Grid.RowDefinitions>
 
                 <!-- Row 1: Title & Seed -->
-                <Grid Grid.Row="0" Margin="0,0,0,10">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="Auto" />
-                    </Grid.ColumnDefinitions>
+                <controls:AdaptiveRow LineSpacing="10" Spacing="16" Grid.Row="0" Margin="0,0,0,10">
 
-                    <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,16,0">
-                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                            <TextBlock controls:PixelText.Text="{DynamicResource Loc_RandTitle}" FontSize="{DynamicResource FsTitle}" FontFamily="{DynamicResource AppDisplayFont}" FontWeight="ExtraBold" Foreground="{DynamicResource BrushTextPrimary}" />
-                            <Border Background="{DynamicResource BrushCardBgHover}" BorderBrush="{DynamicResource BrushBrandPrimary}" BorderThickness="1" CornerRadius="6" Padding="8,2" Margin="12,0,0,0">
+                    <StackPanel VerticalAlignment="Center">
+                        <WrapPanel VerticalAlignment="Center">
+                            <TextBlock Margin="0,0,12,0" TextWrapping="Wrap" controls:PixelText.Text="{DynamicResource Loc_RandTitle}" FontSize="{DynamicResource FsTitle}" FontFamily="{DynamicResource AppDisplayFont}" FontWeight="ExtraBold" Foreground="{DynamicResource BrushTextPrimary}" />
+                            <Border Background="{DynamicResource BrushCardBgHover}" BorderBrush="{DynamicResource BrushBrandPrimary}" BorderThickness="1" CornerRadius="6" Padding="8,2">
                                 <TextBlock Text="{DynamicResource Loc_RandBadge}" FontSize="{DynamicResource FsSmall}" FontWeight="Bold" Foreground="{DynamicResource BrushBrandPrimary}" />
                             </Border>
-                        </StackPanel>
-                        <TextBlock x:Name="ActiveRomNotice" TextWrapping="Wrap" Text="{DynamicResource Loc_RandNoRomNotice}" FontSize="{DynamicResource FsBody}" Foreground="{DynamicResource BrushTextSecondary}" Margin="0,3,0,0" />
+                        </WrapPanel>
+                        <controls:FitWidth><TextBlock x:Name="ActiveRomNotice" TextWrapping="Wrap" Text="{DynamicResource Loc_RandNoRomNotice}" FontSize="{DynamicResource FsBody}" Foreground="{DynamicResource BrushTextSecondary}" Margin="0,3,0,0" /></controls:FitWidth>
                     </StackPanel>
 
-                    <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
                         <TextBlock Text="{DynamicResource Loc_SeedLabel}" FontSize="{DynamicResource FsBody}" FontWeight="Bold" Foreground="{DynamicResource BrushAmber}" VerticalAlignment="Center" Margin="14,0,8,0" />
                         <TextBox x:Name="SeedInput" ToolTip="{DynamicResource Loc_SeedInputTip}" Width="160" Style="{StaticResource ModernTextBox}" Text="123456" Height="{DynamicResource CtlHeight}" VerticalContentAlignment="Center" />
                         <Button ToolTip="{DynamicResource Loc_BtnRandomSeedTip}" Style="{StaticResource ModernButton}" Click="RandomSeed_Click" Margin="6,0,0,0" Height="{DynamicResource CtlHeight}" Padding="10,0">
@@ -51,7 +50,7 @@
                             </StackPanel>
                         </Button>
                     </StackPanel>
-                </Grid>
+                </controls:AdaptiveRow>
 
                 <!-- Row 2: Presets & profile tools (bajan de linea si no caben) -->
                 <WrapPanel x:Name="PresetBarPanel" Grid.Row="1" Orientation="Horizontal" VerticalAlignment="Center">
@@ -80,11 +79,11 @@
                     <StackPanel>
                         <DockPanel LastChildFill="True">
                             <Button DockPanel.Dock="Right" Style="{StaticResource ModernButton}" Content="{DynamicResource Loc_Ui_OpenInPknx}" Click="OpenPkNx_Click" Padding="10,4" Margin="10,0,0,0" FontSize="{DynamicResource FsBody}" ToolTip="{DynamicResource Loc_Ui_LaunchPknxForThisNintendoSwitchGame}" />
-                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                <controls:PixelIcon Kind="gamepad" FontSize="{DynamicResource FsBody}" Margin="0,0,8,0" VerticalAlignment="Center" />
-                                <TextBlock Text="MODO NINTENDO SWITCH ACTIVO:" FontWeight="Bold" Foreground="#FB7185" VerticalAlignment="Center" Margin="0,0,6,0" FontSize="{DynamicResource FsBody}" />
+                            <DockPanel VerticalAlignment="Center">
+                                <controls:PixelIcon DockPanel.Dock="Left" Kind="gamepad" FontSize="{DynamicResource FsBody}" Margin="0,0,8,0" VerticalAlignment="Center" />
+                                <TextBlock DockPanel.Dock="Left" Text="MODO NINTENDO SWITCH ACTIVO:" FontWeight="Bold" Foreground="#FB7185" VerticalAlignment="Center" Margin="0,0,6,0" FontSize="{DynamicResource FsBody}" />
                                 <TextBlock x:Name="TxtSwitchBannerDetail" Text="{DynamicResource Loc_Ui_SameOptionsAsTheOtherGamesGreyedOutOnesD}" Foreground="{DynamicResource BrushTextSecondary}" VerticalAlignment="Center" FontSize="{DynamicResource FsBody}" TextWrapping="Wrap" />
-                            </StackPanel>
+                            </DockPanel>
                         </DockPanel>
                         <Grid Margin="0,8,0,0">
                             <Grid.ColumnDefinitions>
@@ -104,7 +103,7 @@
         <!-- ================================================================= -->
         <!-- TAB NAVIGATION BAR (The 8 Official Tabs) - CLÁSICO NDS / 3DS      -->
         <!-- ================================================================= -->
-        <Grid x:Name="ClassicRandomizerContainer" Grid.Row="1" Visibility="Visible">
+        <Grid x:Name="ClassicRandomizerContainer" Visibility="Visible">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="*" />
@@ -113,7 +112,7 @@
             <!-- Navigation Buttons Bar -->
             <Border Grid.Row="0" Background="{DynamicResource BrushCardBg}" BorderBrush="{DynamicResource BrushCardBorder}" BorderThickness="1" CornerRadius="10" Padding="4" Margin="0,0,0,12">
                 <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Disabled">
-                    <StackPanel Orientation="Horizontal">
+                    <WrapPanel Orientation="Horizontal">
                         <RadioButton x:Name="TabBtnTraits" Content="{DynamicResource Loc_TabTraits}" Style="{StaticResource SubtabRadioButton}" IsChecked="True" Checked="TabNav_Checked" Margin="2,0" />
                         <RadioButton x:Name="TabBtnStarters" Content="{DynamicResource Loc_TabStarters}" Style="{StaticResource SubtabRadioButton}" Checked="TabNav_Checked" Margin="2,0" />
                         <RadioButton x:Name="TabBtnMoves" Content="{DynamicResource Loc_TabMoves}" Style="{StaticResource SubtabRadioButton}" Checked="TabNav_Checked" Margin="2,0" />
@@ -121,12 +120,12 @@
                         <RadioButton x:Name="TabBtnWild" Content="{DynamicResource Loc_TabWild}" Style="{StaticResource SubtabRadioButton}" Checked="TabNav_Checked" Margin="2,0" />
                         <RadioButton x:Name="TabBtnTms" Content="{DynamicResource Loc_TabTms}" Style="{StaticResource SubtabRadioButton}" Checked="TabNav_Checked" Margin="2,0" />
                         <RadioButton x:Name="TabBtnItems" Content="{DynamicResource Loc_TabItems}" Style="{StaticResource SubtabRadioButton}" Checked="TabNav_Checked" Margin="2,0" />
-                    </StackPanel>
+                    </WrapPanel>
                 </ScrollViewer>
             </Border>
 
             <!-- Tab Contents Container -->
-            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <Border Grid.Row="1">
                 <Grid>
 
                     <!-- ========================================================= -->
@@ -137,22 +136,17 @@
                         <Border Style="{StaticResource ModernCard}" Margin="0,0,0,12">
                             <StackPanel>
                                 <TextBlock Text="{DynamicResource Loc_BaseStatsGroup}" FontSize="{DynamicResource FsBody}" FontWeight="Bold" Foreground="{DynamicResource BrushTextPrimary}" Margin="0,0,0,8" />
-                                <Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*" />
-                                        <ColumnDefinition Width="*" />
-                                        <ColumnDefinition Width="*" />
-                                    </Grid.ColumnDefinitions>
+                                <controls:FlowColumns ColumnSpacing="24" MinColumnWidth="240">
 
                                     <!-- Col 1: Radios -->
-                                    <StackPanel Grid.Column="0" Margin="0,0,24,0">
+                                    <StackPanel>
                                         <RadioButton x:Name="RadioBaseStatsUnchanged" ToolTip="{DynamicResource Loc_BaseStatsUnchangedDesc}" GroupName="BaseStats" Content="{DynamicResource Loc_OptUnchanged}" IsChecked="True" />
                                         <RadioButton x:Name="RadioBaseStatsShuffle" ToolTip="{DynamicResource Loc_BaseStatsShuffleDesc}" GroupName="BaseStats" Content="{DynamicResource Loc_OptShuffle}" />
                                         <RadioButton x:Name="RadioBaseStatsRandom" ToolTip="{DynamicResource Loc_BaseStatsRandomDesc}" GroupName="BaseStats" Content="{DynamicResource Loc_OptRandom}" />
                                     </StackPanel>
 
                                     <!-- Col 2: Checkboxes -->
-                                    <StackPanel Grid.Column="1" Margin="0,0,24,0">
+                                    <StackPanel>
                                         <CheckBox x:Name="ChkBaseStatsFollowEvolutions" ToolTip="{DynamicResource Loc_BaseStatsFollowEvolutionsDesc}" Content="{DynamicResource Loc_BaseStatsFollowEvolutions}" />
                                         <CheckBox x:Name="ChkBaseStatsFollowMegas" ToolTip="{DynamicResource Loc_BaseStatsFollowMegasDesc}" Content="{DynamicResource Loc_BaseStatsFollowMegas}" />
                                         <CheckBox x:Name="ChkAssignEvoStatsRandomly" ToolTip="{DynamicResource Loc_AssignEvoStatsRandomlyDesc}" Content="{DynamicResource Loc_AssignEvoStatsRandomly}" />
@@ -168,9 +162,9 @@
                                     </StackPanel>
 
                                     <!-- Col 3: EXP Standardize -->
-                                    <StackPanel Grid.Column="2" Margin="16,0,0,0">
-                                        <DockPanel Margin="0,2">
-                                            <CheckBox x:Name="ChkStandardizeExpCurves" ToolTip="{DynamicResource Loc_StandardizeExpCurvesDesc}" Content="{DynamicResource Loc_StandardizeExpCurves}" DockPanel.Dock="Left" VerticalAlignment="Center" />
+                                    <StackPanel>
+                                        <WrapPanel Margin="0,2">
+                                            <CheckBox x:Name="ChkStandardizeExpCurves" ToolTip="{DynamicResource Loc_StandardizeExpCurvesDesc}" Content="{DynamicResource Loc_StandardizeExpCurves}" VerticalAlignment="Center" />
                                             <ComboBox x:Name="CmbExpCurve" ToolTip="{DynamicResource Loc_ExpCurveDesc}" Style="{StaticResource ModernComboBox}" Width="230" HorizontalAlignment="Left" Margin="8,0,0,0" Height="{DynamicResource CtlHeight}">
                                                 <ComboBoxItem Tag="Medium Fast" Content="{DynamicResource Loc_ExpMediumFast}" IsSelected="True" />
                                                 <ComboBoxItem Tag="Erratic" Content="{DynamicResource Loc_ExpErratic}" />
@@ -179,27 +173,22 @@
                                                 <ComboBoxItem Tag="Slow" Content="{DynamicResource Loc_ExpSlow}" />
                                                 <ComboBoxItem Tag="Fluctuating" Content="{DynamicResource Loc_ExpFluctuating}" />
                                             </ComboBox>
-                                        </DockPanel>
+                                        </WrapPanel>
                                         <StackPanel Margin="24,4,0,0">
                                             <RadioButton x:Name="RadioExpLegendariesSlow" ToolTip="{DynamicResource Loc_ExpLegendariesSlowDesc}" GroupName="ExpGroup" Content="{DynamicResource Loc_ExpLegendariesSlow}" IsChecked="True" />
                                             <RadioButton x:Name="RadioExpStrongLegendariesSlow" ToolTip="{DynamicResource Loc_ExpStrongLegendariesSlowDesc}" GroupName="ExpGroup" Content="{DynamicResource Loc_ExpStrongLegendariesSlow}" />
                                             <RadioButton x:Name="RadioExpAllPokemon" ToolTip="{DynamicResource Loc_ExpAllPokemonDesc}" GroupName="ExpGroup" Content="{DynamicResource Loc_ExpAllPokemon}" />
                                         </StackPanel>
                                     </StackPanel>
-                                </Grid>
+                                </controls:FlowColumns>
                             </StackPanel>
                         </Border>
 
                         <!-- Row 2: Types & Abilities -->
-                        <Grid Margin="0,0,0,12">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*" />
-                                <ColumnDefinition Width="12" />
-                                <ColumnDefinition Width="3*" />
-                            </Grid.ColumnDefinitions>
+                        <controls:FlowColumns Weights="1,3" ColumnSpacing="12" MinColumnWidth="230" Margin="0,0,0,12">
 
                             <!-- Pokemon Types -->
-                            <Border Grid.Column="0" Style="{StaticResource ModernCard}">
+                            <Border Style="{StaticResource ModernCard}">
                                 <StackPanel>
                                     <TextBlock Text="{DynamicResource Loc_PokemonTypesGroup}" FontSize="{DynamicResource FsBody}" FontWeight="Bold" Foreground="{DynamicResource BrushTextPrimary}" Margin="0,0,0,8" />
                                     <RadioButton x:Name="RadioTypesUnchanged" ToolTip="{DynamicResource Loc_TypesUnchangedDesc}" GroupName="PokemonTypes" Content="{DynamicResource Loc_OptUnchanged}" IsChecked="True" />
@@ -212,61 +201,50 @@
                             </Border>
 
                             <!-- Pokemon Abilities -->
-                            <Border Grid.Column="2" Style="{StaticResource ModernCard}">
+                            <Border Style="{StaticResource ModernCard}">
                                 <StackPanel>
                                     <TextBlock Text="{DynamicResource Loc_PokemonAbilitiesGroup}" FontSize="{DynamicResource FsBody}" FontWeight="Bold" Foreground="{DynamicResource BrushTextPrimary}" Margin="0,0,0,8" />
-                                    <Grid>
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="Auto" />
-                                            <ColumnDefinition Width="*" />
-                                            <ColumnDefinition Width="*" />
-                                            <ColumnDefinition Width="*" />
-                                        </Grid.ColumnDefinitions>
+                                    <controls:FlowColumns Weights="0.7,1,1,1" ColumnSpacing="16" MinColumnWidth="150">
 
-                                        <StackPanel Grid.Column="0" Margin="0,0,24,0">
+                                        <StackPanel>
                                             <RadioButton x:Name="RadioAbilitiesUnchanged" ToolTip="{DynamicResource Loc_AbilitiesUnchangedDesc}" GroupName="Abilities" Content="{DynamicResource Loc_OptUnchanged}" IsChecked="True" />
                                             <RadioButton x:Name="RadioAbilitiesRandomize" ToolTip="{DynamicResource Loc_AbilitiesRandomizeDesc}" GroupName="Abilities" Content="{DynamicResource Loc_OptRandom}" />
                                         </StackPanel>
 
-                                        <StackPanel Grid.Column="1">
+                                        <StackPanel>
                                             <CheckBox x:Name="ChkAllowWonderGuard" ToolTip="{DynamicResource Loc_AllowWonderGuardDesc}" Content="{DynamicResource Loc_AbilitiesAllowWonderGuard}" />
                                             <CheckBox x:Name="ChkAbilitiesFollowEvolutions" ToolTip="{DynamicResource Loc_AbilitiesFollowEvolutionsDesc}" Content="{DynamicResource Loc_AbilitiesFollowEvolutions}" />
                                             <CheckBox x:Name="ChkBanTrappingAbilities" ToolTip="{DynamicResource Loc_BanTrappingAbilitiesDesc}" Content="{DynamicResource Loc_AbilitiesTrapping}" />
                                         </StackPanel>
 
-                                        <StackPanel Grid.Column="2">
+                                        <StackPanel>
                                             <CheckBox x:Name="ChkWeighDuplicateAbilities" ToolTip="{DynamicResource Loc_WeighDuplicateAbilitiesDesc}" Content="{DynamicResource Loc_AbilitiesCombineDuplicate}" />
                                             <CheckBox x:Name="ChkAbilitiesFollowMegas" ToolTip="{DynamicResource Loc_AbilitiesFollowMegasDesc}" Content="{DynamicResource Loc_AbilitiesFollowMegas}" />
                                             <CheckBox x:Name="ChkBanNegativeAbilities" ToolTip="{DynamicResource Loc_BanNegativeAbilitiesDesc}" Content="{DynamicResource Loc_AbilitiesNegative}" />
                                         </StackPanel>
 
-                                        <StackPanel Grid.Column="3">
+                                        <StackPanel>
                                             <CheckBox x:Name="ChkEnsureTwoAbilities" ToolTip="{DynamicResource Loc_EnsureTwoAbilitiesDesc}" Content="{DynamicResource Loc_AbilitiesEnsureTwo}" />
                                             <CheckBox x:Name="ChkBanBadAbilities" ToolTip="{DynamicResource Loc_BanBadAbilitiesDesc}" Content="{DynamicResource Loc_AbilitiesBad}" />
                                         </StackPanel>
-                                    </Grid>
+                                    </controls:FlowColumns>
                                 </StackPanel>
                             </Border>
-                        </Grid>
+                        </controls:FlowColumns>
 
                         <!-- Row 3: Pokemon Evolutions -->
                         <Border Style="{StaticResource ModernCard}">
                             <StackPanel>
                                 <TextBlock Text="{DynamicResource Loc_PokemonEvolutionsGroup}" FontSize="{DynamicResource FsBody}" FontWeight="Bold" Foreground="{DynamicResource BrushTextPrimary}" Margin="0,0,0,8" />
-                                <Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*" />
-                                        <ColumnDefinition Width="*" />
-                                        <ColumnDefinition Width="*" />
-                                    </Grid.ColumnDefinitions>
+                                <controls:FlowColumns ColumnSpacing="24" MinColumnWidth="240">
 
-                                    <StackPanel Grid.Column="0">
+                                    <StackPanel>
                                         <RadioButton x:Name="RadioEvosUnchanged" ToolTip="{DynamicResource Loc_EvosUnchangedDesc}" GroupName="Evolutions" Content="{DynamicResource Loc_OptUnchanged}" IsChecked="True" />
                                         <RadioButton x:Name="RadioEvosRandom" ToolTip="{DynamicResource Loc_EvosRandomDesc}" GroupName="Evolutions" Content="{DynamicResource Loc_OptRandom}" />
                                         <RadioButton x:Name="RadioEvosRandomEveryLevel" ToolTip="{DynamicResource Loc_EvosRandomEveryLevelDesc}" GroupName="Evolutions" Content="{DynamicResource Loc_EvosRandomEveryLevel}" />
                                     </StackPanel>
 
-                                    <StackPanel Grid.Column="1">
+                                    <StackPanel>
                                         <CheckBox x:Name="ChkEvosSimilarStrength" ToolTip="{DynamicResource Loc_EvosSimilarStrengthDesc}" Content="{DynamicResource Loc_EvosSimilarStrength}" />
                                         <CheckBox x:Name="ChkEvosSameTyping" ToolTip="{DynamicResource Loc_EvosSameTypingDesc}" Content="{DynamicResource Loc_EvosSameTyping}" />
                                         <CheckBox x:Name="ChkEvosMaxThreeStages" ToolTip="{DynamicResource Loc_EvosMaxThreeStagesDesc}" Content="{DynamicResource Loc_EvosLimitThreeStages}" />
@@ -274,12 +252,12 @@
                                         <CheckBox x:Name="ChkEvosAllowAltFormes" ToolTip="{DynamicResource Loc_EvosAllowAltFormesDesc}" Content="{DynamicResource Loc_EvosAllowAltFormes}" />
                                     </StackPanel>
 
-                                    <StackPanel Grid.Column="2">
+                                    <StackPanel>
                                         <CheckBox x:Name="ChkChangeImpossibleEvos" ToolTip="{DynamicResource Loc_ChangeImpossibleEvosDesc}" Content="{DynamicResource Loc_ChangeImpossibleEvos}" IsChecked="True" />
                                         <CheckBox x:Name="ChkMakeEvosEasier" ToolTip="{DynamicResource Loc_MakeEvosEasierDesc}" Content="{DynamicResource Loc_MakeEvosEasier}" />
                                         <CheckBox x:Name="ChkRemoveTimeBasedEvos" ToolTip="{DynamicResource Loc_RemoveTimeBasedEvosDesc}" Content="{DynamicResource Loc_RemoveTimeBasedEvos}" />
                                     </StackPanel>
-                                </Grid>
+                                </controls:FlowColumns>
                             </StackPanel>
                         </Border>
                     </StackPanel>
@@ -292,35 +270,31 @@
                         <Border Style="{StaticResource ModernCard}" Margin="0,0,0,12">
                             <StackPanel>
                                 <TextBlock Text="{DynamicResource Loc_StartersGroup}" FontSize="{DynamicResource FsBody}" FontWeight="Bold" Foreground="{DynamicResource BrushTextPrimary}" Margin="0,0,0,8" />
-                                <Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="2*" />
-                                        <ColumnDefinition Width="*" />
-                                    </Grid.ColumnDefinitions>
+                                <controls:FlowColumns Weights="2,1" ColumnSpacing="24" MinColumnWidth="220">
 
                                     <!-- Left Column with Custom Dropdowns -->
-                                    <StackPanel Grid.Column="0">
+                                    <StackPanel>
                                         <RadioButton x:Name="RadioStartersUnchanged" ToolTip="{DynamicResource Loc_StartersUnchangedDesc}" GroupName="Starters" Content="{DynamicResource Loc_OptUnchanged}" IsChecked="True" Checked="RadioStarters_Checked" />
                                         
                                         <!-- Custom Starters Row with the 3 Dropdowns side by side -->
-                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,3">
+                                        <WrapPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,3">
                                             <RadioButton x:Name="RadioStartersCustom" ToolTip="{DynamicResource Loc_StartersCustomDesc}" GroupName="Starters" Content="{DynamicResource Loc_StartersCustom}" Checked="RadioStarters_Checked" VerticalAlignment="Center" Margin="0,0,8,0" />
-                                            <ComboBox x:Name="Starter1Combo" ToolTip="{DynamicResource Loc_Starter1ComboDesc}" Width="220" Height="{DynamicResource CtlHeight}" Style="{StaticResource ModernComboBox}" Margin="0,0,6,0" IsEnabled="False" />
-                                            <ComboBox x:Name="Starter2Combo" ToolTip="{DynamicResource Loc_Starter2ComboDesc}" Width="220" Height="{DynamicResource CtlHeight}" Style="{StaticResource ModernComboBox}" Margin="0,0,6,0" IsEnabled="False" />
-                                            <ComboBox x:Name="Starter3Combo" ToolTip="{DynamicResource Loc_Starter3ComboDesc}" Width="220" Height="{DynamicResource CtlHeight}" Style="{StaticResource ModernComboBox}" Margin="0,0,6,0" IsEnabled="False" />
-                                        </StackPanel>
+                                            <ComboBox x:Name="Starter1Combo" ToolTip="{DynamicResource Loc_Starter1ComboDesc}" Width="220" Height="{DynamicResource CtlHeight}" Style="{StaticResource ModernComboBox}" Margin="0,2,6,2" IsEnabled="False" />
+                                            <ComboBox x:Name="Starter2Combo" ToolTip="{DynamicResource Loc_Starter2ComboDesc}" Width="220" Height="{DynamicResource CtlHeight}" Style="{StaticResource ModernComboBox}" Margin="0,2,6,2" IsEnabled="False" />
+                                            <ComboBox x:Name="Starter3Combo" ToolTip="{DynamicResource Loc_Starter3ComboDesc}" Width="220" Height="{DynamicResource CtlHeight}" Style="{StaticResource ModernComboBox}" Margin="0,2,6,2" IsEnabled="False" />
+                                        </WrapPanel>
 
                                         <RadioButton x:Name="RadioStartersCompletelyRandom" ToolTip="{DynamicResource Loc_StartersCompletelyRandomDesc}" GroupName="Starters" Content="{DynamicResource Loc_StartersCompletelyRandom}" Checked="RadioStarters_Checked" />
                                         <RadioButton x:Name="RadioStartersTwoEvos" ToolTip="{DynamicResource Loc_StartersTwoEvosDesc}" GroupName="Starters" Content="{DynamicResource Loc_StartersTwoEvos}" Checked="RadioStarters_Checked" />
                                     </StackPanel>
 
                                     <!-- Right Column -->
-                                    <StackPanel Grid.Column="1">
+                                    <StackPanel>
                                         <CheckBox x:Name="ChkStartersHeldItems" ToolTip="{DynamicResource Loc_StartersHeldItemsDesc}" Content="{DynamicResource Loc_StartersHeldItems}" />
                                         <CheckBox x:Name="ChkBanBadStarterItems" ToolTip="{DynamicResource Loc_BanBadStarterItemsDesc}" Content="{DynamicResource Loc_BanBadItems}" />
                                         <CheckBox x:Name="ChkStarterAllowAltFormes" ToolTip="{DynamicResource Loc_StarterAllowAltFormesDesc}" Content="{DynamicResource Loc_StartersAllowAltFormes}" />
                                     </StackPanel>
-                                </Grid>
+                                </controls:FlowColumns>
                             </StackPanel>
                         </Border>
 
@@ -328,15 +302,10 @@
                         <Border Style="{StaticResource ModernCard}" Margin="0,0,0,12">
                             <StackPanel>
                                 <TextBlock Text="{DynamicResource Loc_StaticsGroup}" FontSize="{DynamicResource FsBody}" FontWeight="Bold" Foreground="{DynamicResource BrushTextPrimary}" Margin="0,0,0,8" />
-                                <Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*" />
-                                        <ColumnDefinition Width="*" />
-                                        <ColumnDefinition Width="*" />
-                                    </Grid.ColumnDefinitions>
+                                <controls:FlowColumns ColumnSpacing="24" MinColumnWidth="240">
 
                                     <!-- Left Radios -->
-                                    <StackPanel Grid.Column="0">
+                                    <StackPanel>
                                         <RadioButton x:Name="RadioStaticUnchanged" ToolTip="{DynamicResource Loc_StaticUnchangedDesc}" GroupName="StaticPk" Content="{DynamicResource Loc_OptUnchanged}" IsChecked="True" />
                                         <RadioButton x:Name="RadioStaticLegendaryMatching" ToolTip="{DynamicResource Loc_StaticLegendaryMatchingDesc}" GroupName="StaticPk" Content="{DynamicResource Loc_StaticSwapLegendaries}" />
                                         <RadioButton x:Name="RadioStaticCompletelyRandom" ToolTip="{DynamicResource Loc_StaticCompletelyRandomDesc}" GroupName="StaticPk" Content="{DynamicResource Loc_StaticCompletelyRandom}" />
@@ -344,7 +313,7 @@
                                     </StackPanel>
 
                                     <!-- Middle Checkboxes -->
-                                    <StackPanel Grid.Column="1">
+                                    <StackPanel>
                                         <CheckBox x:Name="ChkStaticLimit600" ToolTip="{DynamicResource Loc_StaticLimit600Desc}" Content="{DynamicResource Loc_StaticLimit600}" />
                                         <CheckBox x:Name="ChkLimitMainGameLegendaries" ToolTip="{DynamicResource Loc_LimitMainGameLegendariesDesc}" Content="{DynamicResource Loc_LimitMainGameLegendaries}" />
                                         <CheckBox x:Name="ChkStaticAllowAltFormes" ToolTip="{DynamicResource Loc_StaticAllowAltFormesDesc}" Content="{DynamicResource Loc_StaticAllowAltFormes}" />
@@ -353,10 +322,11 @@
                                     </StackPanel>
 
                                     <!-- Right Slider -->
-                                    <StackPanel Grid.Column="2" Margin="12,0,0,0" Width="460" HorizontalAlignment="Left">
+                                    <controls:CappedWidth Cap="460">
+                                    <StackPanel>
                                         <DockPanel>
-                                            <CheckBox x:Name="ChkStaticLevelModified" ToolTip="{DynamicResource Loc_StaticLevelModifiedDesc}" Content="{DynamicResource Loc_LevelModifier}" DockPanel.Dock="Left" VerticalAlignment="Center" />
-                                            <TextBlock x:Name="TxtStaticLevelVal" Text="0%" Foreground="{DynamicResource BrushBrandPrimary}" FontWeight="Bold" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                                            <TextBlock DockPanel.Dock="Right" Margin="8,0,0,0" x:Name="TxtStaticLevelVal" Text="0%" Foreground="{DynamicResource BrushBrandPrimary}" FontWeight="Bold" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                                            <CheckBox x:Name="ChkStaticLevelModified" ToolTip="{DynamicResource Loc_StaticLevelModifiedDesc}" Content="{DynamicResource Loc_LevelModifier}" VerticalAlignment="Center" />
                                         </DockPanel>
                                         <Slider x:Name="SliderStaticLevelModifier" ToolTip="{DynamicResource Loc_StaticLevelModifierDesc}" Minimum="-50" Maximum="50" Value="0" SmallChange="1" LargeChange="5" TickFrequency="1" IsSnapToTickEnabled="True" Margin="0,6,0,0" ValueChanged="SliderStaticLevelModifier_ValueChanged" />
                                         <Grid Margin="6,2,6,0">
@@ -373,7 +343,8 @@
                                             <TextBlock Grid.Column="3" Text="50" HorizontalAlignment="Right" FontSize="{DynamicResource FsSmall}" Foreground="{DynamicResource BrushTextSecondary}" />
                                         </Grid>
                                     </StackPanel>
-                                </Grid>
+                                    </controls:CappedWidth>
+                                </controls:FlowColumns>
                             </StackPanel>
                         </Border>
 
@@ -381,26 +352,22 @@
                         <Border Style="{StaticResource ModernCard}">
                             <StackPanel>
                                 <TextBlock Text="{DynamicResource Loc_TradesGroup}" FontSize="{DynamicResource FsBody}" FontWeight="Bold" Foreground="{DynamicResource BrushTextPrimary}" Margin="0,0,0,8" />
-                                <Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*" />
-                                        <ColumnDefinition Width="*" />
-                                    </Grid.ColumnDefinitions>
+                                <controls:FlowColumns ColumnSpacing="24" MinColumnWidth="240">
 
-                                    <StackPanel Grid.Column="0">
+                                    <StackPanel>
                                         <RadioButton x:Name="RadioTradesUnchanged" ToolTip="{DynamicResource Loc_TradesUnchangedDesc}" GroupName="Trades" Content="{DynamicResource Loc_OptUnchanged}" IsChecked="True" />
                                         <RadioButton x:Name="RadioTradesGivenOnly" ToolTip="{DynamicResource Loc_TradesGivenOnlyDesc}" GroupName="Trades" Content="{DynamicResource Loc_TradesGivenOnly}" />
                                         <RadioButton x:Name="RadioTradesGivenAndReq" ToolTip="{DynamicResource Loc_TradesGivenAndReqDesc}" GroupName="Trades" Content="{DynamicResource Loc_TradesGivenAndReq}" />
                                         <RadioButton x:Name="RadioTradesAny" ToolTip="{DynamicResource Loc_TradesAnyDesc}" GroupName="Trades" Content="{DynamicResource Loc_TradesAny}" />
                                     </StackPanel>
 
-                                    <StackPanel Grid.Column="1">
+                                    <StackPanel>
                                         <CheckBox x:Name="ChkTradesNicknames" ToolTip="{DynamicResource Loc_TradesNicknamesDesc}" Content="{DynamicResource Loc_TradesNicknames}" />
                                         <CheckBox x:Name="ChkTradesOTs" ToolTip="{DynamicResource Loc_TradesOTsDesc}" Content="{DynamicResource Loc_TradesOTs}" />
                                         <CheckBox x:Name="ChkTradesIVs" ToolTip="{DynamicResource Loc_TradesIVsDesc}" Content="{DynamicResource Loc_TradesIVs}" />
                                         <CheckBox x:Name="ChkTradesItems" ToolTip="{DynamicResource Loc_TradesItemsDesc}" Content="{DynamicResource Loc_TradesItems}" />
                                     </StackPanel>
-                                </Grid>
+                                </controls:FlowColumns>
                             </StackPanel>
                         </Border>
                     </StackPanel>
@@ -413,22 +380,18 @@
                         <Border Style="{StaticResource ModernCard}" Margin="0,0,0,12">
                             <StackPanel>
                                 <TextBlock Text="{DynamicResource Loc_MoveDataGroup}" FontSize="{DynamicResource FsBody}" FontWeight="Bold" Foreground="{DynamicResource BrushTextPrimary}" Margin="0,0,0,8" />
-                                <Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*" />
-                                        <ColumnDefinition Width="*" />
-                                    </Grid.ColumnDefinitions>
+                                <controls:FlowColumns ColumnSpacing="24" MinColumnWidth="240">
 
-                                    <StackPanel Grid.Column="0" Margin="0,0,24,0">
+                                    <StackPanel>
                                         <CheckBox x:Name="ChkRandomizeMovePowers" ToolTip="{DynamicResource Loc_RandomizeMovePowersDesc}" Content="{DynamicResource Loc_RandomizeMovePower}" />
                                         <CheckBox x:Name="ChkRandomizeMoveAccuracies" ToolTip="{DynamicResource Loc_RandomizeMoveAccuraciesDesc}" Content="{DynamicResource Loc_RandomizeMoveAccuracy}" />
                                         <CheckBox x:Name="ChkRandomizeMovePPs" ToolTip="{DynamicResource Loc_RandomizeMovePPsDesc}" Content="{DynamicResource Loc_RandomizeMovePP}" />
                                         <CheckBox x:Name="ChkRandomizeMoveTypes" ToolTip="{DynamicResource Loc_RandomizeMoveTypesDesc}" Content="{DynamicResource Loc_RandomizeMoveTypes}" />
                                     </StackPanel>
 
-                                    <StackPanel Grid.Column="1">
+                                    <StackPanel>
                                         <CheckBox x:Name="ChkRandomizeMoveCategory" ToolTip="{DynamicResource Loc_RandomizeMoveCategoryDesc}" Content="{DynamicResource Loc_RandomizeMoveCategory}" />
-                                        <StackPanel Orientation="Horizontal" Margin="0,3">
+                                        <WrapPanel Orientation="Horizontal" Margin="0,3">
                                             <CheckBox x:Name="ChkUpdateMoves" ToolTip="{DynamicResource Loc_UpdateMovesDesc}" Content="{DynamicResource Loc_UpdateMovesGen}" VerticalAlignment="Center" />
                                             <ComboBox x:Name="CmbUpdateMovesGen" ToolTip="{DynamicResource Loc_UpdateMovesGenDesc}" Style="{StaticResource ModernComboBox}" Width="130" Height="{DynamicResource CtlHeight}" Margin="8,0,0,0" VerticalAlignment="Center">
                                                 <ComboBoxItem Content="Gen 6" />
@@ -436,9 +399,9 @@
                                                 <ComboBoxItem Content="Gen 8" />
                                                 <ComboBoxItem Content="Gen 9" />
                                             </ComboBox>
-                                        </StackPanel>
+                                        </WrapPanel>
                                     </StackPanel>
-                                </Grid>
+                                </controls:FlowColumns>
                             </StackPanel>
                         </Border>
 
@@ -446,13 +409,9 @@
                         <Border Style="{StaticResource ModernCard}">
                             <StackPanel>
                                 <TextBlock Text="{DynamicResource Loc_PokemonMovesetsGroup}" FontSize="{DynamicResource FsBody}" FontWeight="Bold" Foreground="{DynamicResource BrushTextPrimary}" Margin="0,0,0,8" />
-                                <Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*" />
-                                        <ColumnDefinition Width="*" />
-                                    </Grid.ColumnDefinitions>
+                                <controls:FlowColumns ColumnSpacing="24" MinColumnWidth="280">
 
-                                    <StackPanel Grid.Column="0">
+                                    <StackPanel>
                                         <RadioButton x:Name="RadioMovesetsUnchanged" ToolTip="{DynamicResource Loc_MovesetsUnchangedDesc}" GroupName="Movesets" Content="{DynamicResource Loc_OptUnchanged}" IsChecked="True" Checked="RadioMovesets_Changed" Unchecked="RadioMovesets_Changed" />
                                         <RadioButton x:Name="RadioMovesetsPreferSTAB" ToolTip="{DynamicResource Loc_MovesetsPreferSTABDesc}" GroupName="Movesets" Content="{DynamicResource Loc_MovesetsPreferSTAB}" Checked="RadioMovesets_Changed" Unchecked="RadioMovesets_Changed" />
                                         <RadioButton x:Name="RadioMovesetsCompletelyRandom" ToolTip="{DynamicResource Loc_MovesetsCompletelyRandomDesc}" GroupName="Movesets" Content="{DynamicResource Loc_MovesetsCompletelyRandom}" Checked="RadioMovesets_Changed" Unchecked="RadioMovesets_Changed" />
@@ -460,7 +419,8 @@
                                         <RadioButton x:Name="RadioMovesetsMetronomeOnly" ToolTip="{DynamicResource Loc_MovesetsMetronomeOnlyDesc}" GroupName="Movesets" Content="{DynamicResource Loc_MovesetsMetronomeOnly}" Checked="RadioMovesets_Changed" Unchecked="RadioMovesets_Changed" />
 
                                         <!-- STAB Probability Slider -->
-                                        <StackPanel x:Name="PanelMovesetsStabProbability" Margin="0,12,24,0" Width="460" HorizontalAlignment="Left">
+                                        <controls:CappedWidth Cap="460">
+                                        <StackPanel x:Name="PanelMovesetsStabProbability" Margin="0,12,24,0">
                                             <DockPanel>
                                                 <TextBlock Text="{DynamicResource Loc_MovesetsStabProbability}" FontSize="{DynamicResource FsBody}" Foreground="{DynamicResource BrushTextPrimary}" VerticalAlignment="Center" ToolTip="{DynamicResource Loc_MovesetsStabProbabilityDesc}" />
                                                 <TextBlock x:Name="TxtMovesetsStabVal" Text="40%" Foreground="{DynamicResource BrushBrandPrimary}" FontWeight="Bold" HorizontalAlignment="Right" VerticalAlignment="Center" />
@@ -480,6 +440,7 @@
                                                 <TextBlock Grid.Column="3" Text="100%" HorizontalAlignment="Right" FontSize="{DynamicResource FsSmall}" Foreground="{DynamicResource BrushTextSecondary}" />
                                             </Grid>
                                         </StackPanel>
+                                        </controls:CappedWidth>
 
                                         <!-- Ban Z-Moves, Max Moves, HMs -->
                                         <Border Margin="0,14,24,0" Padding="10,8" Background="{DynamicResource BrushCardBgHover}" BorderBrush="{DynamicResource BrushCardBorder}" BorderThickness="1" CornerRadius="8">
@@ -490,27 +451,25 @@
                                         </Border>
                                     </StackPanel>
 
-                                    <StackPanel Grid.Column="1">
+                                    <StackPanel>
                                         <!-- Guaranteed Level 1 Moves -->
-                                        <Grid Margin="0,2" HorizontalAlignment="Left">
-                                            <Grid.ColumnDefinitions>
-                                                <ColumnDefinition Width="Auto" />
-                                                <ColumnDefinition Width="160" />
-                                                <ColumnDefinition Width="40" />
-                                            </Grid.ColumnDefinitions>
-                                            <CheckBox x:Name="ChkStartWithGuaranteedMoves" ToolTip="{DynamicResource Loc_StartWithGuaranteedMovesDesc}" Grid.Column="0" Content="{DynamicResource Loc_GuaranteedLevel1Moves}" VerticalAlignment="Center" Margin="0,0,10,0" />
-                                            <Slider x:Name="SliderGuaranteedMoves" ToolTip="{DynamicResource Loc_GuaranteedMovesDesc}" Grid.Column="1" Minimum="2" Maximum="4" Value="2" SmallChange="1" LargeChange="1" TickFrequency="1" IsSnapToTickEnabled="True" VerticalAlignment="Center" ValueChanged="SliderGuaranteedMoves_ValueChanged" />
-                                            <TextBlock x:Name="TxtGuaranteedMovesVal" Grid.Column="2" Text="2" Margin="8,0,0,0" VerticalAlignment="Center" FontWeight="Bold" Foreground="{DynamicResource BrushBrandPrimary}" />
-                                        </Grid>
+                                        <WrapPanel Margin="0,2" HorizontalAlignment="Left">
+                                            <CheckBox x:Name="ChkStartWithGuaranteedMoves" ToolTip="{DynamicResource Loc_StartWithGuaranteedMovesDesc}" Content="{DynamicResource Loc_GuaranteedLevel1Moves}" VerticalAlignment="Center" Margin="0,0,10,0" />
+                                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                            <Slider Width="160" x:Name="SliderGuaranteedMoves" ToolTip="{DynamicResource Loc_GuaranteedMovesDesc}" Minimum="2" Maximum="4" Value="2" SmallChange="1" LargeChange="1" TickFrequency="1" IsSnapToTickEnabled="True" VerticalAlignment="Center" ValueChanged="SliderGuaranteedMoves_ValueChanged" />
+                                            <TextBlock x:Name="TxtGuaranteedMovesVal" Text="2" Margin="8,0,0,0" VerticalAlignment="Center" FontWeight="Bold" Foreground="{DynamicResource BrushBrandPrimary}" />
+                                            </StackPanel>
+                                        </WrapPanel>
 
                                         <CheckBox x:Name="ChkReorderDamagingMoves" ToolTip="{DynamicResource Loc_ReorderDamagingMovesDesc}" Content="{DynamicResource Loc_ReorderDamagingMoves}" />
                                         <CheckBox x:Name="ChkBlockBrokenMovesetMoves" ToolTip="{DynamicResource Loc_BlockBrokenMovesetMovesDesc}" Content="{DynamicResource Loc_NoGameBreakingMoves}" />
 
                                         <!-- Force % of Good Damaging Moves -->
-                                        <StackPanel Margin="0,4" Width="460" HorizontalAlignment="Left">
+                                        <controls:CappedWidth Cap="460">
+                                        <StackPanel Margin="0,4">
                                             <DockPanel>
-                                                <CheckBox x:Name="ChkMovesetsForceGoodDamaging" ToolTip="{DynamicResource Loc_MovesetsForceGoodDamagingDesc}" Content="{DynamicResource Loc_ForceGoodDamagingMoves}" DockPanel.Dock="Left" VerticalAlignment="Center" />
-                                                <TextBlock x:Name="TxtMovesetsGoodDamagingVal" Text="0%" Foreground="{DynamicResource BrushBrandPrimary}" FontWeight="Bold" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                                                <TextBlock DockPanel.Dock="Right" Margin="8,0,0,0" x:Name="TxtMovesetsGoodDamagingVal" Text="0%" Foreground="{DynamicResource BrushBrandPrimary}" FontWeight="Bold" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                                                <CheckBox x:Name="ChkMovesetsForceGoodDamaging" ToolTip="{DynamicResource Loc_MovesetsForceGoodDamagingDesc}" Content="{DynamicResource Loc_ForceGoodDamagingMoves}" VerticalAlignment="Center" />
                                             </DockPanel>
                                             <Slider x:Name="SliderMovesetsGoodDamaging" ToolTip="{DynamicResource Loc_MovesetsGoodDamagingDesc}" Minimum="0" Maximum="100" Value="0" SmallChange="1" LargeChange="5" TickFrequency="1" IsSnapToTickEnabled="True" Margin="0,4,0,0" ValueChanged="SliderMovesetsGoodDamaging_ValueChanged" />
                                             <Grid Margin="6,2,6,0">
@@ -529,10 +488,11 @@
                                                 <TextBlock Grid.Column="4" Text="100" HorizontalAlignment="Right" FontSize="{DynamicResource FsSmall}" Foreground="{DynamicResource BrushTextSecondary}" />
                                             </Grid>
                                         </StackPanel>
+                                        </controls:CappedWidth>
 
                                         <CheckBox x:Name="ChkEvolutionMovesForAll" ToolTip="{DynamicResource Loc_EvolutionMovesForAllDesc}" Content="{DynamicResource Loc_EvolutionMovesForAll}" />
                                     </StackPanel>
-                                </Grid>
+                                </controls:FlowColumns>
                             </StackPanel>
                         </Border>
                     </StackPanel>
@@ -545,15 +505,10 @@
                         <Border Style="{StaticResource ModernCard}" Margin="0,0,0,12">
                             <StackPanel>
                                 <TextBlock Text="{DynamicResource Loc_TrainerPokemonGroup}" FontSize="{DynamicResource FsBody}" FontWeight="Bold" Foreground="{DynamicResource BrushTextPrimary}" Margin="0,0,0,8" />
-                                <Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="1*" />
-                                        <ColumnDefinition Width="1*" />
-                                        <ColumnDefinition Width="1.5*" />
-                                    </Grid.ColumnDefinitions>
+                                <controls:FlowColumns Weights="1,1,1.5" ColumnSpacing="16" MinColumnWidth="220">
 
                                     <!-- Col 1 -->
-                                    <StackPanel Grid.Column="0" Margin="0,0,12,0">
+                                    <StackPanel>
                                         <ComboBox x:Name="CmbTrainerMode" ToolTip="{DynamicResource Loc_TrainerModeDesc}" Height="{DynamicResource CtlHeight}" Style="{StaticResource ModernComboBox}" Margin="0,0,0,8">
                                             <ComboBoxItem Content="{DynamicResource Loc_TrainerModeUnchanged}" IsSelected="True" />
                                             <ComboBoxItem Content="{DynamicResource Loc_TrainerModeRandom}" />
@@ -616,7 +571,7 @@
                                     </StackPanel>
 
                                     <!-- Col 2 -->
-                                    <StackPanel Grid.Column="1" Margin="0,0,12,0">
+                                    <StackPanel>
                                         <CheckBox x:Name="ChkRivalCarriesStarter" ToolTip="{DynamicResource Loc_RivalCarriesStarterDesc}" Content="{DynamicResource Loc_RivalCarriesStarter}" IsChecked="True" />
                                         <CheckBox x:Name="ChkTrainersSimilarStrength" ToolTip="{DynamicResource Loc_TrainersSimilarStrengthDesc}" Content="{DynamicResource Loc_TrainersSimilarStrength}" />
                                         <CheckBox x:Name="ChkWeightTypesByPokemon" ToolTip="{DynamicResource Loc_WeightTypesByPokemonDesc}" Content="{DynamicResource Loc_WeightTypesByPokemon}" />
@@ -628,7 +583,7 @@
                                     </StackPanel>
 
                                     <!-- Col 3 -->
-                                    <StackPanel Grid.Column="2">
+                                    <StackPanel>
                                         <CheckBox x:Name="ChkTrainersSmartLevelScaling" Content="{DynamicResource Loc_SmartLevelScalingTrainers}" ToolTip="{DynamicResource Loc_SmartLevelScalingTrainersDesc}" IsChecked="True" FontWeight="SemiBold" Foreground="{DynamicResource BrushEmerald}" Margin="0,0,0,4" />
                                         <CheckBox x:Name="ChkTrainersEarlyGameProtection" Content="{DynamicResource Loc_TrainersEarlyGameProtection}" ToolTip="{DynamicResource Loc_TrainersEarlyGameProtectionDesc}" IsChecked="True" FontWeight="SemiBold" Foreground="{DynamicResource BrushEmerald}" Margin="0,0,0,4" />
                                         <CheckBox x:Name="ChkNoDynamax" Content="{DynamicResource Loc_NoDynamax}" ToolTip="{DynamicResource Loc_NoDynamaxDesc}" Margin="0,0,0,4" />
@@ -637,10 +592,11 @@
                                         <CheckBox x:Name="ChkRandomizeTrainerClassNames" ToolTip="{DynamicResource Loc_RandomizeTrainerClassNamesDesc}" Content="{DynamicResource Loc_RandomizeTrainerClassNames}" />
 
                                         <!-- Force Fully Evolved at Level -->
-                                        <StackPanel Margin="0,4,0,0" Width="460" HorizontalAlignment="Left">
+                                        <controls:CappedWidth Cap="460">
+                                        <StackPanel Margin="0,4,0,0">
                                             <DockPanel>
-                                                <CheckBox x:Name="ChkTrainersForceFullyEvolved" ToolTip="{DynamicResource Loc_TrainersForceFullyEvolvedDesc}" Content="{DynamicResource Loc_ForceFullyEvolvedAt}" DockPanel.Dock="Left" VerticalAlignment="Center" />
-                                                <TextBlock x:Name="TxtForceFullyEvolvedVal" Text="30" Foreground="{DynamicResource BrushBrandPrimary}" FontWeight="Bold" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                                                <TextBlock DockPanel.Dock="Right" Margin="8,0,0,0" x:Name="TxtForceFullyEvolvedVal" Text="30" Foreground="{DynamicResource BrushBrandPrimary}" FontWeight="Bold" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                                                <CheckBox x:Name="ChkTrainersForceFullyEvolved" ToolTip="{DynamicResource Loc_TrainersForceFullyEvolvedDesc}" Content="{DynamicResource Loc_ForceFullyEvolvedAt}" VerticalAlignment="Center" />
                                             </DockPanel>
                                             <Slider x:Name="SliderForceFullyEvolved" ToolTip="{DynamicResource Loc_ForceFullyEvolvedDesc}" Minimum="30" Maximum="65" Value="30" SmallChange="1" LargeChange="5" TickFrequency="1" IsSnapToTickEnabled="True" Margin="0,2,0,0" ValueChanged="SliderForceFullyEvolved_ValueChanged" />
                                             <Grid Margin="6,1,6,4">
@@ -657,12 +613,14 @@
                                                 <TextBlock Grid.Column="3" Text="65" HorizontalAlignment="Right" FontSize="{DynamicResource FsSmall}" Foreground="{DynamicResource BrushTextSecondary}" />
                                             </Grid>
                                         </StackPanel>
+                                        </controls:CappedWidth>
 
                                         <!-- Percentage Level Modifier -->
-                                        <StackPanel Margin="0,4,0,0" Width="460" HorizontalAlignment="Left">
+                                        <controls:CappedWidth Cap="460">
+                                        <StackPanel Margin="0,4,0,0">
                                             <DockPanel>
-                                                <CheckBox x:Name="ChkTrainersLevelModified" ToolTip="{DynamicResource Loc_TrainersLevelModifiedDesc}" Content="{DynamicResource Loc_LevelModifier}" DockPanel.Dock="Left" VerticalAlignment="Center" />
-                                                <TextBlock x:Name="TxtTrainerLevelVal" Text="0%" Foreground="{DynamicResource BrushBrandPrimary}" FontWeight="Bold" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                                                <TextBlock DockPanel.Dock="Right" Margin="8,0,0,0" x:Name="TxtTrainerLevelVal" Text="0%" Foreground="{DynamicResource BrushBrandPrimary}" FontWeight="Bold" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                                                <CheckBox x:Name="ChkTrainersLevelModified" ToolTip="{DynamicResource Loc_TrainersLevelModifiedDesc}" Content="{DynamicResource Loc_LevelModifier}" VerticalAlignment="Center" />
                                             </DockPanel>
                                             <Slider x:Name="SliderTrainerLevelModifier" ToolTip="{DynamicResource Loc_TrainerLevelModifierDesc}" Minimum="-50" Maximum="50" Value="0" SmallChange="1" LargeChange="5" TickFrequency="1" IsSnapToTickEnabled="True" Margin="0,2,0,0" ValueChanged="SliderTrainerLevelModifier_ValueChanged" />
                                             <Grid Margin="6,1,6,6">
@@ -679,9 +637,10 @@
                                                 <TextBlock Grid.Column="3" Text="50" HorizontalAlignment="Right" FontSize="{DynamicResource FsSmall}" Foreground="{DynamicResource BrushTextSecondary}" />
                                             </Grid>
                                         </StackPanel>
+                                        </controls:CappedWidth>
 
-                                        <DockPanel Margin="0,2">
-                                            <CheckBox x:Name="ChkPokemonLeagueUnique" ToolTip="{DynamicResource Loc_PokemonLeagueUniqueDesc}" Content="{DynamicResource Loc_PokemonLeagueUnique}" DockPanel.Dock="Left" VerticalAlignment="Center" />
+                                        <WrapPanel Margin="0,2">
+                                            <CheckBox x:Name="ChkPokemonLeagueUnique" ToolTip="{DynamicResource Loc_PokemonLeagueUniqueDesc}" Content="{DynamicResource Loc_PokemonLeagueUnique}" VerticalAlignment="Center" />
                                             <ComboBox x:Name="CmbE4UniqueNumber" ToolTip="{DynamicResource Loc_E4UniqueNumberDesc}" Style="{StaticResource ModernComboBox}" Width="80" Height="{DynamicResource CtlHeight}" HorizontalAlignment="Right">
                                                 <ComboBoxItem Content="1" IsSelected="True" />
                                                 <ComboBoxItem Content="2" />
@@ -690,9 +649,9 @@
                                                 <ComboBoxItem Content="5" />
                                                 <ComboBoxItem Content="6" />
                                             </ComboBox>
-                                        </DockPanel>
+                                        </WrapPanel>
                                     </StackPanel>
-                                </Grid>
+                                </controls:FlowColumns>
                             </StackPanel>
                         </Border>
 
@@ -700,23 +659,17 @@
                         <Border Style="{StaticResource ModernCard}">
                             <StackPanel>
                                 <TextBlock Text="{DynamicResource Loc_TotemPokemonGroup}" FontSize="{DynamicResource FsBody}" FontWeight="Bold" Foreground="{DynamicResource BrushTextPrimary}" Margin="0,0,0,8" />
-                                <Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="1*" />
-                                        <ColumnDefinition Width="Auto" />
-                                        <ColumnDefinition Width="Auto" />
-                                        <ColumnDefinition Width="1.6*" />
-                                    </Grid.ColumnDefinitions>
+                                <controls:FlowColumns Weights="1,1,1,1.6" ColumnSpacing="16" MinColumnWidth="170">
 
                                     <!-- Col 1: Totem Main -->
-                                    <StackPanel Grid.Column="0">
+                                    <StackPanel>
                                         <RadioButton x:Name="RadioTotemUnchanged" ToolTip="{DynamicResource Loc_TotemUnchangedDesc}" GroupName="Totem" Content="{DynamicResource Loc_OptUnchanged}" IsChecked="True" />
                                         <RadioButton x:Name="RadioTotemRandom" ToolTip="{DynamicResource Loc_TotemRandomDesc}" GroupName="Totem" Content="{DynamicResource Loc_OptRandom}" />
                                         <RadioButton x:Name="RadioTotemSimilarStrength" ToolTip="{DynamicResource Loc_TotemSimilarStrengthDesc}" GroupName="Totem" Content="{DynamicResource Loc_TotemSimilarStrength}" />
                                     </StackPanel>
 
                                     <!-- Col 2: Ally Pokemon -->
-                                    <Border Grid.Column="1" Background="{DynamicResource BrushCardBgHover}" BorderBrush="{DynamicResource BrushCardBorder}" BorderThickness="1" CornerRadius="8" Padding="10,6" Margin="0,0,16,0">
+                                    <Border Background="{DynamicResource BrushCardBgHover}" BorderBrush="{DynamicResource BrushCardBorder}" BorderThickness="1" CornerRadius="8" Padding="10,6">
                                         <StackPanel>
                                             <TextBlock Text="{DynamicResource Loc_AllyPokemonGroup}" FontSize="{DynamicResource FsBody}" FontWeight="Bold" Foreground="{DynamicResource BrushTextSecondary}" Margin="0,0,0,4" />
                                             <RadioButton x:Name="RadioAllyUnchanged" ToolTip="{DynamicResource Loc_AllyUnchangedDesc}" GroupName="AllyPk" Content="{DynamicResource Loc_OptUnchanged}" IsChecked="True" />
@@ -726,7 +679,7 @@
                                     </Border>
 
                                     <!-- Col 3: Auras -->
-                                    <Border Grid.Column="2" Background="{DynamicResource BrushCardBgHover}" BorderBrush="{DynamicResource BrushCardBorder}" BorderThickness="1" CornerRadius="8" Padding="10,6" Margin="0,0,16,0">
+                                    <Border Background="{DynamicResource BrushCardBgHover}" BorderBrush="{DynamicResource BrushCardBorder}" BorderThickness="1" CornerRadius="8" Padding="10,6">
                                         <StackPanel>
                                             <TextBlock Text="{DynamicResource Loc_AurasGroup}" FontSize="{DynamicResource FsBody}" FontWeight="Bold" Foreground="{DynamicResource BrushTextSecondary}" Margin="0,0,0,4" />
                                             <RadioButton x:Name="RadioAuraUnchanged" ToolTip="{DynamicResource Loc_AuraUnchangedDesc}" GroupName="AuraPk" Content="{DynamicResource Loc_OptUnchanged}" IsChecked="True" />
@@ -736,13 +689,14 @@
                                     </Border>
 
                                     <!-- Col 4: Modifier -->
-                                    <StackPanel Grid.Column="3">
+                                    <StackPanel>
                                         <CheckBox x:Name="ChkRandomizeTotemHeldItems" ToolTip="{DynamicResource Loc_RandomizeTotemHeldItemsDesc}" Content="{DynamicResource Loc_RandomizeHeldItems}" />
                                         <CheckBox x:Name="ChkTotemAllowAltFormes" ToolTip="{DynamicResource Loc_TotemAllowAltFormesDesc}" Content="{DynamicResource Loc_AllowAltFormes}" />
-                                        <StackPanel Margin="0,4,0,0" Width="460" HorizontalAlignment="Left">
+                                        <controls:CappedWidth Cap="460">
+                                        <StackPanel Margin="0,4,0,0">
                                             <DockPanel>
-                                                <CheckBox x:Name="ChkTotemLevelsModified" ToolTip="{DynamicResource Loc_TotemLevelsModifiedDesc}" Content="{DynamicResource Loc_LevelModifier}" DockPanel.Dock="Left" VerticalAlignment="Center" />
-                                                <TextBlock x:Name="TxtTotemLevelVal" Text="0%" Foreground="{DynamicResource BrushBrandPrimary}" FontWeight="Bold" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                                                <TextBlock DockPanel.Dock="Right" Margin="8,0,0,0" x:Name="TxtTotemLevelVal" Text="0%" Foreground="{DynamicResource BrushBrandPrimary}" FontWeight="Bold" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                                                <CheckBox x:Name="ChkTotemLevelsModified" ToolTip="{DynamicResource Loc_TotemLevelsModifiedDesc}" Content="{DynamicResource Loc_LevelModifier}" VerticalAlignment="Center" />
                                             </DockPanel>
                                             <Slider x:Name="SliderTotemLevelModifier" ToolTip="{DynamicResource Loc_TotemLevelModifierDesc}" Minimum="-50" Maximum="50" Value="0" SmallChange="1" LargeChange="5" TickFrequency="1" IsSnapToTickEnabled="True" Margin="0,2,0,0" ValueChanged="SliderTotemLevelModifier_ValueChanged" />
                                             <Grid Margin="6,1,6,6">
@@ -759,8 +713,9 @@
                                                 <TextBlock Grid.Column="3" Text="50" HorizontalAlignment="Right" FontSize="{DynamicResource FsSmall}" Foreground="{DynamicResource BrushTextSecondary}" />
                                             </Grid>
                                         </StackPanel>
+                                        </controls:CappedWidth>
                                     </StackPanel>
-                                </Grid>
+                                </controls:FlowColumns>
                             </StackPanel>
                         </Border>
                     </StackPanel>
@@ -772,15 +727,10 @@
                         <Border Style="{StaticResource ModernCard}">
                             <StackPanel>
                                 <TextBlock Text="{DynamicResource Loc_WildPokemonGroup}" FontSize="{DynamicResource FsBody}" FontWeight="Bold" Foreground="{DynamicResource BrushTextPrimary}" Margin="0,0,0,8" />
-                                <Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*" />
-                                        <ColumnDefinition Width="*" />
-                                        <ColumnDefinition Width="*" />
-                                    </Grid.ColumnDefinitions>
+                                <controls:FlowColumns ColumnSpacing="16" MinColumnWidth="240">
 
                                     <!-- Col 1: Modes -->
-                                    <StackPanel Grid.Column="0">
+                                    <StackPanel>
                                         <RadioButton x:Name="RadioWildUnchanged" ToolTip="{DynamicResource Loc_WildUnchangedDesc}" GroupName="Wild" Content="{DynamicResource Loc_OptUnchanged}" IsChecked="True" />
                                         <RadioButton x:Name="RadioWildRandom" ToolTip="{DynamicResource Loc_WildRandomDesc}" GroupName="Wild" Content="{DynamicResource Loc_OptRandom}" />
                                         <RadioButton x:Name="RadioWildAreaMapping" ToolTip="{DynamicResource Loc_WildAreaMappingDesc}" GroupName="Wild" Content="{DynamicResource Loc_WildAreaMapping}" />
@@ -788,7 +738,7 @@
                                     </StackPanel>
 
                                     <!-- Col 2: Additional Rule Subbox -->
-                                    <Border Grid.Column="1" Background="{DynamicResource BrushCardBgHover}" BorderBrush="{DynamicResource BrushCardBorder}" BorderThickness="1" CornerRadius="8" Padding="10,6" Margin="0,0,16,0">
+                                    <Border Background="{DynamicResource BrushCardBgHover}" BorderBrush="{DynamicResource BrushCardBorder}" BorderThickness="1" CornerRadius="8" Padding="10,6">
                                         <StackPanel>
                                             <TextBlock Text="{DynamicResource Loc_WildAdditionalRuleGroup}" FontSize="{DynamicResource FsBody}" FontWeight="Bold" Foreground="{DynamicResource BrushTextSecondary}" Margin="0,0,0,4" />
                                             <RadioButton x:Name="RadioWildRestrNone" ToolTip="{DynamicResource Loc_WildRestrNoneDesc}" GroupName="WildRestr" Content="{DynamicResource Loc_RuleNone}" IsChecked="True" />
@@ -799,33 +749,31 @@
                                     </Border>
 
                                     <!-- Col 3: Rules & Sliders -->
-                                    <StackPanel Grid.Column="2">
+                                    <StackPanel>
                                         <CheckBox x:Name="ChkWildSmartLevelScaling" Content="{DynamicResource Loc_SmartLevelScalingWild}" ToolTip="{DynamicResource Loc_SmartLevelScalingWildDesc}" IsChecked="True" FontWeight="SemiBold" Foreground="{DynamicResource BrushEmerald}" Margin="0,0,0,4" />
                                         <CheckBox x:Name="ChkRemoveVisibleWild" Content="{DynamicResource Loc_RemoveVisibleWild}" ToolTip="{DynamicResource Loc_RemoveVisibleWildDesc}" Margin="0,0,0,4" />
                                         <CheckBox x:Name="ChkUseTimeBasedEncounters" ToolTip="{DynamicResource Loc_UseTimeBasedEncountersDesc}" Content="{DynamicResource Loc_UseTimeBasedEncounters}" />
                                         <CheckBox x:Name="ChkBlockWildLegendaries" ToolTip="{DynamicResource Loc_BlockWildLegendariesDesc}" Content="{DynamicResource Loc_DontUseLegendaries}" IsChecked="True" />
 
                                         <!-- Minimum Catch Rate -->
-                                        <Grid Margin="0,4" HorizontalAlignment="Left">
-                                            <Grid.ColumnDefinitions>
-                                                <ColumnDefinition Width="Auto" />
-                                                <ColumnDefinition Width="160" />
-                                                <ColumnDefinition Width="40" />
-                                            </Grid.ColumnDefinitions>
-                                            <CheckBox x:Name="ChkUseMinimumCatchRate" ToolTip="{DynamicResource Loc_UseMinimumCatchRateDesc}" Grid.Column="0" Content="{DynamicResource Loc_SetMinCatchRate}" VerticalAlignment="Center" Margin="0,0,10,0" />
-                                            <Slider x:Name="SliderCatchRate" ToolTip="{DynamicResource Loc_CatchRateDesc}" Grid.Column="1" Minimum="1" Maximum="5" Value="1" SmallChange="1" LargeChange="1" TickFrequency="1" IsSnapToTickEnabled="True" VerticalAlignment="Center" ValueChanged="SliderCatchRate_ValueChanged" />
-                                            <TextBlock x:Name="TxtCatchRateVal" Grid.Column="2" Text="1" Margin="8,0,0,0" VerticalAlignment="Center" FontWeight="Bold" Foreground="{DynamicResource BrushBrandPrimary}" />
-                                        </Grid>
+                                        <WrapPanel Margin="0,4" HorizontalAlignment="Left">
+                                            <CheckBox x:Name="ChkUseMinimumCatchRate" ToolTip="{DynamicResource Loc_UseMinimumCatchRateDesc}" Content="{DynamicResource Loc_SetMinCatchRate}" VerticalAlignment="Center" Margin="0,0,10,0" />
+                                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                            <Slider Width="160" x:Name="SliderCatchRate" ToolTip="{DynamicResource Loc_CatchRateDesc}" Minimum="1" Maximum="5" Value="1" SmallChange="1" LargeChange="1" TickFrequency="1" IsSnapToTickEnabled="True" VerticalAlignment="Center" ValueChanged="SliderCatchRate_ValueChanged" />
+                                            <TextBlock x:Name="TxtCatchRateVal" Text="1" Margin="8,0,0,0" VerticalAlignment="Center" FontWeight="Bold" Foreground="{DynamicResource BrushBrandPrimary}" />
+                                            </StackPanel>
+                                        </WrapPanel>
 
                                         <CheckBox x:Name="ChkRandomizeWildHeldItems" ToolTip="{DynamicResource Loc_RandomizeWildHeldItemsDesc}" Content="{DynamicResource Loc_RandomizeHeldItems}" />
                                         <CheckBox x:Name="ChkBanBadWildHeldItems" ToolTip="{DynamicResource Loc_BanBadWildHeldItemsDesc}" Content="{DynamicResource Loc_BanBadItems}" />
                                         <CheckBox x:Name="ChkBalanceShakingGrass" ToolTip="{DynamicResource Loc_BalanceShakingGrassDesc}" Content="{DynamicResource Loc_BalanceShakingGrass}" />
 
                                         <!-- Percentage Level Modifier -->
-                                        <StackPanel Margin="0,4,0,0" Width="460" HorizontalAlignment="Left">
+                                        <controls:CappedWidth Cap="460">
+                                        <StackPanel Margin="0,4,0,0">
                                             <DockPanel>
-                                                <CheckBox x:Name="ChkWildLevelsModified" ToolTip="{DynamicResource Loc_WildLevelsModifiedDesc}" Content="{DynamicResource Loc_LevelModifier}" DockPanel.Dock="Left" VerticalAlignment="Center" />
-                                                <TextBlock x:Name="TxtWildLevelVal" Text="0%" Foreground="{DynamicResource BrushBrandPrimary}" FontWeight="Bold" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                                                <TextBlock DockPanel.Dock="Right" Margin="8,0,0,0" x:Name="TxtWildLevelVal" Text="0%" Foreground="{DynamicResource BrushBrandPrimary}" FontWeight="Bold" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                                                <CheckBox x:Name="ChkWildLevelsModified" ToolTip="{DynamicResource Loc_WildLevelsModifiedDesc}" Content="{DynamicResource Loc_LevelModifier}" VerticalAlignment="Center" />
                                             </DockPanel>
                                             <Slider x:Name="SliderWildLevelsModifier" ToolTip="{DynamicResource Loc_WildLevelsModifierDesc}" Minimum="-50" Maximum="50" Value="0" SmallChange="1" LargeChange="5" TickFrequency="1" IsSnapToTickEnabled="True" Margin="0,2,0,0" ValueChanged="SliderWildLevelsModifier_ValueChanged" />
                                             <Grid Margin="6,1,6,6">
@@ -842,10 +790,11 @@
                                                 <TextBlock Grid.Column="3" Text="50" HorizontalAlignment="Right" FontSize="{DynamicResource FsSmall}" Foreground="{DynamicResource BrushTextSecondary}" />
                                             </Grid>
                                         </StackPanel>
+                                        </controls:CappedWidth>
 
                                         <CheckBox x:Name="ChkWildAllowAltFormes" ToolTip="{DynamicResource Loc_WildAllowAltFormesDesc}" Content="{DynamicResource Loc_AllowAltFormes}" />
                                     </StackPanel>
-                                </Grid>
+                                </controls:FlowColumns>
                             </StackPanel>
                         </Border>
                     </StackPanel>
@@ -858,15 +807,10 @@
                         <Border Style="{StaticResource ModernCard}" Margin="0,0,0,12">
                             <StackPanel>
                                 <TextBlock Text="{DynamicResource Loc_TmsHmsGroup}" FontSize="{DynamicResource FsBody}" FontWeight="Bold" Foreground="{DynamicResource BrushTextPrimary}" Margin="0,0,0,8" />
-                                <Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*" />
-                                        <ColumnDefinition Width="16" />
-                                        <ColumnDefinition Width="*" />
-                                    </Grid.ColumnDefinitions>
+                                <controls:FlowColumns ColumnSpacing="16" MinColumnWidth="260">
 
                                     <!-- Sub-box 1: TM/HM Moves -->
-                                    <Border Grid.Column="0" Background="{DynamicResource BrushCardBgHover}" BorderBrush="{DynamicResource BrushCardBorder}" BorderThickness="1" CornerRadius="8" Padding="12,8">
+                                    <Border Background="{DynamicResource BrushCardBgHover}" BorderBrush="{DynamicResource BrushCardBorder}" BorderThickness="1" CornerRadius="8" Padding="12,8">
                                         <StackPanel>
                                             <TextBlock Text="{DynamicResource Loc_TmMovesGroup}" FontSize="{DynamicResource FsBody}" FontWeight="Bold" Foreground="{DynamicResource BrushTextPrimary}" Margin="0,0,0,6" />
                                             <RadioButton x:Name="RadioTmsUnchanged" ToolTip="{DynamicResource Loc_TmsUnchangedDesc}" GroupName="Tms" Content="{DynamicResource Loc_OptUnchanged}" IsChecked="True" />
@@ -875,10 +819,11 @@
                                             <CheckBox x:Name="ChkKeepFieldMoveTMs" ToolTip="{DynamicResource Loc_KeepFieldMoveTMsDesc}" Content="{DynamicResource Loc_KeepFieldMoveTMs}" />
                                             <CheckBox x:Name="ChkTmLevelUpMoveSanity" ToolTip="{DynamicResource Loc_TmLevelUpSanityDesc}" Content="{DynamicResource Loc_TmLevelUpSanity}" />
 
-                                            <StackPanel Margin="0,4,0,0" Width="460" HorizontalAlignment="Left">
+                                            <controls:CappedWidth Cap="460">
+                                            <StackPanel Margin="0,4,0,0">
                                                 <DockPanel>
-                                                    <CheckBox x:Name="ChkTmsForceGoodDamaging" ToolTip="{DynamicResource Loc_TmsForceGoodDamagingDesc}" Content="{DynamicResource Loc_ForceGoodDamagingMoves}" DockPanel.Dock="Left" VerticalAlignment="Center" />
-                                                    <TextBlock x:Name="TxtTmsGoodDamagingVal" Text="0%" Foreground="{DynamicResource BrushBrandPrimary}" FontWeight="Bold" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                                                    <TextBlock DockPanel.Dock="Right" Margin="8,0,0,0" x:Name="TxtTmsGoodDamagingVal" Text="0%" Foreground="{DynamicResource BrushBrandPrimary}" FontWeight="Bold" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                                                    <CheckBox x:Name="ChkTmsForceGoodDamaging" ToolTip="{DynamicResource Loc_TmsForceGoodDamagingDesc}" Content="{DynamicResource Loc_ForceGoodDamagingMoves}" VerticalAlignment="Center" />
                                                 </DockPanel>
                                                 <Slider x:Name="SliderTmsGoodDamaging" ToolTip="{DynamicResource Loc_TmsGoodDamagingDesc}" Minimum="0" Maximum="100" Value="0" SmallChange="1" LargeChange="5" TickFrequency="1" IsSnapToTickEnabled="True" Margin="0,2,0,4" ValueChanged="SliderTmsGoodDamaging_ValueChanged" />
                                                 <Grid Margin="6,1,6,4">
@@ -897,13 +842,14 @@
                                                     <TextBlock Grid.Column="4" Text="100" HorizontalAlignment="Right" FontSize="{DynamicResource FsSmall}" Foreground="{DynamicResource BrushTextSecondary}" />
                                                 </Grid>
                                             </StackPanel>
+                                            </controls:CappedWidth>
 
                                             <CheckBox x:Name="ChkBlockBrokenTMMoves" ToolTip="{DynamicResource Loc_BlockBrokenTMMovesDesc}" Content="{DynamicResource Loc_NoGameBreakingMoves}" />
                                         </StackPanel>
                                     </Border>
 
                                     <!-- Sub-box 2: TM Compatibility -->
-                                    <Border Grid.Column="2" Background="{DynamicResource BrushCardBgHover}" BorderBrush="{DynamicResource BrushCardBorder}" BorderThickness="1" CornerRadius="8" Padding="12,8">
+                                    <Border Background="{DynamicResource BrushCardBgHover}" BorderBrush="{DynamicResource BrushCardBorder}" BorderThickness="1" CornerRadius="8" Padding="12,8">
                                         <StackPanel>
                                             <TextBlock Text="{DynamicResource Loc_TmCompatibilityGroup}" FontSize="{DynamicResource FsBody}" FontWeight="Bold" Foreground="{DynamicResource BrushTextPrimary}" Margin="0,0,0,6" />
                                             <RadioButton x:Name="RadioTmsCompatUnchanged" ToolTip="{DynamicResource Loc_TmsCompatUnchangedDesc}" GroupName="TmsCompat" Content="{DynamicResource Loc_OptUnchanged}" IsChecked="True" />
@@ -915,7 +861,7 @@
                                             <CheckBox x:Name="ChkTmsCompatFollowEvos" ToolTip="{DynamicResource Loc_TmsCompatFollowEvosDesc}" Content="{DynamicResource Loc_BaseStatsFollowEvolutions}" />
                                         </StackPanel>
                                     </Border>
-                                </Grid>
+                                </controls:FlowColumns>
                             </StackPanel>
                         </Border>
 
@@ -923,15 +869,10 @@
                         <Border Style="{StaticResource ModernCard}">
                             <StackPanel>
                                 <TextBlock Text="{DynamicResource Loc_MoveTutorsGroup}" FontSize="{DynamicResource FsBody}" FontWeight="Bold" Foreground="{DynamicResource BrushTextPrimary}" Margin="0,0,0,8" />
-                                <Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*" />
-                                        <ColumnDefinition Width="16" />
-                                        <ColumnDefinition Width="*" />
-                                    </Grid.ColumnDefinitions>
+                                <controls:FlowColumns ColumnSpacing="16" MinColumnWidth="260">
 
                                     <!-- Sub-box 1: Moves -->
-                                    <Border Grid.Column="0" Background="{DynamicResource BrushCardBgHover}" BorderBrush="{DynamicResource BrushCardBorder}" BorderThickness="1" CornerRadius="8" Padding="12,8">
+                                    <Border Background="{DynamicResource BrushCardBgHover}" BorderBrush="{DynamicResource BrushCardBorder}" BorderThickness="1" CornerRadius="8" Padding="12,8">
                                         <StackPanel>
                                             <TextBlock Text="{DynamicResource Loc_MoveTutorMovesGroup}" FontSize="{DynamicResource FsBody}" FontWeight="Bold" Foreground="{DynamicResource BrushTextPrimary}" Margin="0,0,0,6" />
                                             <RadioButton x:Name="RadioTutorsUnchanged" ToolTip="{DynamicResource Loc_TutorsUnchangedDesc}" GroupName="Tutors" Content="{DynamicResource Loc_OptUnchanged}" IsChecked="True" />
@@ -940,10 +881,11 @@
                                             <CheckBox x:Name="ChkKeepFieldMoveTutors" ToolTip="{DynamicResource Loc_KeepFieldMoveTutorsDesc}" Content="{DynamicResource Loc_KeepFieldMoveTutors}" />
                                             <CheckBox x:Name="ChkTutorLevelUpMoveSanity" ToolTip="{DynamicResource Loc_TutorLevelUpSanityDesc}" Content="{DynamicResource Loc_TutorLevelUpSanity}" />
 
-                                            <StackPanel Margin="0,4,0,0" Width="460" HorizontalAlignment="Left">
+                                            <controls:CappedWidth Cap="460">
+                                            <StackPanel Margin="0,4,0,0">
                                                 <DockPanel>
-                                                    <CheckBox x:Name="ChkTutorsForceGoodDamaging" ToolTip="{DynamicResource Loc_TutorsForceGoodDamagingDesc}" Content="{DynamicResource Loc_ForceGoodDamagingMoves}" DockPanel.Dock="Left" VerticalAlignment="Center" />
-                                                    <TextBlock x:Name="TxtTutorsGoodDamagingVal" Text="0%" Foreground="{DynamicResource BrushBrandPrimary}" FontWeight="Bold" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                                                    <TextBlock DockPanel.Dock="Right" Margin="8,0,0,0" x:Name="TxtTutorsGoodDamagingVal" Text="0%" Foreground="{DynamicResource BrushBrandPrimary}" FontWeight="Bold" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                                                    <CheckBox x:Name="ChkTutorsForceGoodDamaging" ToolTip="{DynamicResource Loc_TutorsForceGoodDamagingDesc}" Content="{DynamicResource Loc_ForceGoodDamagingMoves}" VerticalAlignment="Center" />
                                                 </DockPanel>
                                                 <Slider x:Name="SliderTutorsGoodDamaging" ToolTip="{DynamicResource Loc_TutorsGoodDamagingDesc}" Minimum="0" Maximum="100" Value="0" SmallChange="1" LargeChange="5" TickFrequency="1" IsSnapToTickEnabled="True" Margin="0,2,0,4" ValueChanged="SliderTutorsGoodDamaging_ValueChanged" />
                                                 <Grid Margin="6,1,6,4">
@@ -962,13 +904,14 @@
                                                     <TextBlock Grid.Column="4" Text="100" HorizontalAlignment="Right" FontSize="{DynamicResource FsSmall}" Foreground="{DynamicResource BrushTextSecondary}" />
                                                 </Grid>
                                             </StackPanel>
+                                            </controls:CappedWidth>
 
                                             <CheckBox x:Name="ChkBlockBrokenTutorMoves" ToolTip="{DynamicResource Loc_BlockBrokenTutorMovesDesc}" Content="{DynamicResource Loc_NoGameBreakingMoves}" />
                                         </StackPanel>
                                     </Border>
 
                                     <!-- Sub-box 2: Compatibility -->
-                                    <Border Grid.Column="2" Background="{DynamicResource BrushCardBgHover}" BorderBrush="{DynamicResource BrushCardBorder}" BorderThickness="1" CornerRadius="8" Padding="12,8">
+                                    <Border Background="{DynamicResource BrushCardBgHover}" BorderBrush="{DynamicResource BrushCardBorder}" BorderThickness="1" CornerRadius="8" Padding="12,8">
                                         <StackPanel>
                                             <TextBlock Text="{DynamicResource Loc_MoveTutorCompatGroup}" FontSize="{DynamicResource FsBody}" FontWeight="Bold" Foreground="{DynamicResource BrushTextPrimary}" Margin="0,0,0,6" />
                                             <RadioButton x:Name="RadioTutorsCompatUnchanged" ToolTip="{DynamicResource Loc_TutorsCompatUnchangedDesc}" GroupName="TutorsCompat" Content="{DynamicResource Loc_OptUnchanged}" IsChecked="True" />
@@ -978,7 +921,7 @@
                                             <CheckBox x:Name="ChkTutorsCompatFollowEvos" ToolTip="{DynamicResource Loc_TutorsCompatFollowEvosDesc}" Content="{DynamicResource Loc_BaseStatsFollowEvolutions}" />
                                         </StackPanel>
                                     </Border>
-                                </Grid>
+                                </controls:FlowColumns>
                             </StackPanel>
                         </Border>
                     </StackPanel>
@@ -987,14 +930,9 @@
                     <!-- TAB 7: ITEMS & SHOPS                                      -->
                     <!-- ========================================================= -->
                     <StackPanel x:Name="PanelTabItems" Visibility="Collapsed">
-                        <Grid>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*" />
-                                <ColumnDefinition Width="16" />
-                                <ColumnDefinition Width="*" />
-                            </Grid.ColumnDefinitions>
+                        <controls:FlowColumns ColumnSpacing="16" MinColumnWidth="260">
 
-                            <StackPanel Grid.Column="0">
+                            <StackPanel>
                                 <!-- Field Items -->
                                 <Border Style="{StaticResource ModernCard}" Margin="0,0,0,12">
                                     <StackPanel>
@@ -1020,7 +958,7 @@
                                 </Border>
                             </StackPanel>
 
-                            <StackPanel Grid.Column="2">
+                            <StackPanel>
                                 <!-- Special Shops -->
                                 <Border Style="{StaticResource ModernCard}">
                                     <StackPanel>
@@ -1038,45 +976,41 @@
                                     </StackPanel>
                                 </Border>
                             </StackPanel>
-                        </Grid>
+                        </controls:FlowColumns>
                     </StackPanel>
 
-
                 </Grid>
-            </ScrollViewer>
+            </Border>
         </Grid>
+        </StackPanel>
+        </ScrollViewer>
 
         <!-- ================================================================= -->
         <!-- BOTTOM ACTION BAR: Status, Progress, Spoiler Log & Action Button  -->
         <!-- ================================================================= -->
-        <Border Grid.Row="2" Background="{DynamicResource BrushCardBg}" BorderBrush="{DynamicResource BrushCardBorder}" BorderThickness="1" CornerRadius="14" Padding="18,12" Margin="0,12,0,0">
+        <Border Grid.Row="1" Background="{DynamicResource BrushCardBg}" BorderBrush="{DynamicResource BrushCardBorder}" BorderThickness="1" CornerRadius="14" Padding="18,12" Margin="0,12,0,0">
             <Grid>
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto" />
                     <RowDefinition Height="Auto" />
                 </Grid.RowDefinitions>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="Auto" />
-                    <ColumnDefinition Width="Auto" />
-                </Grid.ColumnDefinitions>
 
                 <StackPanel Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="3" VerticalAlignment="Center" Margin="0,0,0,12">
                     <TextBlock x:Name="StatusMessageText" Text="{DynamicResource Loc_ReadyToRandomize}" FontSize="{DynamicResource FsBody}" FontWeight="SemiBold" Foreground="{DynamicResource BrushTextPrimary}" TextTrimming="CharacterEllipsis" />
                     <ProgressBar x:Name="ActionProgressBar" Height="4" Margin="0,6,20,0" Background="{DynamicResource BrushControlBg}" Foreground="{DynamicResource BrushEmerald}" BorderThickness="0" IsIndeterminate="False" Visibility="Collapsed" />
                 </StackPanel>
 
-                <StackPanel x:Name="ClassicBottomCheckboxesPanel" Grid.Row="1" Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,16,0">
+                <controls:AdaptiveRow Grid.Row="1" Spacing="10" LineSpacing="8" WrappedAlignment="Right">
+                <WrapPanel x:Name="ClassicBottomCheckboxesPanel" VerticalAlignment="Center">
                     <CheckBox x:Name="ChkMakeLog" ToolTip="{DynamicResource Loc_MakeLogDesc}" Style="{StaticResource ModernCheckBox}" Content="{DynamicResource Loc_ChkMakeLog}" IsChecked="True" VerticalAlignment="Center" Margin="0,0,14,0" />
                     <CheckBox x:Name="ChkMakeNuzlockeGuide" ToolTip="{DynamicResource Loc_MakeNuzlockeGuideDesc}" Style="{StaticResource ModernCheckBox}" Content="{DynamicResource Loc_ChkMakeNuzlockeGuide}" IsChecked="True" VerticalAlignment="Center" Margin="0,0,14,0" />
                     <CheckBox x:Name="ChkMakeEvoGuide" ToolTip="{DynamicResource Loc_MakeEvoGuideDesc}" Style="{StaticResource ModernCheckBox}" Content="{DynamicResource Loc_ChkMakeEvoGuide}" IsChecked="True" VerticalAlignment="Center" Margin="0,0,0,0" />
-                </StackPanel>
+                </WrapPanel>
 
-                <StackPanel Grid.Row="1" Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
-                    <Button x:Name="BtnOpenPkNx" Style="{StaticResource ModernButton}" Content="{DynamicResource Loc_Ui_OpenPknx}" Click="OpenPkNx_Click" Margin="0,0,10,0" Height="{DynamicResource CtlHeight}" Padding="16,0" Visibility="Collapsed" ToolTip="{DynamicResource Loc_Ui_LaunchesTheAdvancedNintendoSwitchEditorA}" />
-                    <Button Style="{StaticResource ModernButton}" Content="{DynamicResource Loc_BtnResetDefaults}" Click="ResetDefaults_Click" Margin="0,0,10,0" Height="{DynamicResource CtlHeight}" Padding="16,0" />
+                    <Button x:Name="BtnOpenPkNx" Style="{StaticResource ModernButton}" Content="{DynamicResource Loc_Ui_OpenPknx}" Click="OpenPkNx_Click" Height="{DynamicResource CtlHeight}" Padding="16,0" Visibility="Collapsed" ToolTip="{DynamicResource Loc_Ui_LaunchesTheAdvancedNintendoSwitchEditorA}" />
+                    <Button Style="{StaticResource ModernButton}" Content="{DynamicResource Loc_BtnResetDefaults}" Click="ResetDefaults_Click" Height="{DynamicResource CtlHeight}" Padding="16,0" />
                     <Button x:Name="BtnExecuteRandomize" Style="{StaticResource EmeraldButton}" Content="{DynamicResource Loc_BtnExecuteRandomize}" Click="ExecuteRandomize_Click" Height="{DynamicResource CtlHeight}" Padding="24,0" FontSize="{DynamicResource FsBody}" />
-                </StackPanel>
+                </controls:AdaptiveRow>
             </Grid>
         </Border>
     </Grid>

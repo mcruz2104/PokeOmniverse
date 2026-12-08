@@ -17,30 +17,26 @@
 
         <!-- Header with Subtabs Switcher -->
         <Border Grid.Row="0" Background="{DynamicResource BrushCardBg}" BorderBrush="{DynamicResource BrushCardBorder}" BorderThickness="1" CornerRadius="16" Padding="20,16" Margin="0,0,0,18">
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="Auto" />
-                </Grid.ColumnDefinitions>
+            <controls:AdaptiveRow LineSpacing="10" Spacing="16">
 
-                <StackPanel Grid.Column="0" VerticalAlignment="Center">
-                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                        <TextBlock Text="{DynamicResource Loc_ExplorerTitle}" FontSize="{DynamicResource FsTitle}" FontFamily="{DynamicResource AppDisplayFont}" FontWeight="ExtraBold" Foreground="{DynamicResource BrushTextPrimary}" />
-                        <Border Background="{DynamicResource BrushIconBoxBg}" BorderBrush="{DynamicResource BrushBrandPrimary}" BorderThickness="1" CornerRadius="6" Padding="8,2" Margin="12,0,0,0">
+                <StackPanel VerticalAlignment="Center">
+                    <WrapPanel VerticalAlignment="Center">
+                        <TextBlock Margin="0,0,12,0" TextWrapping="Wrap" Text="{DynamicResource Loc_ExplorerTitle}" FontSize="{DynamicResource FsTitle}" FontFamily="{DynamicResource AppDisplayFont}" FontWeight="ExtraBold" Foreground="{DynamicResource BrushTextPrimary}" />
+                        <Border Background="{DynamicResource BrushIconBoxBg}" BorderBrush="{DynamicResource BrushBrandPrimary}" BorderThickness="1" CornerRadius="6" Padding="8,2">
                             <TextBlock Text="Binary Live Engine" FontSize="{DynamicResource FsSmall}" FontWeight="Bold" Foreground="{DynamicResource BrushBrandSecondary}" />
                         </Border>
-                    </StackPanel>
-                    <TextBlock x:Name="ExplorerSubtitleText" Text="{DynamicResource Loc_ExplorerSubtitle}" FontSize="{DynamicResource FsBody}" Foreground="{DynamicResource BrushTextSecondary}" Margin="0,4,0,0" />
+                    </WrapPanel>
+                    <controls:FitWidth><TextBlock TextWrapping="Wrap" x:Name="ExplorerSubtitleText" Text="{DynamicResource Loc_ExplorerSubtitle}" FontSize="{DynamicResource FsBody}" Foreground="{DynamicResource BrushTextSecondary}" Margin="0,4,0,0" /></controls:FitWidth>
                 </StackPanel>
 
                 <!-- Subtab Radio Buttons -->
-                <Border Grid.Column="1" Background="{DynamicResource BrushBgDarkest}" BorderBrush="{DynamicResource BrushCardBorder}" BorderThickness="1" CornerRadius="12" Padding="4" VerticalAlignment="Center">
+                <Border Background="{DynamicResource BrushBgDarkest}" BorderBrush="{DynamicResource BrushCardBorder}" BorderThickness="1" CornerRadius="12" Padding="4" VerticalAlignment="Center">
                     <StackPanel Orientation="Horizontal">
                         <RadioButton x:Name="SubtabWild" Content="{DynamicResource Loc_TabWildEncounters}" Style="{StaticResource SubtabRadioButton}" IsChecked="True" Checked="SubtabWild_Checked" Padding="14,8" Margin="0" FontSize="{DynamicResource FsBody}" />
                         <RadioButton x:Name="SubtabTrainers" Content="{DynamicResource Loc_TabTrainerTeams}" Style="{StaticResource SubtabRadioButton}" Checked="SubtabTrainers_Checked" Padding="14,8" Margin="4,0,0,0" FontSize="{DynamicResource FsBody}" />
                     </StackPanel>
                 </Border>
-            </Grid>
+            </controls:AdaptiveRow>
         </Border>
 
         <!-- Empty State (When no ROM is analyzed) -->
@@ -62,8 +58,8 @@
             <!-- ================================================================= -->
             <Grid x:Name="PanelWildRoutes" Visibility="Visible">
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="480" />
-                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" MinWidth="280" MaxWidth="480" />
+                    <ColumnDefinition Width="2*" />
                 </Grid.ColumnDefinitions>
 
                 <!-- Left Column: Routes List & Search -->
@@ -75,10 +71,10 @@
                             <RowDefinition Height="*" />
                         </Grid.RowDefinitions>
 
-                        <Grid Grid.Row="0" Margin="0,0,0,10">
+                        <DockPanel Grid.Row="0" Margin="0,0,0,10">
+                            <TextBlock DockPanel.Dock="Right" x:Name="RoutesCountBadge" Text="{DynamicResource Loc_Ui_00Zones}" FontSize="{DynamicResource FsBody}" FontWeight="Bold" Foreground="{DynamicResource BrushEmerald}" HorizontalAlignment="Right" VerticalAlignment="Center" />
                             <TextBlock Text="{DynamicResource Loc_Ui_Routes}" FontSize="{DynamicResource FsBody}" FontWeight="Bold" Foreground="{DynamicResource BrushTextMuted}" VerticalAlignment="Center" />
-                            <TextBlock x:Name="RoutesCountBadge" Text="{DynamicResource Loc_Ui_00Zones}" FontSize="{DynamicResource FsBody}" FontWeight="Bold" Foreground="{DynamicResource BrushEmerald}" HorizontalAlignment="Right" VerticalAlignment="Center" />
-                        </Grid>
+                        </DockPanel>
 
                         <TextBox x:Name="SearchRoutesTextBox" Grid.Row="1" Style="{StaticResource ModernTextBox}" Tag="Buscar ruta o Pokémon..." TextChanged="SearchRoutesTextBox_TextChanged" Margin="0,0,0,12" />
 
@@ -140,30 +136,26 @@
 
                         <!-- Route Header -->
                         <Border Grid.Row="0" BorderBrush="{DynamicResource BrushCardBorder}" BorderThickness="0,0,0,1" Padding="0,0,0,14" Margin="0,0,0,14">
-                            <Grid>
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*" />
-                                    <ColumnDefinition Width="Auto" />
-                                </Grid.ColumnDefinitions>
+                            <controls:AdaptiveRow LineSpacing="10" Spacing="16">
 
-                                <StackPanel Grid.Column="0">
-                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                        <TextBlock x:Name="SelectedRouteName" Text="{DynamicResource Loc_Ui_SelectARoute}" FontSize="{DynamicResource FsTitle}" FontFamily="{DynamicResource AppDisplayFont}" FontWeight="ExtraBold" Foreground="{DynamicResource BrushTextPrimary}" />
-                                        <Border x:Name="SelectedRouteBadge" Background="{DynamicResource BrushBadgeSuccessBg}" CornerRadius="6" Padding="8,2" Margin="12,0,0,0" VerticalAlignment="Center">
+                                <StackPanel>
+                                    <WrapPanel VerticalAlignment="Center">
+                                        <TextBlock Margin="0,0,12,0" TextWrapping="Wrap" x:Name="SelectedRouteName" Text="{DynamicResource Loc_Ui_SelectARoute}" FontSize="{DynamicResource FsTitle}" FontFamily="{DynamicResource AppDisplayFont}" FontWeight="ExtraBold" Foreground="{DynamicResource BrushTextPrimary}" />
+                                        <Border x:Name="SelectedRouteBadge" Background="{DynamicResource BrushBadgeSuccessBg}" CornerRadius="6" Padding="8,2" VerticalAlignment="Center">
                                             <TextBlock x:Name="SelectedRouteStatsText" Text="{DynamicResource Loc_Ui_ActualEncounters}" FontSize="{DynamicResource FsBody}" FontWeight="Bold" Foreground="{DynamicResource BrushEmerald}" />
                                         </Border>
-                                    </StackPanel>
-                                    <TextBlock x:Name="SelectedRouteOriginalName" Text="" FontSize="{DynamicResource FsBody}" Foreground="{DynamicResource BrushTextMuted}" Margin="0,4,0,0" />
+                                    </WrapPanel>
+                                    <controls:FitWidth><TextBlock TextWrapping="Wrap" x:Name="SelectedRouteOriginalName" Text="" FontSize="{DynamicResource FsBody}" Foreground="{DynamicResource BrushTextMuted}" Margin="0,4,0,0" /></controls:FitWidth>
                                 </StackPanel>
 
                                 <!-- Route Subtabs Switcher: Encounters vs Items -->
-                                <Border Grid.Column="1" Background="{DynamicResource BrushBgDarkest}" BorderBrush="{DynamicResource BrushCardBorder}" BorderThickness="1" CornerRadius="10" Padding="3" VerticalAlignment="Center">
+                                <Border Background="{DynamicResource BrushBgDarkest}" BorderBrush="{DynamicResource BrushCardBorder}" BorderThickness="1" CornerRadius="10" Padding="3" VerticalAlignment="Center">
                                     <StackPanel Orientation="Horizontal">
                                         <RadioButton x:Name="RouteTabEncounters" Content="{DynamicResource Loc_Ui_Encounters}" Style="{StaticResource SubtabRadioButton}" IsChecked="True" Checked="RouteTabEncounters_Checked" Padding="12,6" FontSize="{DynamicResource FsBody}" />
                                         <RadioButton x:Name="RouteTabItems" Content="{DynamicResource Loc_Ui_GroundItems}" Style="{StaticResource SubtabRadioButton}" Checked="RouteTabItems_Checked" Padding="12,6" Margin="4,0,0,0" FontSize="{DynamicResource FsBody}" />
                                     </StackPanel>
                                 </Border>
-                            </Grid>
+                            </controls:AdaptiveRow>
                         </Border>
 
                         <!-- Content 1: Sub-zones & Encounters Scrollable Container -->
@@ -186,12 +178,12 @@
                                                 <ItemsControl ItemsSource="{Binding Slots}">
                                                     <ItemsControl.ItemsPanel>
                                                         <ItemsPanelTemplate>
-                                                            <WrapPanel />
+                                                            <controls:CardGrid MinItemWidth="280" />
                                                         </ItemsPanelTemplate>
                                                     </ItemsControl.ItemsPanel>
                                                     <ItemsControl.ItemTemplate>
                                                         <DataTemplate>
-                                                            <Border Width="320" Background="{DynamicResource BrushCardBg}" BorderBrush="{DynamicResource BrushCardBorder}" BorderThickness="1" CornerRadius="12" Padding="8,8,10,8" Margin="0,0,10,10">
+                                                            <Border Background="{DynamicResource BrushCardBg}" BorderBrush="{DynamicResource BrushCardBorder}" BorderThickness="1" CornerRadius="12" Padding="8,8,10,8" Margin="0,0,10,10">
                                                                 <Grid>
                                                                     <Grid.ColumnDefinitions>
                                                                         <ColumnDefinition Width="58" />
@@ -213,10 +205,10 @@
 
                                                                         <TextBlock Grid.Row="0" Text="{Binding SpeciesDisplay}" FontWeight="Bold" FontSize="{DynamicResource FsBody}" Foreground="{DynamicResource BrushTextPrimary}" TextTrimming="CharacterEllipsis" />
                                                                         
-                                                                        <Grid Grid.Row="1" Margin="0,4,0,4">
+                                                                        <DockPanel Grid.Row="1" Margin="0,4,0,4">
+                                                                            <TextBlock DockPanel.Dock="Right" Text="{Binding RateDisplay}" FontSize="{DynamicResource FsSmall}" FontWeight="Bold" Foreground="{DynamicResource BrushEmerald}" HorizontalAlignment="Right" />
                                                                             <TextBlock Text="{Binding LevelDisplay}" FontSize="{DynamicResource FsSmall}" Foreground="{DynamicResource BrushTextSecondary}" />
-                                                                            <TextBlock Text="{Binding RateDisplay}" FontSize="{DynamicResource FsSmall}" FontWeight="Bold" Foreground="{DynamicResource BrushEmerald}" HorizontalAlignment="Right" />
-                                                                        </Grid>
+                                                                        </DockPanel>
 
                                                                         <!-- Probability Bar -->
                                                                         <ProgressBar Grid.Row="2" Height="3" Minimum="0" Maximum="100" Value="{Binding Rate}" Foreground="{DynamicResource BrushEmerald}" Background="{DynamicResource BrushCardBg}" BorderThickness="0" />
@@ -282,12 +274,12 @@
                                     <ItemsControl x:Name="RouteItemsControl">
                                         <ItemsControl.ItemsPanel>
                                             <ItemsPanelTemplate>
-                                                <WrapPanel />
+                                                <controls:CardGrid MinItemWidth="300" />
                                             </ItemsPanelTemplate>
                                         </ItemsControl.ItemsPanel>
                                         <ItemsControl.ItemTemplate>
                                             <DataTemplate>
-                                                <Border Width="400" Background="{DynamicResource BrushBgDarkest}" BorderBrush="{DynamicResource BrushCardBorder}" BorderThickness="1" CornerRadius="12" Padding="12,10" Margin="0,0,10,10">
+                                                <Border Background="{DynamicResource BrushBgDarkest}" BorderBrush="{DynamicResource BrushCardBorder}" BorderThickness="1" CornerRadius="12" Padding="12,10" Margin="0,0,10,10">
                                                     <Grid>
                                                         <Grid.ColumnDefinitions>
                                                             <ColumnDefinition Width="42" />
@@ -346,8 +338,8 @@
             <!-- ================================================================= -->
             <Grid x:Name="PanelTrainers" Visibility="Collapsed">
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="480" />
-                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" MinWidth="280" MaxWidth="480" />
+                    <ColumnDefinition Width="2*" />
                 </Grid.ColumnDefinitions>
 
                 <!-- Left Column: Trainer Category Filter, Search & List -->
@@ -360,28 +352,26 @@
                             <RowDefinition Height="*" />
                         </Grid.RowDefinitions>
 
-                        <!-- Category Filters -->
+                        <!-- Category Filters: cuatro en fila si caben; si no, dos filas de dos -->
                         <Border Grid.Row="0" Background="{DynamicResource BrushBgDarkest}" CornerRadius="10" Padding="3" Margin="0,0,0,10">
-                            <Grid>
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*" />
-                                    <ColumnDefinition Width="*" />
-                                    <ColumnDefinition Width="*" />
-                                    <ColumnDefinition Width="*" />
-                                </Grid.ColumnDefinitions>
-                                <RadioButton x:Name="CatAllRadio" Grid.Column="0" Content="{DynamicResource Loc_Ui_All}" Style="{StaticResource SubtabRadioButton}" IsChecked="True" Checked="CatFilter_Checked" FontSize="{DynamicResource FsSmall}" Padding="4,5" />
-                                <RadioButton x:Name="CatGymRadio" Grid.Column="1" Content="{DynamicResource Loc_Ui_Leaders}" Style="{StaticResource SubtabRadioButton}" Checked="CatFilter_Checked" FontSize="{DynamicResource FsSmall}" Padding="4,5" />
-                                <RadioButton x:Name="CatBossRadio" Grid.Column="2" Content="{DynamicResource Loc_Ui_Bosses}" Style="{StaticResource SubtabRadioButton}" Checked="CatFilter_Checked" FontSize="{DynamicResource FsSmall}" Padding="4,5" />
-                                <RadioButton x:Name="CatRegularRadio" Grid.Column="3" Content="{DynamicResource Loc_Ui_Regular}" Style="{StaticResource SubtabRadioButton}" Checked="CatFilter_Checked" FontSize="{DynamicResource FsSmall}" Padding="4,5" />
-                            </Grid>
+                            <controls:FlowColumns MinColumnWidth="160" ColumnSpacing="0" RowSpacing="3">
+                                <UniformGrid Rows="1" Columns="2">
+                                    <RadioButton x:Name="CatAllRadio" Content="{DynamicResource Loc_Ui_All}" Style="{StaticResource SubtabRadioButton}" IsChecked="True" Checked="CatFilter_Checked" FontSize="{DynamicResource FsSmall}" Padding="4,5" />
+                                    <RadioButton x:Name="CatGymRadio" Content="{DynamicResource Loc_Ui_Leaders}" Style="{StaticResource SubtabRadioButton}" Checked="CatFilter_Checked" FontSize="{DynamicResource FsSmall}" Padding="4,5" />
+                                </UniformGrid>
+                                <UniformGrid Rows="1" Columns="2">
+                                    <RadioButton x:Name="CatBossRadio" Content="{DynamicResource Loc_Ui_Bosses}" Style="{StaticResource SubtabRadioButton}" Checked="CatFilter_Checked" FontSize="{DynamicResource FsSmall}" Padding="4,5" />
+                                    <RadioButton x:Name="CatRegularRadio" Content="{DynamicResource Loc_Ui_Regular}" Style="{StaticResource SubtabRadioButton}" Checked="CatFilter_Checked" FontSize="{DynamicResource FsSmall}" Padding="4,5" />
+                                </UniformGrid>
+                            </controls:FlowColumns>
                         </Border>
 
                         <TextBox x:Name="SearchTrainersTextBox" Grid.Row="1" Style="{StaticResource ModernTextBox}" Tag="Buscar entrenador o Pokémon..." TextChanged="SearchTrainersTextBox_TextChanged" Margin="0,0,0,10" />
 
-                        <Grid Grid.Row="2" Margin="0,0,0,8">
+                        <DockPanel Grid.Row="2" Margin="0,0,0,8">
+                            <TextBlock DockPanel.Dock="Right" x:Name="TrainersCountBadge" Text="{DynamicResource Loc_Ui_0Trainers}" FontSize="{DynamicResource FsBody}" FontWeight="Bold" Foreground="{DynamicResource BrushBrandSecondary}" HorizontalAlignment="Right" VerticalAlignment="Center" />
                             <TextBlock Text="{DynamicResource Loc_Ui_Trainers}" FontSize="{DynamicResource FsBody}" FontWeight="Bold" Foreground="{DynamicResource BrushTextMuted}" VerticalAlignment="Center" />
-                            <TextBlock x:Name="TrainersCountBadge" Text="{DynamicResource Loc_Ui_0Trainers}" FontSize="{DynamicResource FsBody}" FontWeight="Bold" Foreground="{DynamicResource BrushBrandSecondary}" HorizontalAlignment="Right" VerticalAlignment="Center" />
-                        </Grid>
+                        </DockPanel>
 
                         <ListBox x:Name="TrainersListBox" Grid.Row="3" Background="Transparent" BorderThickness="0" SelectionChanged="TrainersListBox_SelectionChanged" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
                             <ListBox.ItemContainerStyle>
@@ -412,19 +402,15 @@
                             </ListBox.ItemContainerStyle>
                             <ListBox.ItemTemplate>
                                 <DataTemplate>
-                                    <Grid>
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="*" />
-                                            <ColumnDefinition Width="Auto" />
-                                        </Grid.ColumnDefinitions>
-                                        <StackPanel Grid.Column="0">
-                                            <TextBlock Text="{Binding Name}" FontWeight="Bold" FontSize="{DynamicResource FsBody}" Foreground="{DynamicResource BrushTextPrimary}" TextTrimming="CharacterEllipsis" />
-                                            <TextBlock Text="{Binding TeamSummary}" FontSize="{DynamicResource FsSmall}" Foreground="{DynamicResource BrushTextMuted}" Margin="0,2,0,0" />
-                                        </StackPanel>
-                                        <Border Grid.Column="1" Background="{DynamicResource BrushCardBg}" CornerRadius="6" Padding="6,2" VerticalAlignment="Center">
-                                            <TextBlock Text="{Binding Badge}" FontSize="{DynamicResource FsSmall}" FontWeight="Bold" Foreground="{DynamicResource BrushAmber}" />
-                                        </Border>
-                                    </Grid>
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding Name}" FontWeight="Bold" FontSize="{DynamicResource FsBody}" Foreground="{DynamicResource BrushTextPrimary}" TextTrimming="CharacterEllipsis" />
+                                        <WrapPanel Margin="0,2,0,0">
+                                            <TextBlock Text="{Binding TeamSummary}" FontSize="{DynamicResource FsSmall}" Foreground="{DynamicResource BrushTextMuted}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" Margin="0,0,8,2" />
+                                            <Border Background="{DynamicResource BrushCardBg}" CornerRadius="6" Padding="6,2" VerticalAlignment="Center" Margin="0,0,0,2">
+                                                <TextBlock Text="{Binding Badge}" FontSize="{DynamicResource FsSmall}" FontWeight="Bold" Foreground="{DynamicResource BrushAmber}" TextTrimming="CharacterEllipsis" />
+                                            </Border>
+                                        </WrapPanel>
+                                    </StackPanel>
                                 </DataTemplate>
                             </ListBox.ItemTemplate>
                         </ListBox>
@@ -441,26 +427,22 @@
 
                         <!-- Trainer Profile Header -->
                         <Border Grid.Row="0" BorderBrush="{DynamicResource BrushCardBorder}" BorderThickness="0,0,0,1" Padding="0,0,0,14" Margin="0,0,0,16">
-                            <Grid>
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*" />
-                                    <ColumnDefinition Width="Auto" />
-                                </Grid.ColumnDefinitions>
+                            <controls:AdaptiveRow LineSpacing="10" Spacing="16">
 
-                                <StackPanel Grid.Column="0">
-                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                        <TextBlock x:Name="SelectedTrainerName" Text="{DynamicResource Loc_Ui_SelectATrainer}" FontSize="{DynamicResource FsTitle}" FontFamily="{DynamicResource AppDisplayFont}" FontWeight="ExtraBold" Foreground="{DynamicResource BrushTextPrimary}" />
-                                        <Border x:Name="SelectedTrainerBadgeBorder" Background="{DynamicResource BrushIconBoxBg}" CornerRadius="6" Padding="8,2" Margin="12,0,0,0" VerticalAlignment="Center">
+                                <StackPanel>
+                                    <WrapPanel VerticalAlignment="Center">
+                                        <TextBlock Margin="0,0,12,0" TextWrapping="Wrap" x:Name="SelectedTrainerName" Text="{DynamicResource Loc_Ui_SelectATrainer}" FontSize="{DynamicResource FsTitle}" FontFamily="{DynamicResource AppDisplayFont}" FontWeight="ExtraBold" Foreground="{DynamicResource BrushTextPrimary}" />
+                                        <Border x:Name="SelectedTrainerBadgeBorder" Background="{DynamicResource BrushIconBoxBg}" CornerRadius="6" Padding="8,2" VerticalAlignment="Center">
                                             <TextBlock x:Name="SelectedTrainerBadgeText" Text="{DynamicResource Loc_Ui_Trainer}" FontSize="{DynamicResource FsBody}" FontWeight="Bold" Foreground="{DynamicResource BrushBrandSecondary}" />
                                         </Border>
-                                    </StackPanel>
-                                    <TextBlock x:Name="SelectedTrainerLocation" Text="" FontSize="{DynamicResource FsBody}" Foreground="{DynamicResource BrushTextMuted}" Margin="0,4,0,0" />
+                                    </WrapPanel>
+                                    <controls:FitWidth><TextBlock TextWrapping="Wrap" x:Name="SelectedTrainerLocation" Text="" FontSize="{DynamicResource FsBody}" Foreground="{DynamicResource BrushTextMuted}" Margin="0,4,0,0" /></controls:FitWidth>
                                 </StackPanel>
 
-                                <Border Grid.Column="1" Background="{DynamicResource BrushCardBg}" CornerRadius="10" Padding="14,8" VerticalAlignment="Center">
+                                <Border Background="{DynamicResource BrushCardBg}" CornerRadius="10" Padding="14,8" VerticalAlignment="Center">
                                     <TextBlock x:Name="SelectedTrainerTeamCountText" Text="0 Pokémon" FontSize="{DynamicResource FsBody}" FontWeight="Bold" Foreground="{DynamicResource BrushEmerald}" />
                                 </Border>
-                            </Grid>
+                            </controls:AdaptiveRow>
                         </Border>
 
                         <!-- Team Cards Scrollable Container -->
@@ -468,12 +450,12 @@
                             <ItemsControl x:Name="TrainerTeamItemsControl">
                                 <ItemsControl.ItemsPanel>
                                     <ItemsPanelTemplate>
-                                        <WrapPanel />
+                                        <controls:CardGrid MinItemWidth="340" />
                                     </ItemsPanelTemplate>
                                 </ItemsControl.ItemsPanel>
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate>
-                                        <Border Width="400" Background="{DynamicResource BrushBgDarkest}" BorderBrush="{DynamicResource BrushCardBorder}" BorderThickness="1" CornerRadius="14" Padding="12" Margin="0,0,12,12">
+                                        <Border Background="{DynamicResource BrushBgDarkest}" BorderBrush="{DynamicResource BrushCardBorder}" BorderThickness="1" CornerRadius="14" Padding="12" Margin="0,0,12,12">
                                             <StackPanel>
                                                 <!-- Header: Sprite, Species & Level -->
                                                 <Grid Margin="0,0,0,10">
